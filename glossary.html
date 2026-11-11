@@ -176,6 +176,12 @@
                     <td>停止位置を<strong>行き過ぎてしまったときのために空けておく余地</strong>。</td>
                     <td>ここに他の列車がいると進路を構成できない。</td>
                 </tr>
+                <tr id="guide-signal">
+                    <td><span class="term">誘導信号</span></td>
+                    <td>先に列車が止まっている番線へ、<strong>後から来た列車をゆっくり入れる</strong>ための合図。</td>
+                    <td>誘導を設定してある進路だけで使える。信号は赤のまま右上に小さな白い灯が点き、列車は 15 km/h 以下で入って
+                        先の列車のすぐ後ろに止まる。併結で使う（<a href="dispatch.html#coupling-orders">運転指令編</a>）。</td>
+                </tr>
             </table>
         </section>
 
@@ -220,6 +226,17 @@
                     <td>折り返さず、<strong>そのまま同じ向きへ走り続ける</strong>こと。</td>
                     <td>向きが変わらないので、到着と同時刻から次の運用に就ける。</td>
                 </tr>
+                <tr id="coupling-term">
+                    <td><span class="term">併結</span></td>
+                    <td>2 本の列車を駅で<strong>つないで、1 本として走らせる</strong>こと。</td>
+                    <td>ダイヤ作成の「操作…」→「ここで併結する…」で指定する（2 編成まで）。マップのラベルは「1001M＋1201M」のように 2 本の列番を並べる
+                        （<a href="diagram-edit.html#coupling">ダイヤ作成編</a>）。</td>
+                </tr>
+                <tr id="uncoupling-term">
+                    <td><span class="term">解結</span></td>
+                    <td>併結していた列車を駅で<strong>切り離して、別々に走らせる</strong>こと。</td>
+                    <td>ダイヤどおりの駅で自動で行う。ダイヤが乱れたときは指令ウィンドウの「併結・解結」から、いま止まっている駅で解結できる。</td>
+                </tr>
             </table>
         </section>
 
@@ -256,6 +273,11 @@
                     <td><span class="term">打ち切り</span></td>
                     <td>終点まで行かず、<strong>手前の駅で運転をやめる</strong>こと。</td>
                     <td>不通区間の手前で打ち切り、そこから折返しを仕立てるのが基本形。</td>
+                </tr>
+                <tr id="leave-stabled">
+                    <td><span class="term">留め置き</span></td>
+                    <td>切り離した編成などを、<strong>運用を決めずにその場に置いておく</strong>こと。</td>
+                    <td>指令の解結で切り離した編成は、その駅の番線に留め置かれる。予定に無い併結で乗せた編成はマップに「予備」と出て、ダイヤ変更の「連結」で予備車と同じように運用を割り当てられる。</td>
                 </tr>
                 <tr id="outside-stop">
                     <td><span class="term">機外停車</span></td>
