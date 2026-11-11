@@ -343,6 +343,57 @@
                 Select the train path to see which train uses the track and when, in the caption on the diagram. Link it to a next service, or make it end on a track nobody uses (such as a siding).
                 Train paths that end on a track nobody uses later (such as the last stabling of the day) don't get the ring.
             </div>
+            <h3 id="same-train">Changing Train Type Partway / Keeping a Switchback as the Same Train</h3>
+            <p>
+                A train path has a single direction and a single train type. For a train whose type changes at an intermediate station
+                (e.g. Express from Shinjuku to Hon-Atsugi, then Local from Hon-Atsugi) or a train that reverses at a switchback, split the train path at that station.
+                The split paths are <strong>linked as "the same train"</strong>, and the train's destination is <strong>the final stop of the last path</strong>
+                (the train label on the map, the train info panel, and the diagram caption). Even with a switchback, the destination doesn't become the reversing station.
+            </p>
+            <p>Choose from <strong>"Actions…"</strong> on a stopping station's row in the Route field (not on the origin or pass-through stations).</p>
+            <ul>
+                <li><strong>Change train type from here…</strong> — Pick a train type: this train path terminates at that station, and <strong>the rest is created as a new train path of the new type</strong> and linked.
+                    Then choose the train number: <strong>"Keep train no."</strong> (the usual choice), or <strong>"Change train no."</strong>, which selects the new train path so you can type a number in the train no. field and press "Apply".
+                    The departure time stays the same, and the times beyond are recalculated with the new type's calling points and dwell times. Any link to a next service is taken over by the new path</li>
+                <li><strong>Reverse here and continue</strong> — This train path terminates at that station, and <strong>a train path in the opposite direction is created</strong> and linked (same type and train number).
+                    It departs after the turnback time (60 seconds) from the arrival. Afterwards, the reversed path is selected and the destination list opens; choose the destination (if you don't, it runs to the end of the line).
+                    Reversing at an intermediate station removes the rest of the original path and its link to a next service</li>
+                <li><strong>Make same train as next path / Make separate from next path</strong> — Appears on the final-stop row of a path that is already linked.
+                    Lets you turn type changes or switchbacks made the old way (split at the final stop and linked) into the same train without rebuilding them</li>
+            </ul>
+            <p>
+                During play, the train info panel keeps showing the current type on the earlier part and adds the station and new type, such as "Local from Hon-Atsugi";
+                the following path is shown as "▼ Continues". Removing the link or linking to another path makes them separate trains again.
+                Every action can be undone with <kbd>Ctrl</kbd>+<kbd>Z</kbd>.
+            </p>
+            <h3 id="coupling">Setting Up Coupling and Uncoupling</h3>
+            <p>
+                You can join two trains and run them as one (<strong>coupling</strong>) and separate them at a later station (<strong>uncoupling</strong>).
+                They couple and uncouple automatically at the stations, as the timetable says. In the coupled section the two train paths are still drawn on top of each other,
+                and on the diagram <strong>a light band links the two paths only where they are coupled</strong>.
+            </p>
+            <ol>
+                <li>On a train path that passes the coupling station, press <strong>"Actions…" → "Couple here…"</strong> on that station's row in the Route field (also available on the origin row)</li>
+                <li>Train paths that stop at that station within 30 minutes before or after are listed <strong>by track</strong>; choose the track, then the partner train path</li>
+                <li>Choose <strong>"Put this train path in front"</strong> or <strong>"Put this train path at the rear"</strong>. The one that matches the arrival order is marked "(matches arrival order)"</li>
+                <li>Choose the <strong>station to uncouple</strong> (or stay coupled to the final stop). After uncoupling, each runs on its own train path</li>
+            </ol>
+            <ul>
+                <li>The later train enters <strong>behind</strong> the train already stopped there, from the same side.
+                    If they leave in the same direction, the train that arrived first is in front; if they reverse, it is at the rear</li>
+                <li>Entering a track that is already occupied needs a <strong>guide signal</strong> on the route into that track (set on the map side)</li>
+                <li>Keep the two trains' times the same in the coupled section. <strong>"Actions…" → "Match partner times"</strong>
+                    matches this train path's departures to the partner (by lengthening dwell times; stations where it arrives after the partner can't be matched)</li>
+                <li>Allow <strong>at least 120 seconds</strong> from the later arrival to departure for coupling, and <strong>at least 60 seconds</strong> from arrival to departure for uncoupling. Validation warns you if it's shorter</li>
+                <li>Up to <strong>two trainsets</strong> can be coupled, and their combined length must fit on the track</li>
+                <li>To stay coupled past a final stop into the next train paths, set the coupling on the <strong>origin row of the next train path</strong> with the partner's next train path</li>
+                <li><strong>"Actions…" → "Uncouple here…"</strong> on a station within the coupled section changes where they uncouple.
+                    <strong>"Remove coupling"</strong> cancels it. Every action can be undone with <kbd>Ctrl</kbd>+<kbd>Z</kbd></li>
+            </ul>
+            <p>
+                Coupled rows show "＋" before the station name in the Route field. During play, a coupled train's label shows both train numbers, such as "1001M＋1201M",
+                and the train info panel shows the front and rear trainsets with their own destinations. Deleting the partner train path also removes the coupling.
+            </p>
             <h3>Linking All Turnbacks at One-Track Stations</h3>
             <p>
                 <strong>"Whole timetable: link all turnbacks at stations with only one track"</strong>, above the window's train list,
@@ -559,6 +610,9 @@
                 <li>The linked-to train doesn't exist</li>
                 <li>The linking train's final stop doesn't match the linked-to train's origin</li>
                 <li>The turnback time is negative (the next train departs before this one arrives)</li>
+                <li>A coupling setting is broken — the partner train path doesn't exist / the coupling station or track differs between the two / the calling points, tracks or route differ in the coupled section /
+                    the front/rear setting doesn't match the arrival order (the later train enters from the same side as the earlier one) / three trainsets would be coupled / the same pair is set twice /
+                    the combined length doesn't fit on the track</li>
             </ul>
             <h3>🟡 Warning — Trains will run, but will jam waiting at signals</h3>
             <ul>
@@ -566,6 +620,10 @@
                 <li>Trains whose occupancy times overlap on the same track at the same station</li>
                 <li>Linked trains have <strong>mismatched car types</strong>
                     (they run with the same vehicle, so the actual running uses the previous train path's car type performance)</li>
+                <li>A path is marked "same train as next path" but isn't linked to a next path, or the same train's chain of paths forms a loop
+                    (the destination can't be determined; choose "Make separate from next path" on one final-stop row)</li>
+                <li>Coupling cautions — the two trains' times differ in the coupled section (align them with "Match partner times") / both arrive at the same time /
+                    no route can enter the occupied track on a guide signal / less than 120 seconds for coupling or 60 seconds for uncoupling</li>
                 <li id="single-line-meet"><strong>Facing each other on a single-track section</strong> — Two trains running in opposite directions use the same single-track section
                     (from one station where trains can meet to the next) at the same time. In practice one of them is held at the station before the section and doesn't run to the timetable.
                     Adjust the times so that one train reaches a station where trains can meet before the other enters the section.

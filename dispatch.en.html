@@ -380,6 +380,42 @@
                 Setting a line-clear section again brings removed trains back under it.
             </div>
 
+            <h3 id="coupling-orders">Coupling and uncoupling</h3>
+            <p>
+                A <strong>"Coupling / Uncoupling"</strong> section appears in the Orders window only when the selected train
+                <strong>is coupled</strong>, <strong>is stopped right next to another train on the same track</strong>,
+                or <strong>has a scheduled coupling ahead</strong>.
+                Scheduled coupling and uncoupling happen automatically, so this is for when the timetable is disrupted.
+            </p>
+            <ul>
+                <li><strong>"Cancel coupling with B at X"</strong> — drops the scheduled coupling; each train departs on its own timetable.
+                    Use it when the partner is late and the train that arrived first is blocking the track
+                    (any later re-coupling of the same pair after a turnback is cancelled too).</li>
+                <li><strong>"Couple with B (run on C's train path)"</strong> — couples two trains that are not scheduled to couple.
+                    The two must be <strong>stopped next to each other on the same track</strong>, their <strong>combined length must fit on the track</strong>,
+                    and <strong>no more than two units</strong> can be coupled. They do not need to face the same way.
+                    You choose whose timetable the coupled train follows; the upper button is <strong>the train that was on the track first</strong> (the usual choice).
+                    The rest of the other train's timetable is <strong>cancelled</strong> (the same as terminating it short).
+                    If the followed timetable continues with a turnback, the coupled train turns back as one.</li>
+                <li><strong>"Couple with B (scheduled coupling, in the swapped order)"</strong> — appears when the two trains of a scheduled coupling
+                    arrived in the reverse order (they are not coupled automatically in that case, and you get a notice).
+                    They couple as scheduled with front and rear swapped, and uncouple at the scheduled station.</li>
+                <li><strong>"Uncouple (X stays here)"</strong> — separates them at the current station. For a scheduled coupling you choose which one stays
+                    (the rest of its timetable is cancelled). A unit that was added by an unscheduled coupling is <strong>left stabled</strong> on the spot
+                    and shows as "Spare" on the map. Later you can give it a service with <strong>"Link" in Timetable Change</strong>, the same as a spare unit.</li>
+            </ul>
+            <p>
+                To bring a second train onto a track where a train is already standing, you need a <strong>guide signal</strong>.
+                If the route allows it, setting the route with the levers opens it on a guide signal, and the arriving train stops right behind the one already there.
+                To <strong>send a reverse-order train to another track</strong> instead, change its arrival track in Timetable Change as before.
+            </p>
+            <div class="callout">
+                <strong>A coupled train is handled as one train.</strong>
+                Terminating it short also terminates its partner at the same station, and they stay coupled.
+                If either unit has a vehicle failure, both stop, and you cannot uncouple them while it lasts (you cannot run just one of them).
+                Coupling orders can be undone with <kbd>Ctrl</kbd>+<kbd>Z</kbd> too, but <strong>not after the train has moved</strong>.
+            </div>
+
             <div class="callout tip">
                 You can undo any order with <kbd>Ctrl</kbd>+<kbd>Z</kbd> (redo with <kbd>Ctrl</kbd>+<kbd>Y</kbd>).
                 The bottom of the window shows how many undos remain. However, <strong>the clock does not go back</strong>.
