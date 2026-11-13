@@ -59,16 +59,26 @@
             <li><a href="#faq">❓ よくある質問</a></li>
         </ul>
         <div class="section-title">遊びかた</div>
+        <div class="group-label">はじめる</div>
         <ul>
             <li><a href="help.html">はじめに</a></li>
+            <li><a href="lines.html">路線ガイド</a></li>
+            <li><a href="glossary.html">用語集</a></li>
+        </ul>
+        <div class="group-label">遊ぶ</div>
+        <ul>
             <li><a href="dispatch.html">運転指令編</a></li>
             <li><a href="scenario.html">シナリオモード</a></li>
+            <li><a class="active" href="coop.html">協力プレイ編</a></li>
+        </ul>
+        <div class="group-label">作る・共有する</div>
+        <ul>
             <li><a href="diagram-edit.html">ダイヤ作成編</a></li>
             <li><a href="map-editor.html">マップ作成編</a></li>
-            <li><a href="map-editor-advanced.html">マップ作成・くわしい編</a></li>
+            <li><a href="map-editor-advanced.html">マップ作成・くわしい編①：配線</a></li>
+            <li><a href="map-editor-interlocking.html">マップ作成・くわしい編②：てこ・進路・信号</a></li>
+            <li><a href="map-lint.html">残作業の一覧と直し方</a></li>
             <li><a href="workshop.html">Workshop 編</a></li>
-            <li><a class="active" href="coop.html">協力プレイ編</a></li>
-            <li><a href="glossary.html">用語集</a></li>
         </ul>
         <div class="nav-home"><a href="index.html">🏠 ヘルプトップへ戻る</a></div>
     </nav>
@@ -155,10 +165,6 @@
             </p>
             <table>
                 <tr><th>表示</th><th>内容</th></tr>
-                <tr><td><strong>担当駅</strong></td><td>ホストが部屋の窓で駅ごとに担当者を決めます。行のボタンを押すと担当が順に替わります。マップの駅名が担当者の色になり、ダイヤグラムでは駅名の左に担当者の色の小さな印が出ます。
-                    何駅かまとめて決めるときは、始点の駅を選び（ボタンで担当を決める、または駅名を押す）、終点の駅を <kbd>Shift</kbd>+クリックします。
-                    線路づたいのあいだの駅まで、始点と同じ担当に揃います（経路が複数あるときは最短の経路）。始点の担当が「なし」なら、終点までの駅の担当は外れます。
-                    <strong>色分けの表示だけ</strong>で、担当外の駅も操作できます。</td></tr>
                 <tr><td><strong>相手のカーソル</strong></td><td>ほかの人のマウスカーソルが、その人の色と名前で見えます。
                     画面の外にいるときは、画面の縁に矢印が出ます。矢印を押すと、そこへ視点が移ります。</td></tr>
                 <tr><td><strong>操作ログ</strong></td><td>ほかの人の操作は、通知ログに「〇〇さんが…」と名前つきで出ます。</td></tr>
@@ -166,6 +172,17 @@
                     その間、画面上部の帯に「受付中 n 件」と出ます（進路のときは、てこの周りにも自分の色の輪が出ます）。</td></tr>
             </table>
             <p>一時停止の扱いは<a href="#time">時間の扱い</a>をご覧ください。</p>
+
+            <h3 id="stations">担当駅</h3>
+            <p>
+                ホストが部屋の窓で、駅ごとに担当者を決めます。<strong>色分けの表示だけ</strong>で、担当外の駅も操作できます。
+            </p>
+            <ul>
+                <li>行のボタンを押すと、担当が順に替わります。</li>
+                <li>マップの駅名が担当者の色になり、ダイヤグラムでは駅名の左に担当者の色の小さな印が出ます。</li>
+                <li><strong>何駅かまとめて決める</strong> — 始点の駅を選び（ボタンで担当を決める、または駅名を押す）、終点の駅を <kbd>Shift</kbd>+クリックします。
+                    線路づたいのあいだの駅まで、始点と同じ担当に揃います（経路が複数あるときは最短の経路）。始点の担当が「なし」なら、終点までの駅の担当は外れます。</li>
+            </ul>
 
             <h3 id="pin">ピンと定型文</h3>
             <p>
@@ -221,7 +238,7 @@
                 <li><strong>合流中</strong> — 誰かが入ってくる間は、全員の時計が止まります（帯に「全員一時停止中（〇〇 さんが合流中）」）。</li>
                 <li><strong>自動では止まらない</strong> — 協力プレイ中は、ダイヤ変更や設定の窓を開いても、通知が来ても、時間は<strong>自動では止まりません</strong>
                     （自分の都合で全員を止めないためです）。落ち着いて操作したいときは <kbd>Space</kbd> で一時停止してください（全員が止まります）。</li>
-                <li><strong>早送り</strong> — 倍率を変えられるのはホストだけです。参加している人の帯には「早送り中（×N）　倍率の操作はホストだけです」と出ます。</li>
+                <li><strong>早送り</strong> — 倍率を変えられるのはホストだけです。参加している人の帯には「早送り中（×N）　倍率の操作はホストだけです」と出ます（<a href="#speed">早送りの注意</a>）。</li>
             </ul>
         </section>
 
@@ -257,7 +274,7 @@
                     ホストがロードすると、全員が同じ状態になります。</li>
                 <li><strong>参加している人</strong> — 協力プレイで遊んだ状態は保存されません。セーブ・ロードしようとすると
                     「協力プレイの参加中は、セーブと読み込みはホストが行います」と出ます。
-                    <strong>抜けたあと 1 人で続けても、その画面ではセーブ・ロードできません</strong>（保存したいときはタイトルから始め直してください）。
+                    <strong>抜けたあと 1 人で続けても、その画面ではセーブ・ロードできません</strong>（「協力プレイに参加した画面では、セーブと読み込みはできません（タイトルに戻ると使えます）」と出ます。保存したいときはタイトルから始め直してください）。
                     1 人用の自動保存も書き換わりません。</li>
             </ul>
         </section>

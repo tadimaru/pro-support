@@ -59,16 +59,26 @@
             <li><a href="#faq">❓ Frequently Asked Questions</a></li>
         </ul>
         <div class="section-title">How to Play</div>
+        <div class="group-label">Start Here</div>
         <ul>
             <li><a href="help.en.html">Getting Started</a></li>
+            <li><a href="lines.en.html">Line Overview</a></li>
+            <li><a href="glossary.en.html">Glossary</a></li>
+        </ul>
+        <div class="group-label">Play</div>
+        <ul>
             <li><a href="dispatch.en.html">Dispatching</a></li>
             <li><a href="scenario.en.html">Scenario Mode</a></li>
+            <li><a class="active" href="coop.en.html">Co-op</a></li>
+        </ul>
+        <div class="group-label">Create &amp; Share</div>
+        <ul>
             <li><a href="diagram-edit.en.html">Timetable Builder</a></li>
             <li><a href="map-editor.en.html">Map Editor</a></li>
-            <li><a href="map-editor-advanced.en.html">Map Editor: Advanced</a></li>
+            <li><a href="map-editor-advanced.en.html">Map Editor: Advanced 1 — Track Layout</a></li>
+            <li><a href="map-editor-interlocking.en.html">Map Editor: Advanced 2 — Levers, Routes &amp; Signals</a></li>
+            <li><a href="map-lint.en.html">To-Do List and Fixes</a></li>
             <li><a href="workshop.en.html">Workshop</a></li>
-            <li><a class="active" href="coop.en.html">Co-op</a></li>
-            <li><a href="glossary.en.html">Glossary</a></li>
         </ul>
         <div class="nav-home"><a href="index.en.html">🏠 Back to Help Center</a></div>
     </nav>
@@ -155,10 +165,6 @@
             </p>
             <table>
                 <tr><th>Display</th><th>Description</th></tr>
-                <tr><td><strong>Assigned stations</strong></td><td>The host assigns a player to each station in the room window. Pressing a row's button cycles through the players. Station names on the map turn that player's color, and in the diagram a small mark in that color appears to the left of the station name.
-                    To assign several stations at once, pick a starting station (set its player with the button, or click its name), then <kbd>Shift</kbd>+click the end station.
-                    Every station along the track between them gets the same player as the starting station (the shortest route if there is more than one). If the starting station has no player, every station up to the end station loses theirs.
-                    <strong>It is only color coding</strong>; you can still operate stations that aren't assigned to you.</td></tr>
                 <tr><td><strong>Other players' cursors</strong></td><td>You can see other players' mouse cursors in their color, with their name.
                     When a cursor is off screen, an arrow appears at the edge of the screen. Click the arrow to move your view there.</td></tr>
                 <tr><td><strong>Action log</strong></td><td>Other players' actions appear in the notification log with their name, as in "(name) ...".</td></tr>
@@ -166,6 +172,17 @@
                     Meanwhile, "n pending" appears in the band at the top of the screen (for a route, a ring in your color also appears around the lever).</td></tr>
             </table>
             <p>For how pausing works, see <a href="#time">Time</a>.</p>
+
+            <h3 id="stations">Assigned stations</h3>
+            <p>
+                The host assigns a player to each station in the room window. <strong>It is only color coding</strong>; you can still operate stations that aren't assigned to you.
+            </p>
+            <ul>
+                <li>Pressing a row's button cycles through the players.</li>
+                <li>Station names on the map turn that player's color, and in the diagram a small mark in that color appears to the left of the station name.</li>
+                <li><strong>Assigning several stations at once</strong>: pick a starting station (set its player with the button, or click its name), then <kbd>Shift</kbd>+click the end station.
+                    Every station along the track between them gets the same player as the starting station (the shortest route if there is more than one). If the starting station has no player, every station up to the end station loses theirs.</li>
+            </ul>
 
             <h3 id="pin">Pings and quick messages</h3>
             <p>
@@ -221,7 +238,7 @@
                 <li><strong>While someone syncs</strong>: everyone's clock stops while a player is joining (the band shows "Everyone paused ((name) is syncing)").</li>
                 <li><strong>No automatic pausing</strong>: during co-op, time <strong>does not stop automatically</strong> when you open the Timetable Change or Settings window or when a notification arrives
                     (so that one player's screen doesn't stop everyone). If you want to work calmly, pause with <kbd>Space</kbd> (everyone is paused).</li>
-                <li><strong>Fast-forward</strong>: only the host can change the speed. Joining players see "Fast-forward (×N) – Only the host can change speed" in the band.</li>
+                <li><strong>Fast-forward</strong>: only the host can change the speed. Joining players see "Fast-forward (×N) – Only the host can change speed" in the band (see <a href="#speed">A Note on Fast-Forward</a>).</li>
             </ul>
         </section>
 
@@ -257,7 +274,7 @@
                     When the host loads, everyone gets the same state.</li>
                 <li><strong>Joining players</strong>: the state of a co-op game is not saved. Trying to save or load shows
                     "While joined in co-op, the host handles saving and loading".
-                    <strong>Even if you keep playing solo after leaving, you can't save or load on that screen</strong> (to save, start again from the title screen).
+                    <strong>Even if you keep playing solo after leaving, you can't save or load on that screen</strong> ("Saving and loading are not available in a session joined from co-op (return to the title screen to use them)" appears; to save, start again from the title screen).
                     Your single-player autosave is not overwritten either.</li>
             </ul>
         </section>

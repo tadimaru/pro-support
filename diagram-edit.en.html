@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Timetable Builder | Railway Dispatcher Pro</title>
-    <meta name="description" content="Editing train paths, assigning vehicles, the train type list, preview runs, and timetable checks.">
+    <meta name="description" content="Editing train paths, setting up coupling, assigning vehicles, the train type list, preview runs, and timetable checks.">
     <link rel="alternate" hreflang="ja" href="https://tadimaru.github.io/pro-support/diagram-edit.html">
     <link rel="alternate" hreflang="en" href="https://tadimaru.github.io/pro-support/diagram-edit.en.html">
     <link rel="alternate" hreflang="x-default" href="https://tadimaru.github.io/pro-support/diagram-edit.en.html">
@@ -49,6 +49,8 @@
             <li><a href="#workflow">🧭 The Order of Work</a></li>
             <li><a href="#scenario-settings">⚙️ Scenario Settings</a></li>
             <li><a href="#edit-lines">🚆 F2 Edit Train Paths</a></li>
+            <li><a href="#route-stops">🛤 Route and Stops (the &quot;Path&quot; Field)</a></li>
+            <li><a href="#connections">🔗 How Trains Connect</a></li>
             <li><a href="#vehicles">🚃 F3 Duty Assignment</a></li>
             <li><a href="#train-numbers">🔢 Bulk Train Numbering</a></li>
             <li><a href="#classes">🏷 F4 Train Types</a></li>
@@ -58,16 +60,26 @@
             <li><a href="#to-play">🔁 Playing a Timetable You Made</a></li>
         </ul>
         <div class="section-title">How to Play</div>
+        <div class="group-label">Start Here</div>
         <ul>
             <li><a href="help.en.html">Getting Started</a></li>
+            <li><a href="lines.en.html">Line Overview</a></li>
+            <li><a href="glossary.en.html">Glossary</a></li>
+        </ul>
+        <div class="group-label">Play</div>
+        <ul>
             <li><a href="dispatch.en.html">Dispatching</a></li>
             <li><a href="scenario.en.html">Scenario Mode</a></li>
+            <li><a href="coop.en.html">Co-op</a></li>
+        </ul>
+        <div class="group-label">Create &amp; Share</div>
+        <ul>
             <li><a class="active" href="diagram-edit.en.html">Timetable Builder</a></li>
             <li><a href="map-editor.en.html">Map Editor</a></li>
-            <li><a href="map-editor-advanced.en.html">Map Editor: Advanced</a></li>
+            <li><a href="map-editor-advanced.en.html">Map Editor: Advanced 1 — Track Layout</a></li>
+            <li><a href="map-editor-interlocking.en.html">Map Editor: Advanced 2 — Levers, Routes &amp; Signals</a></li>
+            <li><a href="map-lint.en.html">To-Do List and Fixes</a></li>
             <li><a href="workshop.en.html">Workshop</a></li>
-            <li><a href="coop.en.html">Co-op</a></li>
-            <li><a href="glossary.en.html">Glossary</a></li>
         </ul>
         <div class="nav-home"><a href="index.en.html">🏠 Back to Help Center</a></div>
     </nav>
@@ -96,15 +108,15 @@
             <h2>🧭 The Order of Work</h2>
             <p>
                 The tools are lined up in the <strong>"Edit Timetable"</strong> menu at the top.
-                The order of the keys (<kbd>F2</kbd>→<kbd>F6</kbd>) is roughly the order of the work.
+                The key numbers (<kbd>F2</kbd> to <kbd>F6</kbd>) don't quite follow the order of the work. Usually you go in this order:
             </p>
             <ol class="step-list">
                 <li><strong>Scenario Settings</strong> — Decide what time the timetable starts.</li>
-                <li><strong><kbd>F2</kbd> Edit Train Paths</strong> — Create trains and set their times, routes, and stops.
-                    If a train type you want doesn't exist yet, create it in <kbd>F4</kbd> first.</li>
-                <li><strong><kbd>F3</kbd> Duty Assignment</strong> — Place the vehicles that will run those trains on station tracks.
-                    <strong>"Bulk Train Numbering"</strong>, which numbers trains by rule, is used after duty assignment.</li>
-                <li><strong><kbd>F4</kbd> Train Types</strong> — Set up train types (local, rapid, and so on) and their calling points, dwell times, maximum speeds (also per section), and running times.</li>
+                <li><strong><kbd>F4</kbd> Train Types</strong> — Set up train types (local, rapid, and so on) and their calling points, dwell times, maximum speeds (also per section), and running times.
+                    If a train type you want doesn't exist yet, create it here before making train paths.</li>
+                <li><strong><kbd>F2</kbd> Edit Train Paths</strong> — Create trains and set their times, routes, and stops.</li>
+                <li><strong><kbd>F3</kbd> Duty Assignment</strong> — Place the vehicles that will run those trains on station tracks.</li>
+                <li><strong>Bulk Train Numbering</strong> — After duty assignment, number the trains by rule.</li>
                 <li><strong><kbd>F5</kbd> Preview (test run)</strong> — Actually run the trains and check that the timetable is workable.</li>
                 <li><strong><kbd>F6</kbd> Timetable Check</strong> — Check for duplicate track use and inconsistent links.</li>
             </ol>
@@ -272,8 +284,13 @@
                 <strong>"Delete the N selected train paths"</strong> at the bottom of the window deletes all the selected train paths. A confirmation appears, and they are deleted when you press <strong>"Delete"</strong>.
                 Service links to the deleted train paths are removed (the same as deleting one). A single <kbd>Ctrl</kbd>+<kbd>Z</kbd> brings them all back. The selection is cleared after deleting.
             </p>
+        </section>
 
-            <h3>Adjusting the Route and Stops (the "Path" Field)</h3>
+        <section id="route-stops">
+            <h2>🛤 Route and Stops (the "Path" Field)</h2>
+            <p>
+                Extra stops, dwell seconds, switch directions, the final stop and the destination are changed in the "Path" field of the <kbd>F2</kbd> window.
+            </p>
             <p>The stations and switches the selected train path passes are listed from top to bottom.</p>
             <p>
                 <strong>Clicking a station row (the station name) opens that station's timetable</strong> (in the <a href="dispatch.en.html#line-guide">Line Guide</a>).
@@ -329,7 +346,14 @@
                 If there are routes through that switch, their start levers and end levers light up too (with "⚠No route registered for this direction," only the switch lights up).
                 Pressing a position button also lights up the location after the change. The blinking stops when you select another train path, perform an operation that changes the path's route (changing train type, car type, origin, final stop, or switch position), when the clock starts or stops during a test run, or when you leave edit mode.
             </div>
+        </section>
 
+        <section id="connections">
+            <h2>🔗 How Trains Connect</h2>
+            <p>
+                The <kbd>F2</kbd> window is also where you set up how trains connect to each other:
+                the same vehicle becoming the next train (link services), changing type partway while staying the same train, and running two trains together (coupling and uncoupling).
+            </p>
             <h3>Link Services (Turnback Connections)</h3>
             <p>
                 This creates a connection in which a train, after reaching its final stop, <strong>becomes the next train with the same vehicle</strong>.
@@ -351,6 +375,21 @@
                 Select the train path to see which train uses the track and when, in the caption on the diagram. Link it to a next service, or make it end on a track nobody uses (such as a siding).
                 Train paths that end on a track nobody uses later (such as the last stabling of the day) don't get the ring.
             </div>
+            <h3>Linking All Turnbacks at One-Track Stations</h3>
+            <p>
+                <strong>"Whole timetable: link all turnbacks at stations with only one track"</strong>, above the window's train list,
+                links, across the whole timetable, each train path that arrives at a station with only one track (such as a terminal with one platform and one track)
+                with <strong>a train path that later departs from the same track</strong>.
+                It has nothing to do with the train path you have selected.
+            </p>
+            <ul>
+                <li>An arriving train path is linked to the first train path that departs from the same track after it (since there is only one track, the partner is determined by that).
+                    If there isn't enough turnback time (20 seconds in the same direction, 60 seconds in the opposite direction), it isn't linked and you are notified</li>
+                <li>Services that are already linked are left alone. It doesn't link train paths with a different car type, or train paths that are the head of a vehicle placement</li>
+                <li>The first press shows how many will be linked. <strong>Press again within 6 seconds to link them</strong> (you can go back with <kbd>Ctrl</kbd>+<kbd>Z</kbd>).
+                    Train paths that weren't linked are listed in the log with the reason (if there are no pairs to link, the reason appears on the first press).
+                    Train paths that are stabled at the end of the day normally have no partner, so only their count is shown</li>
+            </ul>
             <h3 id="same-train">Changing Train Type Partway / Keeping a Switchback as the Same Train</h3>
             <p>
                 A train path has a single direction and a single train type. For a train whose type changes at an intermediate station
@@ -406,21 +445,6 @@
                 Coupled rows show "＋" before the station name in the Path field. During play, a coupled train's label shows both train numbers, such as "1001M＋1201M",
                 and the train info panel shows the front and rear trainsets with their own destinations. Deleting the partner train path also removes the coupling.
             </p>
-            <h3>Linking All Turnbacks at One-Track Stations</h3>
-            <p>
-                <strong>"Whole timetable: link all turnbacks at stations with only one track"</strong>, above the window's train list,
-                links, across the whole timetable, each train path that arrives at a station with only one track (such as a terminal with one platform and one track)
-                with <strong>a train path that later departs from the same track</strong>.
-                It has nothing to do with the train path you have selected.
-            </p>
-            <ul>
-                <li>An arriving train path is linked to the first train path that departs from the same track after it (since there is only one track, the partner is determined by that).
-                    If there isn't enough turnback time (20 seconds in the same direction, 60 seconds in the opposite direction), it isn't linked and you are notified</li>
-                <li>Services that are already linked are left alone. It doesn't link train paths with a different car type, or train paths that are the head of a vehicle placement</li>
-                <li>The first press shows how many will be linked. <strong>Press again within 6 seconds to link them</strong> (you can go back with <kbd>Ctrl</kbd>+<kbd>Z</kbd>).
-                    Train paths that weren't linked are listed in the log with the reason (if there are no pairs to link, the reason appears on the first press).
-                    Train paths that are stabled at the end of the day normally have no partner, so only their count is shown</li>
-            </ul>
         </section>
 
         <section id="vehicles">
@@ -474,6 +498,11 @@
             <p>
                 Menu: <strong>"Edit Timetable → Bulk Train Numbering"</strong>. It runs as soon as you press it (there is nothing to enter).
             </p>
+            <div class="tldr">
+                <strong>In short:</strong> Use it <strong>after Duty Assignment (<kbd>F3</kbd>)</strong>.
+                If the trainset numbers in the roster are all odd, <strong>trains in one direction get odd numbers and trains in the other get even numbers</strong>.
+                <strong>Numbers you set by hand are overwritten too</strong>.
+            </div>
             <p>
                 It follows rolling stock duties (the work each trainset does in a day) and through trains coming from portals, and renumbers trains by the rule <strong>"hour" of the departure time + number + letter</strong>.
                 If the trainset numbers in the roster (the list of vehicles placed in Duty Assignment) are <strong>all odd</strong> (the numbers given by auto-generating duties),
@@ -484,7 +513,8 @@
                 If there is even one trainset number that is even or not numeric (such as 01, 02, 03... in rosters up to v0.4.1, or <code>KS</code>),
                 trains are numbered as before by <strong>"hour + trainset number + letter"</strong> (<code>701A</code>, <code>702A</code>, <code>7KSA</code>).
             </p>
-            <p id="train-number-through">
+            <div class="callout" id="train-number-through">
+                <strong>More detail: numbers for through trains from portals</strong><br>
                 <strong>Through trains coming from portals</strong> aren't in the roster, but at this point each through-train trainset is assigned a <strong>temporary trainset number</strong>,
                 and they are numbered by the same rule. Temporary trainset numbers are not written to the roster.
                 Temporary trainset numbers are given in order of departure time, starting from the next block after the largest trainset number in the roster (including spares), leaving room for spares
@@ -492,7 +522,7 @@
                 If there are too many trainsets to fit in 2 digits, unused numbers are used (if even numbers are mixed in, train numbers are assigned by "hour + trainset number").
                 If you renumber after adding or removing through trains, changing their departure times, or adding trainsets (including spares) to the roster, the through-train numbers may shift.
                 Even on a map where the roster is empty and every train comes from a portal, numbering starts from 01.
-            </p>
+            </div>
             <div class="callout warn">
                 Except for through trains, <strong>Duty Assignment (<kbd>F3</kbd>) must be done first</strong>.
                 If the roster is empty (or all spares), trains departing from stations get no number and you are told to create the roster
@@ -624,7 +654,9 @@
                 It lists inconsistencies in the timetable and places likely to jam.
                 <strong>Click a row to select that train path and scroll to the time of the problem</strong>.
             </p>
-            <h3>🔴 Critical — Trains won't run correctly unless you fix these</h3>
+            <h3>Common items</h3>
+            <p>Rows come in two levels: <strong>🔴 Critical</strong>, which must be fixed for trains to run correctly, and <strong>🟡 Warning</strong>, where trains still run.</p>
+            <h4>🔴 Critical — Trains won't run correctly unless you fix these</h4>
             <ul>
                 <li>A train path has no stations (the timetable is empty)</li>
                 <li>Times go backward within the same train</li>
@@ -632,19 +664,16 @@
                 <li>The linking train's final stop doesn't match the linked-to train's origin</li>
                 <li>The turnback time is negative (the next train departs before this one arrives)</li>
                 <li>Two train paths are linked to the same train path (release one of the links)</li>
-                <li>A car type, station, track, or track section that isn't on the map is used (this appears after you fix the map; fix it with <a href="#recalc">"Recalculate All Paths"</a> below or by choosing again on the train path)</li>
                 <li>A coupling setting is broken — the partner train path doesn't exist / the coupling station or track differs between the two / the calling points, tracks or route differ in the coupled section /
                     the front/rear setting doesn't match the arrival order (the later train enters from the same side as the earlier one) / three trainsets would be coupled / the same pair is set twice /
                     the combined length doesn't fit on the track / coupling is set on a final-stop row (set it on the origin row of the next train path that continues) /
                     the uncoupling station comes before the coupling station / the partner train path ends partway through the coupled section</li>
             </ul>
-            <h3>🟡 Warning — Trains will run, but may jam or not run as intended</h3>
+            <h4>🟡 Warning — Trains will run, but may jam or not run as intended</h4>
             <ul>
                 <li>Two trains start from the same track circuit less than 2 minutes apart</li>
                 <li>Trains whose occupancy times overlap on the same track at the same station</li>
                 <li>A train is planned to pass through a track where another train is stopped (it jams behind and can't overtake)</li>
-                <li>No route can be set with a switch in its current direction (the same as "⚠Other direction" in the Path field; switch the direction or fix it with <a href="#recalc">"Recalculate All Paths"</a>)</li>
-                <li>A switch direction is set for a switch that isn't on the map (the setting is ignored and the train runs with an automatically chosen direction)</li>
                 <li>Linked trains have <strong>mismatched car types</strong>
                     (they run with the same vehicle, so the actual running uses the previous train path's car type performance)</li>
                 <li>A path is marked "same train as next path" but isn't linked to a next path, or the same train's chain of paths forms a loop
@@ -669,6 +698,17 @@
                 This is <strong>a drafting aid, not a safety device</strong>.
                 Train paths involved in warnings are highlighted in red on the diagram even when the window isn't open.
             </div>
+
+            <h3>Items that appear after fixing the map</h3>
+            <p>
+                After you fix the map's tracks, levers or routes (or when a subscribed map changes because its author updated it), the following may appear.
+                Most of them can be fixed all at once with "Recalculate All Paths" just below.
+            </p>
+            <ul>
+                <li>🔴 <strong>Critical</strong> — A car type, station, track, or track section that isn't on the map is used (this appears after you fix the map; fix it with <a href="#recalc">"Recalculate All Paths"</a> below or by choosing again on the train path)</li>
+                <li>🟡 <strong>Warning</strong> — No route can be set with a switch in its current direction (the same as "⚠Other direction" in the Path field; switch the direction or fix it with <a href="#recalc">"Recalculate All Paths"</a>)</li>
+                <li>🟡 <strong>Warning</strong> — A switch direction is set for a switch that isn't on the map (the setting is ignored and the train runs with an automatically chosen direction)</li>
+            </ul>
 
             <h3 id="recalc">After Fixing the Map, "Recalculate All Paths"</h3>
             <p>

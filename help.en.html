@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Getting Started | Railway Dispatcher Pro</title>
-    <meta name="description" content="What Railway Dispatcher Pro is about, how to read the screen, and the basic controls for dispatching a whole line.">
+    <meta name="description" content="Start here if you are new: choosing how to play, reading the screen and map, time, saving and settings, all the keys, and common questions.">
     <link rel="alternate" hreflang="ja" href="https://tadimaru.github.io/pro-support/help.html">
     <link rel="alternate" hreflang="en" href="https://tadimaru.github.io/pro-support/help.en.html">
     <link rel="alternate" hreflang="x-default" href="https://tadimaru.github.io/pro-support/help.en.html">
@@ -57,16 +57,26 @@
             <li><a href="#faq">❓ Frequently Asked Questions</a></li>
         </ul>
         <div class="section-title">How to Play</div>
+        <div class="group-label">Start Here</div>
         <ul>
             <li><a class="active" href="help.en.html">Getting Started</a></li>
+            <li><a href="lines.en.html">Line Overview</a></li>
+            <li><a href="glossary.en.html">Glossary</a></li>
+        </ul>
+        <div class="group-label">Play</div>
+        <ul>
             <li><a href="dispatch.en.html">Dispatching</a></li>
             <li><a href="scenario.en.html">Scenario Mode</a></li>
+            <li><a href="coop.en.html">Co-op</a></li>
+        </ul>
+        <div class="group-label">Create &amp; Share</div>
+        <ul>
             <li><a href="diagram-edit.en.html">Timetable Builder</a></li>
             <li><a href="map-editor.en.html">Map Editor</a></li>
-            <li><a href="map-editor-advanced.en.html">Map Editor: Advanced</a></li>
+            <li><a href="map-editor-advanced.en.html">Map Editor: Advanced 1 — Track Layout</a></li>
+            <li><a href="map-editor-interlocking.en.html">Map Editor: Advanced 2 — Levers, Routes &amp; Signals</a></li>
+            <li><a href="map-lint.en.html">To-Do List and Fixes</a></li>
             <li><a href="workshop.en.html">Workshop</a></li>
-            <li><a href="coop.en.html">Co-op</a></li>
-            <li><a href="glossary.en.html">Glossary</a></li>
         </ul>
         <div class="nav-home"><a href="index.en.html">🏠 Back to Help Center</a></div>
     </nav>
@@ -84,8 +94,11 @@
             <div class="callout tip">
                 This page is the <strong>starting point for everything</strong>. For actual dispatching, open
                 <a href="dispatch.en.html">Dispatching</a>; to make your own timetables, open
-                <a href="diagram-edit.en.html">Timetable Builder</a>; and if you get lost in railway terminology, open the
-                <a href="glossary.en.html">Glossary</a>.
+                <a href="diagram-edit.en.html">Timetable Builder</a>; for what each line is like and its track numbering, open the
+                <a href="lines.en.html">Line Overview</a>; and if you get lost in railway terminology, open the
+                <a href="glossary.en.html">Glossary</a>.<br>
+                This page runs from <strong>getting started</strong> (ways to play, basic flow) to <strong>playing</strong> (screen, map, time, saving, settings, keys)
+                to <strong>when you are stuck</strong> (FAQ).
             </div>
         </section>
 
@@ -96,7 +109,8 @@
                 <li><strong>Scenario</strong> — A hands-on mode where you deal with trouble. Train failures and service suspensions occur, and you aim to meet the
                     <strong>objectives</strong>. → <a href="scenario.en.html">Scenario Mode</a></li>
                 <li><strong>Sandbox</strong> — A practice mode where you dispatch services freely. There are no set goals;
-                    choose any timetable you like and run a whole day. <strong>This is the only mode with autosave</strong>.</li>
+                    choose any timetable you like and run a whole day. <strong>This is the only mode with autosave</strong>.
+                    → <a href="dispatch.en.html">Dispatching</a></li>
                 <li><strong>Co-op</strong> — An online mode where you dispatch together with Steam friends.
                     → <a href="coop.en.html">Co-op</a></li>
                 <li><strong>Tutorial</strong> — An introductory mode where you learn the controls from scratch. There are <strong>5 tutorials in all</strong>,
@@ -135,7 +149,9 @@
                 <li>On the title screen, choose how to play, then choose a line. For a scenario, pick the scenario;
                     for Sandbox, pick a timetable and a <strong>start time</strong>
                     (besides "From first train", you can start on the hour, such as 7:00. Times marked <strong>*</strong> take
-                    tens of seconds the first time only, because the game fast-simulates up to that time; after that they start instantly).</li>
+                    tens of seconds the first time only, because the game fast-simulates up to that time; after that they start instantly).
+                    What each line is like is described in the <a href="lines.en.html">Line Overview</a>.
+                    If you have unfinished Sandbox progress, a prompt appears here (<a href="#resume">Continuing Where You Left Off</a>).</li>
                 <li>Even after loading finishes, <strong>time is still stopped</strong>.
                     Start the clock with <strong>"Gameplay → Start Game"</strong> in the top menu.</li>
                 <li>Trains run according to the planned timetable. <strong>By default, all routes are set automatically</strong>,
@@ -163,6 +179,52 @@
                 restore it with "Window → Reset Window Positions".
             </p>
 
+            <h3 id="menus">Top Menu Items</h3>
+            <p>
+                Which top menu items appear depends on the mode you are in.
+                Items you can't use are grayed out, and a menu with no items at all ("Edit Timetable" during play, "Gameplay" in the Timetable Builder) is grayed out as a whole.
+                The Map Editor screen has its own menus (<a href="map-editor.en.html">Map Editor</a>).
+            </p>
+            <table>
+                <tr><th style="width:14%;">Menu</th><th style="width:30%;">Item</th><th style="width:26%;">Shown</th><th>Details</th></tr>
+                <tr><td rowspan="10"><strong>System</strong></td>
+                    <td>Save Timetable &amp; Duties (Ctrl+S)</td><td>Timetable Builder</td><td><a href="diagram-edit.en.html#save">Timetable Builder</a></td></tr>
+                <tr><td>Open Timetable... / Save As...</td><td>Timetable Builder</td><td><a href="diagram-edit.en.html#save">Timetable Builder</a></td></tr>
+                <tr><td>Save/Load...</td><td>Play (except tutorials)</td><td><a href="#save">Saving and Loading</a></td></tr>
+                <tr><td>Edit This Timetable / Play This Timetable</td><td>Play / Timetable Builder (not available during co-op)</td><td><a href="diagram-edit.en.html#to-play">Timetable Builder</a></td></tr>
+                <tr><td>Restart Scenario from Beginning</td><td>Scenario</td><td><a href="scenario.en.html#conditions">Scenario Mode</a></td></tr>
+                <tr><td>Return to Title</td><td>Always</td><td><a href="#save">Saving and Loading</a></td></tr>
+                <tr><td>Quit Game (Shift+Esc)</td><td>Always</td><td><a href="#settings">Settings Screen</a></td></tr>
+                <tr><td>Settings (Esc)</td><td>Always</td><td><a href="#settings">Settings Screen</a></td></tr>
+                <tr><td>Help (F1)</td><td>Always</td><td>Opens Dispatching during play and Timetable Builder while building a timetable</td></tr>
+                <tr><td>Open Screenshot Folder (F12 to capture)</td><td>Always</td><td><a href="#save">Saving and Loading</a></td></tr>
+                <tr><td rowspan="8"><strong>Edit Timetable</strong></td>
+                    <td>Scenario Settings</td><td>Timetable Builder</td><td><a href="diagram-edit.en.html#scenario-settings">Timetable Builder</a></td></tr>
+                <tr><td>Edit Train Paths (F2)</td><td>Timetable Builder</td><td><a href="diagram-edit.en.html#edit-lines">Timetable Builder</a></td></tr>
+                <tr><td>Bulk Train Numbering</td><td>Timetable Builder</td><td><a href="diagram-edit.en.html#train-numbers">Timetable Builder</a></td></tr>
+                <tr><td>Recalculate All Paths...</td><td>Timetable Builder</td><td><a href="diagram-edit.en.html#recalc">Timetable Builder</a></td></tr>
+                <tr><td>Duty Assignment (F3)</td><td>Timetable Builder</td><td><a href="diagram-edit.en.html#vehicles">Timetable Builder</a></td></tr>
+                <tr><td>Train Types (F4)</td><td>Timetable Builder</td><td><a href="diagram-edit.en.html#classes">Timetable Builder</a></td></tr>
+                <tr><td>Preview (Test Run)... (F5)</td><td>Timetable Builder</td><td><a href="diagram-edit.en.html#preview">Timetable Builder</a></td></tr>
+                <tr><td>Timetable Check (F6)</td><td>Timetable Builder</td><td><a href="diagram-edit.en.html#validation">Timetable Builder</a></td></tr>
+                <tr><td rowspan="7"><strong>Gameplay</strong></td>
+                    <td>Start Game</td><td>Play (only before starting)</td><td><a href="#flow">Basic Flow</a></td></tr>
+                <tr><td>Station Control...</td><td>Play</td><td><a href="dispatch.en.html#station-control">Dispatching</a></td></tr>
+                <tr><td>Trigger Incident...</td><td>Play (in scenarios and tutorials, only clearing, after the end time; not available to players who joined a co-op room)</td><td><a href="dispatch.en.html#incidents">Dispatching</a></td></tr>
+                <tr><td>Hold / Release Departures...</td><td>Play</td><td><a href="dispatch.en.html#commands">Dispatching</a></td></tr>
+                <tr><td>Pause (Space)</td><td>Play (after starting)</td><td><a href="#time">Time Controls</a></td></tr>
+                <tr><td>Co-op: Room Window</td><td>During co-op</td><td><a href="coop.en.html#host">Co-op</a></td></tr>
+                <tr><td>Co-op: Quit...</td><td>During co-op</td><td><a href="coop.en.html#leave">Co-op</a></td></tr>
+                <tr><td rowspan="7"><strong>Window</strong></td>
+                    <td>Show Diagram</td><td>Always</td><td><a href="dispatch.en.html#diagram-view">Dispatching</a></td></tr>
+                <tr><td>Add Diagram Window</td><td>Play</td><td><a href="dispatch.en.html#diagram-view">Dispatching</a></td></tr>
+                <tr><td>Show Log</td><td>Always</td><td><a href="#log">About the Notification Log</a></td></tr>
+                <tr><td>Train Info</td><td>While a train is selected</td><td><a href="dispatch.en.html#train-info">Dispatching</a></td></tr>
+                <tr><td>Orders</td><td>Play (while a train is selected)</td><td><a href="dispatch.en.html#commands">Dispatching</a></td></tr>
+                <tr><td>Line Guide (F7)</td><td>Always</td><td><a href="dispatch.en.html#line-guide">Dispatching</a></td></tr>
+                <tr><td>Reset Window Positions</td><td>Always</td><td>Puts windows back in their original positions</td></tr>
+            </table>
+
             <h3>Track and Signal Colors</h3>
             <p>Track circuits on the map (each one is a single section of track) change color depending on their state.</p>
             <ul>
@@ -187,77 +249,9 @@
 
             <h3 id="track-direction">Reading Track Numbers and Directions</h3>
             <p>
-                Which way trains on "Track 1" and "Track 2" are heading follows a rule set for each line.
+                Which way trains on "Track 1" and "Track 2" are heading (each line's rules for track numbers and directions)
+                has moved to <a href="lines.en.html#track-direction">Line Overview (Track Numbers and Directions)</a>.
             </p>
-            <p><strong>Sendai Regional Railway</strong></p>
-            <ul>
-                <li><strong>Track 1 = toward Hiyoridai</strong></li>
-                <li><strong>Track 2 = toward Kyujo-mae</strong></li>
-            </ul>
-            <p>
-                The exception is <strong>Fukushidai-mae Station</strong>, which has a passing loop: <strong>Tracks 1 and 2 are toward Hiyoridai</strong>
-                (Track 1 is the passing loop, Track 2 the main line), and <strong>Tracks 3 and 4 are toward Kyujo-mae</strong>
-                (Track 3 is the main line, Track 4 is for turnbacks).
-            </p>
-            <p><strong>Uchibo Electric Railway</strong></p>
-            <ul>
-                <li><strong>Track 1 = toward Hatsudensho-mae</strong> (toward Golf Course on the Yokota Line)</li>
-                <li><strong>Track 2 = toward Dentetsu-Chiba</strong> (toward Dentetsu-Anegasaki on the Yokota Line)</li>
-            </ul>
-            <p>The exceptions are stations with 2 platforms and 4 tracks, and dead-end stations.</p>
-            <ul>
-                <li><strong>Dentetsu-Kamatori</strong> — Tracks 1 and 2 are toward Hatsudensho-mae, Tracks 3 and 4 toward Dentetsu-Chiba (Tracks 1 and 4 are passing loops)</li>
-                <li><strong>Ichihara</strong> — Tracks 1 and 2 are toward Hatsudensho-mae, Tracks 3 and 4 toward Dentetsu-Chiba (Tracks 1 and 4 are passing loops)</li>
-                <li><strong>Dentetsu-Anegasaki</strong> — Tracks 1 and 2 are toward Hatsudensho-mae and Golf Course, Tracks 3 and 4 toward Dentetsu-Chiba
-                    (the inner Tracks 2 and 3 are used by Yokota Line trains)</li>
-                <li><strong>Dentetsu-Kisarazu</strong> — Tracks 1 and 2 are toward Hatsudensho-mae, Tracks 3 and 4 toward Dentetsu-Chiba</li>
-                <li><strong>Dentetsu-Chiba, Hatsudensho-mae, Golf Course</strong> — Dead-end stations, where trains in both directions arrive and depart at every platform</li>
-            </ul>
-            <p><strong>Yokohama New Urban Railway Line 3</strong></p>
-            <ul>
-                <li><strong>Track 1 = toward Futamatagawa</strong></li>
-                <li><strong>Track 2 = toward Hiyoshi</strong></li>
-            </ul>
-            <p>The exceptions are Tsurumi Station, which has 2 platforms and 3 tracks, and dead-end stations.</p>
-            <ul>
-                <li><strong>Tsurumi</strong> — Track 1 is toward Futamatagawa, Track 3 toward Hiyoshi. <strong>Track 2 (the middle track)</strong> between them is
-                    used for turnbacks and for moves to and from the depot, and trains in both directions arrive and depart there</li>
-                <li><strong>Hiyoshi, Futamatagawa</strong> — Dead-end stations, where trains in both directions arrive and depart at every platform</li>
-            </ul>
-            <p><strong>New Chitose Airport Access Line</strong></p>
-            <ul>
-                <li><strong>Track 1 = toward New Chitose Airport and Lake Shikotsu Onsen</strong></li>
-                <li><strong>Track 2 = toward Sapporo</strong> (on the airport side of Kenkyujo-mae, trains toward Sapporo (Subway) that run onto the subway use it too)</li>
-            </ul>
-            <p>On the subway section (Sapporo (Subway) to Fukuzumi), <strong>Track 1 is toward Kenkyujo-mae</strong> and <strong>Track 2 is toward Sapporo (Subway)</strong>.</p>
-            <p>The exceptions are stations with 3 or more tracks, the single-track section to Lake Shikotsu Onsen, and dead-end stations.</p>
-            <ul>
-                <li><strong>Yamahana, Minami-Hiragishi</strong> — Tracks 1 and 2 are toward New Chitose Airport, Tracks 3 and 4 toward Sapporo</li>
-                <li><strong>Kenkyujo-mae</strong> — Track 1 is toward New Chitose Airport, Track 4 toward Sapporo. The inner Tracks 2 and 3 are used by trains running to and from the subway:
-                    Track 2 is toward New Chitose Airport, Track 3 toward Sapporo (Subway)</li>
-                <li><strong>Kiyota, Utsukushigaoka, Kitahiroshima</strong> — Tracks 1 and 2 are toward New Chitose Airport, Tracks 3 and 4 toward Sapporo and Sapporo (Subway)</li>
-                <li><strong>Eniwa</strong> — Tracks 1 and 2 are toward New Chitose Airport, Track 3 toward Sapporo</li>
-                <li><strong>New Chitose Airport</strong> — Many trains turn back here, and trains in both directions arrive and depart at every platform</li>
-                <li><strong>Izumisawa, Suimeikyo, Nishimori</strong> (single-track section) — At Izumisawa, Track 1 is toward Lake Shikotsu Onsen and Track 2 toward New Chitose Airport.
-                    At Suimeikyo, where trains pass each other, trains in both directions use both tracks. Nishimori has only one platform</li>
-                <li><strong>Sapporo, Lake Shikotsu Onsen, Sapporo (Subway)</strong> — Dead-end stations, where trains in both directions arrive and depart at every platform</li>
-            </ul>
-            <p><strong>Japan Sea Shinkansen</strong></p>
-            <ul>
-                <li><strong>Track 1 = toward Sapporo</strong></li>
-                <li><strong>Track 2 = toward Kanazawa</strong></li>
-            </ul>
-            <p>At stations with 3 or more tracks too, <strong>the lower-numbered tracks are toward Sapporo and the higher-numbered tracks toward Kanazawa</strong>.</p>
-            <ul>
-                <li><strong>Joetsu</strong> — Tracks 1 and 2 are toward Sapporo, Track 3 toward Kanazawa</li>
-                <li><strong>Tsubame-Sanjo, Murakami, Odate</strong> — Tracks 1 and 2 are toward Sapporo, Tracks 3 and 4 toward Kanazawa</li>
-                <li><strong>Tsuruoka</strong> — Tracks 2 and 3 are toward Sapporo, Tracks 4 and 5 toward Kanazawa</li>
-                <li><strong>Shin-Aomori, Okutsugaru-Imabetsu, Oshamambe</strong> — Track 2 is toward Sapporo, Track 3 toward Kanazawa</li>
-                <li><strong>Toyama, Nagaoka, Niigata, Akita</strong> — Track 2 is toward Sapporo, Track 3 toward Kanazawa. The outer Tracks 1 and 4
-                    are used in both directions by trains that turn back at that station</li>
-                <li><strong>Hakodate-Shin-Hokuto</strong> — Track 2 is toward Sapporo, Track 3 toward Kanazawa (Track 1 is for turnbacks)</li>
-                <li><strong>Kanazawa, Sapporo</strong> — Dead-end stations, where trains in both directions arrive and depart at every platform</li>
-            </ul>
 
             <h3 id="hover-label">Cursor Info in the Bottom Left</h3>
             <p>
@@ -322,8 +316,10 @@
             <h2>💾 Saving and Loading</h2>
             <ul>
                 <li>From <strong>"System → Save/Load..."</strong> in the top menu, you can use
-                    <strong>1 autosave slot + 5 manual slots</strong></li>
-                <li><kbd>Ctrl</kbd>+<kbd>S</kbd> <strong>quicksaves to the autosave slot</strong>
+                    <strong>1 autosave slot + 5 manual slots</strong>
+                    (during a scenario, the first slot is the scenario <strong>quicksave slot</strong> instead)</li>
+                <li><kbd>Ctrl</kbd>+<kbd>S</kbd> quicksaves to the first slot: the <strong>autosave slot</strong> in Sandbox, the <strong>quicksave slot</strong> in a scenario,
+                    so saving in a scenario <strong>doesn't erase where you left off in Sandbox</strong>
                     (not while the game is fast-forwarding to your chosen start time, or while the "A previous save exists" prompt is shown.
                     You can save while running at a high speed)</li>
                 <li>In Sandbox, the game saves to the autosave slot <strong>about every minute (real time) and when you quit the game</strong></li>
@@ -342,7 +338,7 @@
                 Also, choosing <strong>"Quit Without Saving" or "Return without saving"</strong> when quitting or returning to the title
                 <strong>deletes the autosave slot as well</strong>.
             </div>
-            <h3>Continuing Where You Left Off</h3>
+            <h3 id="resume">Continuing Where You Left Off</h3>
             <p>
                 When you pick the <strong>same line and timetable</strong> as last time in Sandbox, "A previous save exists (as of …)." appears.
                 <strong>"Resume"</strong> continues from where you left off; <strong>"Start over (discard save)"</strong> deletes the autosave slot and starts from the beginning
@@ -412,7 +408,7 @@
                 On the title screen, the game quits immediately.
             </p>
 
-            <h3>About the Notification Log</h3>
+            <h3 id="log">About the Notification Log</h3>
             <p>
                 <strong>All on-screen notices are collected in the "Log" window</strong>
                 ("Window → Show Log"). The results of your orders, and the reasons they failed, appear here too.
@@ -485,7 +481,7 @@
                 <div class="faq-q">Do I have to set every route myself?</div>
                 <div class="faq-a">No. <strong>By default, everything is automatic</strong>. Switch only the stations you want to handle by hand
                     to manual with "Gameplay → Station Control...". For details, see
-                    <a href="dispatch.en.html#auto-manual">Dispatching</a>.</div>
+                    <a href="dispatch.en.html#station-control">Dispatching</a>.</div>
             </div>
 
             <div class="faq-item">
@@ -513,6 +509,12 @@
                 <div class="faq-q">If I quit in the middle of a scenario, can I continue later?</div>
                 <div class="faq-a">Scenarios are <strong>not saved automatically</strong>. To continue later,
                     save manually with "System → Save/Load...".</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q">I want to know how the lines differ, and which track goes which way.</div>
+                <div class="faq-a">The <a href="lines.en.html">Line Overview</a> describes each line and its rules for
+                    <a href="lines.en.html#track-direction">track numbers and directions</a>.</div>
             </div>
 
             <div class="faq-item">

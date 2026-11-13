@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dispatching | Railway Dispatcher Pro</title>
-    <meta name="description" content="Automatic and manual routes, station control, rescheduling to recover from delays, holds and incidents, and how to read the train diagram.">
+    <meta name="description" content="Automatic and manual routes, station control, the Orders window, rescheduling to recover from delays, holds and incidents, coupling and uncoupling, and how to read the train diagram.">
     <link rel="alternate" hreflang="ja" href="https://tadimaru.github.io/pro-support/dispatch.html">
     <link rel="alternate" hreflang="en" href="https://tadimaru.github.io/pro-support/dispatch.en.html">
     <link rel="alternate" hreflang="x-default" href="https://tadimaru.github.io/pro-support/dispatch.en.html">
@@ -46,25 +46,39 @@
         <div class="section-title">On this page</div>
         <ul>
             <li><a href="#intro">🚦 About the Dispatching Guide</a></li>
-            <li><a href="#auto-manual">🔀 Automatic and Manual Routes (Station Control)</a></li>
+            <li><a href="#auto-manual">🔀 Automatic Route Setting</a></li>
+            <li><a href="#station-control">🎛 Station Control (Manual Routes)</a></li>
+            <li><a href="#route-blocked">🚧 When a Route Won't Open</a></li>
             <li><a href="#commands">📣 The Orders Window</a></li>
             <li><a href="#diagram-change">🔧 Rescheduling (Timetable Change)</a></li>
+            <li><a href="#coupling-orders">🔗 Coupling and Uncoupling</a></li>
             <li><a href="#incidents">⚡ Incidents (Obstructions)</a></li>
+            <li><a href="#info-windows">👀 Windows for Checking Information</a></li>
             <li><a href="#line-guide">📖 The Line Guide Window</a></li>
             <li><a href="#train-info">ℹ️ The Train Info Window</a></li>
             <li><a href="#diagram-view">📈 Reading the Diagram</a></li>
         </ul>
         <div class="section-title">How to Play</div>
+        <div class="group-label">Start Here</div>
         <ul>
             <li><a href="help.en.html">Getting Started</a></li>
+            <li><a href="lines.en.html">Line Overview</a></li>
+            <li><a href="glossary.en.html">Glossary</a></li>
+        </ul>
+        <div class="group-label">Play</div>
+        <ul>
             <li><a class="active" href="dispatch.en.html">Dispatching</a></li>
             <li><a href="scenario.en.html">Scenario Mode</a></li>
+            <li><a href="coop.en.html">Co-op</a></li>
+        </ul>
+        <div class="group-label">Create &amp; Share</div>
+        <ul>
             <li><a href="diagram-edit.en.html">Timetable Builder</a></li>
             <li><a href="map-editor.en.html">Map Editor</a></li>
-            <li><a href="map-editor-advanced.en.html">Map Editor: Advanced</a></li>
+            <li><a href="map-editor-advanced.en.html">Map Editor: Advanced 1 — Track Layout</a></li>
+            <li><a href="map-editor-interlocking.en.html">Map Editor: Advanced 2 — Levers, Routes &amp; Signals</a></li>
+            <li><a href="map-lint.en.html">To-Do List and Fixes</a></li>
             <li><a href="workshop.en.html">Workshop</a></li>
-            <li><a href="coop.en.html">Co-op</a></li>
-            <li><a href="glossary.en.html">Glossary</a></li>
         </ul>
         <div class="nav-home"><a href="index.en.html">🏠 Back to Help Center</a></div>
     </nav>
@@ -83,13 +97,19 @@
                 <strong>click trains and issue orders</strong>, and to <strong>rework the timetable when trains run late</strong>.
                 Switch to "Station control" only at the stations where you want to work the signals by hand.
             </div>
+            <p>Most of what you do starts from one of these three places:</p>
+            <ul>
+                <li><a href="#commands"><strong>The Orders window</strong></a>: click a train to issue orders such as holds and departure delays.</li>
+                <li><a href="#diagram-change"><strong>Rescheduling (Timetable Change)</strong></a>: rework a disrupted timetable by terminating short, turning back and linking services.</li>
+                <li><a href="#station-control"><strong>Station control</strong></a>: set routes yourself with the levers, only at the stations you choose.</li>
+            </ul>
         </section>
 
         <section id="auto-manual">
-            <h2>🔀 Automatic and Manual Routes (Station Control)</h2>
+            <h2>🔀 Automatic Route Setting</h2>
             <p>
                 <strong>By default, every route is set automatically.</strong>
-                You don't have to work every station by hand. You can switch to manual only at the stations where you want to test your skills.
+                You don't have to work every station by hand. You can switch to manual (<a href="#station-control">station control</a>) only at the stations where you want to test your skills.
             </p>
             <h3>When a route opens automatically</h3>
             <p>
@@ -125,7 +145,7 @@
             <p>
                 Even when a request is made, <strong>the route may not open that time</strong> because of a conflict, an occupied section, and so on.
                 The reasons are the same as for manual operation and are listed under
-                <strong>"When a route won't open"</strong> further down this page.
+                <a href="#route-blocked"><strong>"When a route won't open"</strong></a> on this page.
                 This mechanism is why a train stops short when things are congested.
             </p>
 
@@ -152,80 +172,84 @@
                 the home route at the next station opens for the rapid without waiting for the planned order.
                 The order is enforced only between <strong>trains coming from different signals</strong>, such as a passing loop and the main line, or a depot and the main line.
             </div>
-            <h4>Where it applies on the Sendai Regional Railway</h4>
-            <p>
-                On the Sendai Regional Railway, sequence control covers <strong>only 6 routes: the starting routes at Fukushidai-mae and the home routes
-                that conflict with them</strong> (out of 62 routes in all). Fukushidai-mae is a key station with 4 tracks for giving way and turning back,
-                and departures in both directions <strong>merge onto single track</strong>, so it is where a broken order hurts the most.
-            </p>
-            <table>
-                <tr><th style="width:22%;">Routes</th><th>Description</th></tr>
-                <tr>
-                    <td><strong>12H, 13H</strong></td>
-                    <td>Starting routes from tracks 1 and 2 → <strong>toward Nakayama</strong>. They merge, so they conflict with each other.</td>
-                </tr>
-                <tr>
-                    <td><strong>15I, 16I</strong></td>
-                    <td>Starting routes from tracks 3 and 4 → <strong>toward Kyujo-mae</strong>. These also conflict with each other.</td>
-                </tr>
-                <tr>
-                    <td><strong>11F, 11G</strong></td>
-                    <td>Home routes from the Kyujo-mae side <strong>into tracks 3 and 4</strong>.
-                        They share a crossover with the starting routes, so they conflict with 15I and 16I and
-                        <strong>fall under sequence control as their conflicting routes</strong>.</td>
-                </tr>
-            </table>
-            <div class="callout">
-                <strong>This comes straight into play when you set up turnbacks at Fukushidai-mae during a suspension.</strong>
-                The routes into tracks 3 and 4 from the Kyujo-mae side (11F, 11G)
-                conflict with the routes out of tracks 3 and 4 toward Kyujo-mae (15I, 16I).
-                In other words, <strong>the "in" and "out" moves of the turnback compete for the same crossover</strong>,
-                so while a train is still due to leave first, the arriving train is held at the home signal.
-            </div>
+            <p>Which routes have sequence control is decided line by line.</p>
+            <details>
+                <summary>Where it applies on the official lines (click to open)</summary>
+                <h4>Where it applies on the Sendai Regional Railway</h4>
+                <p>
+                    On the Sendai Regional Railway, sequence control covers <strong>only 6 routes: the starting routes at Fukushidai-mae and the home routes
+                    that conflict with them</strong> (out of 62 routes in all). Fukushidai-mae is a key station with 4 tracks for giving way and turning back,
+                    and departures in both directions <strong>merge onto single track</strong>, so it is where a broken order hurts the most.
+                </p>
+                <table>
+                    <tr><th style="width:22%;">Routes</th><th>Description</th></tr>
+                    <tr>
+                        <td><strong>12H, 13H</strong></td>
+                        <td>Starting routes from tracks 1 and 2 → <strong>toward Nakayama</strong>. They merge, so they conflict with each other.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>15I, 16I</strong></td>
+                        <td>Starting routes from tracks 3 and 4 → <strong>toward Kyujo-mae</strong>. These also conflict with each other.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>11F, 11G</strong></td>
+                        <td>Home routes from the Kyujo-mae side <strong>into tracks 3 and 4</strong>.
+                            They share a crossover with the starting routes, so they conflict with 15I and 16I and
+                            <strong>fall under sequence control as their conflicting routes</strong>.</td>
+                    </tr>
+                </table>
+                <div class="callout">
+                    <strong>This comes straight into play when you set up turnbacks at Fukushidai-mae during a suspension.</strong>
+                    The routes into tracks 3 and 4 from the Kyujo-mae side (11F, 11G)
+                    conflict with the routes out of tracks 3 and 4 toward Kyujo-mae (15I, 16I).
+                    In other words, <strong>the "in" and "out" moves of the turnback compete for the same crossover</strong>,
+                    so while a train is still due to leave first, the arriving train is held at the home signal.
+                </div>
 
-            <h4>Where it applies on the Uchibo Electric Railway</h4>
-            <p>
-                On the Uchibo Electric Railway, it covers <strong>the starting routes at 4 stations where trains compete for tracks to turn back or give way</strong>
-                (7 designated routes plus the routes that conflict with them, 18 in total out of 134).
-                All of them are places where trains bunch up when you set up turnbacks during rescheduling.
-            </p>
-            <table>
-                <tr><th style="width:22%;">Station</th><th>Routes</th></tr>
-                <tr>
-                    <td><strong>Dentetsu-Kamatori</strong></td>
-                    <td><strong>22L</strong> (starting route from track 1 → toward Hatsudensho-mae) and
-                        <strong>25O</strong> (starting route from track 3 → toward Dentetsu-Chiba).
-                        The conflicting routes 23L, 24J, 21N and 26O are included too.</td>
-                </tr>
-                <tr>
-                    <td><strong>Ichihara</strong></td>
-                    <td><strong>32T</strong> (starting route from track 1 → toward Hatsudensho-mae) and
-                        <strong>36U</strong> (starting route from track 4 → toward Dentetsu-Chiba).
-                        The conflicting routes 33T and 35U are included too.</td>
-                </tr>
-                <tr>
-                    <td><strong>Dentetsu-Anegasaki</strong></td>
-                    <td><strong>49AD</strong> (starting route from track 4 → toward Golf Course).
-                        This is the starting route used to turn back Yokota Line trains on track 4, and
-                        the conflicting route 48AD (track 3 → same direction) is included too.</td>
-                </tr>
-                <tr>
-                    <td><strong>Dentetsu-Kisarazu</strong></td>
-                    <td><strong>62AG</strong> (starting route from track 1 → toward Hatsudensho-mae) and
-                        <strong>68AK</strong> (starting route from track 4 → toward Dentetsu-Chiba).
-                        The conflicting routes 63AG and 67AK, plus the shunting routes 62AH and 63AH into the Kisarazu Headshunt, are included too.</td>
-                </tr>
-            </table>
-            <h4>Where it applies on the Yokohama New Urban Railway Line 3</h4>
-            <p>
-                On the Yokohama New Urban Railway, it covers <strong>8 routes at Hiyoshi, Tsurumi, Negishi, Futamatagawa and Kamiooka</strong>
-                (4B, 26AA, 28AB, 31AF, 33W, 63AV, 88AY and 112BZ) plus the routes that conflict with them (out of 171 routes in all).
-                At Tsurumi, routes that merge onto the same track are let through in planned timetable order.
-            </p>
-            <h4>Other lines</h4>
-            <p>
-                On the New Chitose Airport Access Line and the Japan Sea Shinkansen, it also covers routes at some stations.
-            </p>
+                <h4>Where it applies on the Uchibo Electric Railway</h4>
+                <p>
+                    On the Uchibo Electric Railway, it covers <strong>the starting routes at 4 stations where trains compete for tracks to turn back or give way</strong>
+                    (7 designated routes plus the routes that conflict with them, 18 in total out of 134).
+                    All of them are places where trains bunch up when you set up turnbacks during rescheduling.
+                </p>
+                <table>
+                    <tr><th style="width:22%;">Station</th><th>Routes</th></tr>
+                    <tr>
+                        <td><strong>Dentetsu-Kamatori</strong></td>
+                        <td><strong>22L</strong> (starting route from track 1 → toward Hatsudensho-mae) and
+                            <strong>25O</strong> (starting route from track 3 → toward Dentetsu-Chiba).
+                            The conflicting routes 23L, 24J, 21N and 26O are included too.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ichihara</strong></td>
+                        <td><strong>32T</strong> (starting route from track 1 → toward Hatsudensho-mae) and
+                            <strong>36U</strong> (starting route from track 4 → toward Dentetsu-Chiba).
+                            The conflicting routes 33T and 35U are included too.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dentetsu-Anegasaki</strong></td>
+                        <td><strong>49AD</strong> (starting route from track 4 → toward Golf Course).
+                            This is the starting route used to turn back Yokota Line trains on track 4, and
+                            the conflicting route 48AD (track 3 → same direction) is included too.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dentetsu-Kisarazu</strong></td>
+                        <td><strong>62AG</strong> (starting route from track 1 → toward Hatsudensho-mae) and
+                            <strong>68AK</strong> (starting route from track 4 → toward Dentetsu-Chiba).
+                            The conflicting routes 63AG and 67AK, plus the shunting routes 62AH and 63AH into the Kisarazu Headshunt, are included too.</td>
+                    </tr>
+                </table>
+                <h4>Where it applies on the Yokohama New Urban Railway Line 3</h4>
+                <p>
+                    On the Yokohama New Urban Railway, it covers <strong>8 routes at Hiyoshi, Tsurumi, Negishi, Futamatagawa and Kamiooka</strong>
+                    (4B, 26AA, 28AB, 31AF, 33W, 63AV, 88AY and 112BZ) plus the routes that conflict with them (out of 171 routes in all).
+                    At Tsurumi, routes that merge onto the same track are let through in planned timetable order.
+                </p>
+                <h4>Other lines</h4>
+                <p>
+                    On the New Chitose Airport Access Line and the Japan Sea Shinkansen, it also covers routes at some stations.
+                </p>
+            </details>
             <p>
                 <strong>All routes without sequence control are first come, first served.</strong>
                 Enforcing the order too widely causes deadlocks, for example at single-track passing points,
@@ -250,7 +274,14 @@
                 It drops out of the order, so the trains behind can go first.
                 "Take the train that can't move out of the queue for now" — that is how real dispatchers think, too.
             </div>
+        </section>
 
+        <section id="station-control">
+            <h2>🎛 Station Control (Manual Routes)</h2>
+            <p>
+                At stations where you want to test your skills, switch to <strong>station control</strong> and set the routes yourself with the levers.
+                Stations not under station control keep opening routes automatically.
+            </p>
             <h3>Switching to station control</h3>
             <p>
                 Open <strong>"Gameplay → Station Control..."</strong> in the top menu to see a list of stations that have levers.
@@ -284,10 +315,17 @@
                 <strong>When a train enters the start of a route, that route is released automatically.</strong>
                 You don't need to put the levers back by hand each time a train has passed.
             </div>
+            <div class="callout warn">
+                <strong>Approach locking:</strong> For safety, a route that a train is approaching can't be released right away.
+                If you try to put the lever back, it is refused with "Route ... is approach locked (N s left)".
+                It unlocks automatically <strong>30 seconds (time release)</strong> after the approach ends.
+            </div>
+        </section>
 
-            <h3>When a route won't open</h3>
+        <section id="route-blocked">
+            <h2>🚧 When a Route Won't Open</h2>
             <p>
-                The reason a route couldn't be set <strong>appears in the Log window</strong>. Common reasons include:
+                Whether routes are automatic or under station control, the reason a route couldn't be set <strong>appears in the Log window</strong>. Common reasons include:
             </p>
             <ul>
                 <li><strong>A conflicting route is set or waiting for switches</strong>: you need to release that one first.</li>
@@ -301,11 +339,6 @@
                 <li><strong>A train is occupying the overlap section</strong></li>
                 <li><strong>A crossover switch cannot be thrown</strong>: a train is on its partner switch, which moves together with it, or another route is using it.</li>
             </ul>
-            <div class="callout warn">
-                <strong>Approach locking:</strong> For safety, a route that a train is approaching can't be released right away.
-                If you try to put the lever back, it is refused with "Route ... is approach locked (N s left)".
-                It unlocks automatically <strong>30 seconds (time release)</strong> after the approach ends.
-            </div>
             <div class="callout tip">
                 If sections stay yellow even though no route is set, <strong>click the route's start lever</strong> to release the leftover route locking by hand
                 ("Start ...: manually released route lock remaining on N sections" appears).
@@ -407,62 +440,10 @@
                 Setting a line-clear section again brings removed trains back under it.
             </div>
 
-            <h3 id="coupling-orders">Coupling and uncoupling</h3>
             <p>
-                A <strong>"Coupling / Uncoupling"</strong> section appears in the Orders window only when the selected train
-                <strong>is coupled</strong>, <strong>is stopped right next to another train on the same track</strong>,
-                or <strong>has a scheduled coupling ahead</strong>.
-                Scheduled coupling and uncoupling happen automatically, so this is for when the timetable is disrupted.
-                The section also appears when you select the rear train of a coupled pair (or, for an unscheduled coupling, the train whose trainset was added),
-                to tell you which train to give orders to.
+                For a train that is coupled or has a coupling scheduled, the Orders window also shows a "Coupling / Uncoupling" section.
+                See <a href="#coupling-orders">Coupling and Uncoupling</a> for how to use it.
             </p>
-            <ul>
-                <li><strong>"Cancel coupling with B at X"</strong> — drops the scheduled coupling; each train departs on its own timetable.
-                    Use it when the partner is late and the train that arrived first is blocking the track
-                    (any later re-coupling of the same pair after a turnback is cancelled too).</li>
-                <li><strong>"Couple with B (run on C's train path)"</strong> — couples two trains that are not scheduled to couple.
-                    The two must be <strong>stopped next to each other on the same track</strong>, their <strong>combined length must fit on the track</strong>,
-                    and <strong>no more than two trainsets</strong> can be coupled. They do not need to face the same way.
-                    You choose whose timetable the coupled train follows; the upper button is <strong>the train that was on the track first</strong> (the usual choice).
-                    The rest of the other train's timetable is <strong>cancelled</strong> (the same as terminating it short).
-                    If the followed timetable continues with a turnback, the coupled train turns back as one.
-                    The added trainset does not appear in the map label (the train's info panel shows it as <strong>"Carrying trainset"</strong>).</li>
-                <li><strong>"Couple with B (scheduled coupling, in the swapped order)"</strong> — appears when the two trains of a scheduled coupling
-                    arrived in the reverse order (they are not coupled automatically in that case, and you get a notice).
-                    They couple as scheduled with front and rear swapped, and uncouple at the scheduled station.</li>
-                <li><strong>"Uncouple (X stays here)"</strong> — separates them at the current station. For a scheduled coupling you choose which one stays
-                    (the rest of its timetable is cancelled). Only the train <strong>at the front in the direction of travel</strong> can run on, though (if the rear one ran on, the front one left standing would block it; you can still choose the rear one when it ends or turns back at this station). A trainset that was added by an unscheduled coupling is <strong>left stabled</strong> on the spot
-                    and shows as "Spare" on the map. Later you can give it a service with <strong>"Link" in Timetable Change</strong>, the same as a spare trainset.</li>
-            </ul>
-            <p>
-                While coupled, give orders (holds, departure delays and so on) to <strong>the train whose timetable is being followed</strong> (for a scheduled coupling, the front train).
-                <strong>Route changes, extra stops and skip stops in the coupled section are not possible until the trains are uncoupled</strong>.
-            </p>
-            <p>
-                To bring a second train onto a track where a train is already standing, you need a <strong>guide signal</strong>.
-                For a scheduled coupling, the arriving train's route <strong>opens on a guide signal automatically</strong>.
-                To bring in a train that isn't scheduled to couple, put the station under station control and set a route that allows guiding with the levers; it opens on a guide signal.
-                Either way, the arriving train stops right behind the one already there.
-                The signal itself stays red; <strong>a small white light (the guide signal) comes on at its upper right</strong>, and the train creeps in at <strong>15 km/h or less</strong>.
-                On a shunting signal there is no white light; instead <strong>its inner circle lights orange</strong>.
-                Guide signals can only be used on routes of lines that have them set up (they can't be set on your own maps in the current version yet).
-                To <strong>send a reverse-order train to another track</strong> instead, change its arrival track in Timetable Change as before.
-            </p>
-            <div class="callout">
-                <strong>A coupled train is handled as one train.</strong>
-                <ul>
-                    <li>Terminating it short also terminates its partner at the same station, and they stay coupled.</li>
-                    <li>If you terminate at the scheduled <strong>uncoupling station</strong>, they uncouple there as planned.</li>
-                    <li>While the rear train goes on in the same direction from there, <strong>you cannot terminate only the front train</strong>
-                        (the rear train waits until the front train has gone). Terminate the rear train short too, or terminate at a station further on.</li>
-                    <li>Likewise, when the front train turns back at that station, you cannot terminate only the rear train there.</li>
-                    <li>Even before coupling, to terminate short the train that will be in front at a station inside the coupled section (including an uncoupling station from which the rear train goes on), cancel the coupling first.</li>
-                    <li>Stations inside the coupled section (from the coupling station to the uncoupling station) cannot be given an extra stop or a skip stop
-                        (while coupled, uncouple first; before coupling, cancel the coupling first).</li>
-                    <li>If either trainset has a vehicle failure, both stop, and you cannot uncouple them while it lasts (you cannot run just one of them).</li>
-                </ul>
-                Coupling orders can be undone with <kbd>Ctrl</kbd>+<kbd>Z</kbd> too, but <strong>not after the train has moved</strong>.
-            </div>
 
             <div class="callout tip">
                 You can undo any order with <kbd>Ctrl</kbd>+<kbd>Z</kbd> (redo with <kbd>Ctrl</kbd>+<kbd>Y</kbd>).
@@ -572,19 +553,82 @@
             </p>
         </section>
 
+        <section id="coupling-orders">
+            <h2>🔗 Coupling and Uncoupling</h2>
+            <p>
+                Scheduled coupling and uncoupling happen automatically.
+                When the timetable is disrupted, you use the Orders window to cancel a coupling, or to couple and uncouple trains that aren't scheduled to.
+            </p>
+            <h3>The "Coupling / Uncoupling" section of the Orders window</h3>
+            <p>
+                A <strong>"Coupling / Uncoupling"</strong> section appears in the Orders window only when the selected train
+                <strong>is coupled</strong>, <strong>is stopped right next to another train on the same track</strong>,
+                or <strong>has a scheduled coupling ahead</strong>.
+                Scheduled coupling and uncoupling happen automatically, so this is for when the timetable is disrupted.
+                The section also appears when you select the rear train of a coupled pair (or, for an unscheduled coupling, the train whose trainset was added),
+                to tell you which train to give orders to.
+            </p>
+            <ul>
+                <li><strong>"Cancel coupling with B at X"</strong> — drops the scheduled coupling; each train departs on its own timetable.
+                    Use it when the partner is late and the train that arrived first is blocking the track
+                    (any later re-coupling of the same pair after a turnback is cancelled too).</li>
+                <li><strong>"Couple with B (run on C's train path)"</strong> — couples two trains that are not scheduled to couple.
+                    The two must be <strong>stopped next to each other on the same track</strong>, their <strong>combined length must fit on the track</strong>,
+                    and <strong>no more than two trainsets</strong> can be coupled. They do not need to face the same way.
+                    You choose whose timetable the coupled train follows; the upper button is <strong>the train that was on the track first</strong> (the usual choice).
+                    The rest of the other train's timetable is <strong>cancelled</strong> (the same as terminating it short).
+                    If the followed timetable continues with a turnback, the coupled train turns back as one.
+                    The added trainset does not appear in the map label (the train's info panel shows it as <strong>"Carrying trainset"</strong>).</li>
+                <li><strong>"Couple with B (scheduled coupling, in the swapped order)"</strong> — appears when the two trains of a scheduled coupling
+                    arrived in the reverse order (they are not coupled automatically in that case, and you get a notice).
+                    They couple as scheduled with front and rear swapped, and uncouple at the scheduled station.</li>
+                <li><strong>"Uncouple (X stays here)"</strong> — separates them at the current station. For a scheduled coupling you choose which one stays
+                    (the rest of its timetable is cancelled). Only the train <strong>at the front in the direction of travel</strong> can run on, though (if the rear one ran on, the front one left standing would block it; you can still choose the rear one when it ends or turns back at this station). A trainset that was added by an unscheduled coupling is <strong>left stabled</strong> on the spot
+                    and shows as "Spare" on the map. Later you can give it a service with <strong>"Link" in Timetable Change</strong>, the same as a spare trainset.</li>
+            </ul>
+            <p>
+                While coupled, give orders (holds, departure delays and so on) to <strong>the train whose timetable is being followed</strong> (for a scheduled coupling, the front train).
+                <strong>Route changes, extra stops and skip stops in the coupled section are not possible until the trains are uncoupled</strong>.
+            </p>
+            <h3>Bringing a train onto an occupied track on a guide signal</h3>
+            <p>
+                To bring a second train onto a track where a train is already standing, you need a <strong>guide signal</strong>.
+                For a scheduled coupling, the arriving train's route <strong>opens on a guide signal automatically</strong>.
+                To bring in a train that isn't scheduled to couple, put the station under station control and set a route that allows guiding with the levers; it opens on a guide signal.
+                Either way, the arriving train stops right behind the one already there.
+                The signal itself stays red; <strong>a small white light (the guide signal) comes on at its upper right</strong>, and the train creeps in at <strong>15 km/h or less</strong>.
+                On a shunting signal there is no white light; instead <strong>its inner circle lights orange</strong>.
+                Guide signals can only be used on routes of lines that have them set up (they can't be set on your own maps in the current version yet).
+                To <strong>send a reverse-order train to another track</strong> instead, change its arrival track in Timetable Change as before.
+            </p>
+            <h3>Terminating short and extra stops for coupled trains</h3>
+            <div class="callout">
+                <strong>A coupled train is handled as one train.</strong>
+                <ul>
+                    <li>Terminating it short also terminates its partner at the same station, and they stay coupled.</li>
+                    <li>If you terminate at the scheduled <strong>uncoupling station</strong>, they uncouple there as planned.</li>
+                    <li>While the rear train goes on in the same direction from there, <strong>you cannot terminate only the front train</strong>
+                        (the rear train waits until the front train has gone). Terminate the rear train short too, or terminate at a station further on.</li>
+                    <li>Likewise, when the front train turns back at that station, you cannot terminate only the rear train there.</li>
+                    <li>Even before coupling, to terminate short the train that will be in front at a station inside the coupled section (including an uncoupling station from which the rear train goes on), cancel the coupling first.</li>
+                    <li>Stations inside the coupled section (from the coupling station to the uncoupling station) cannot be given an extra stop or a skip stop
+                        (while coupled, uncouple first; before coupling, cancel the coupling first).</li>
+                    <li>If either trainset has a vehicle failure, both stop, and you cannot uncouple them while it lasts (you cannot run just one of them).</li>
+                </ul>
+                Coupling orders can be undone with <kbd>Ctrl</kbd>+<kbd>Z</kbd> too, but <strong>not after the train has moved</strong>.
+            </div>
+        </section>
+
         <section id="incidents">
             <h2>⚡ Incidents (Obstructions)</h2>
-            <p>
-                In scenarios, trouble occurs at set times.
-                In the <strong>sandbox (free play)</strong>, you can also cause it yourself from <strong>"Gameplay → Trigger Incident..."</strong>.
-                For practice, you can create any situation you like and try out your response.
-                In scenarios and the tutorial, this window can't be opened until the time the clear conditions are judged, and after that you can only clear incidents.
-            </p>
-            <p>
-                Choose the type at the top of the window first. For a train failure, left-click a train to select it and press "Make selected train ... fail".
-                For a blocked track circuit, press "Click a track circuit on the map to trigger" and then click the track circuit on the map (<kbd>Esc</kbd> cancels).
-                For a section speed restriction or a section service suspension, choose Station A and Station B (and the speed limit for a restriction) and press "Trigger".
-            </p>
+            <p>How incidents work depends on how you are playing.</p>
+            <ul>
+                <li><strong>Sandbox (free play)</strong>: you can cause them yourself from <strong>"Gameplay → Trigger Incident..."</strong>.
+                    For practice, you can create any situation you like and try out your response. You can also have them happen <a href="#random-incidents">at random</a> through Settings.</li>
+                <li><strong>Scenarios and the tutorial</strong>: trouble occurs at set times.
+                    The "Trigger Incident..." window can't be opened until the time the clear conditions are judged, and after that you can only clear incidents.</li>
+            </ul>
+            <p>These are the types you can cause from the "Trigger Incident..." window, and what each one does.</p>
             <table>
                 <tr><th style="width:28%;">Type</th><th>What happens</th></tr>
                 <tr>
@@ -608,12 +652,19 @@
                     <td>The whole section between station A and station B becomes impassable. In effect, that section is closed.</td>
                 </tr>
             </table>
+            <h3>Causing incidents yourself (sandbox)</h3>
+            <p>
+                Choose the type at the top of the window first. For a train failure, left-click a train to select it and press "Make selected train ... fail".
+                For a blocked track circuit, press "Click a track circuit on the map to trigger" and then click the track circuit on the map (<kbd>Esc</kbd> cancels).
+                For a section speed restriction or a section service suspension, choose Station A and Station B (and the speed limit for a restriction) and press "Trigger".
+            </p>
+            <h3>Active incidents and clearing them</h3>
             <p>
                 Active incidents are always shown under <strong>"─── Active ───"</strong> at the bottom of the window and
                 <strong>at the top of the Log window</strong>, and you can clear them with <strong>"Release"</strong>.
                 When the window can be opened, press <strong>"Location"</strong> on a row to move the map view to the scene (the failed train or the impassable section). In co-op play only the host can open this window; for a blocked track circuit, other players can look for the blinking magenta line instead.
             </p>
-            <h3>Random incidents</h3>
+            <h3 id="random-incidents">Random incidents</h3>
             <p>
                 Set <strong>"Random incidents"</strong> in Settings to <strong>Very few / Few / Normal / Many</strong>
                 to practice dispatching without knowing what will happen. The default is <strong>None</strong>, and
@@ -643,6 +694,18 @@
                 <li>In the sandbox, <strong>"Trigger one random incident (recovers automatically)"</strong> in the "Trigger Incident..." window
                     causes just one right away, regardless of the frequency setting.
                     It is treated the same as one that happened on its own, so <kbd>Ctrl</kbd>+<kbd>Z</kbd> does not undo it (use "Release" to clear it).</li>
+            </ul>
+        </section>
+
+        <section id="info-windows">
+            <h2>👀 Windows for Checking Information</h2>
+            <p>
+                The rest of this page covers the windows that give you information for your decisions. Use them to check the results of your orders and to read what is coming.
+            </p>
+            <ul>
+                <li><a href="#line-guide">The Line Guide window</a>: station schedules, running times between stations, and calling points by train type.</li>
+                <li><a href="#train-info">The Train Info window and the labels on the map</a>: the selected train's delay, orders and turnback.</li>
+                <li><a href="#diagram-view">The diagram</a>: the flow of the whole line, shown as planned, actual and predicted lines.</li>
             </ul>
         </section>
 

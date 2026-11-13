@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>はじめに | 鉄道運行管理シミュレーターPro</title>
-    <meta name="description" content="路線全体を俯瞰して指令する「鉄道運行管理シミュレーターPro」の目的・画面の見かた・基本操作をまとめています。">
+    <meta name="description" content="はじめての方はここから。遊び方の選び方、画面とマップの見かた、時間・セーブ・設定、キー操作の一覧、よくある質問をまとめています。">
     <link rel="alternate" hreflang="ja" href="https://tadimaru.github.io/pro-support/help.html">
     <link rel="alternate" hreflang="en" href="https://tadimaru.github.io/pro-support/help.en.html">
     <link rel="alternate" hreflang="x-default" href="https://tadimaru.github.io/pro-support/help.en.html">
@@ -57,16 +57,26 @@
             <li><a href="#faq">❓ よくある質問</a></li>
         </ul>
         <div class="section-title">遊びかた</div>
+        <div class="group-label">はじめる</div>
         <ul>
             <li><a class="active" href="help.html">はじめに</a></li>
+            <li><a href="lines.html">路線ガイド</a></li>
+            <li><a href="glossary.html">用語集</a></li>
+        </ul>
+        <div class="group-label">遊ぶ</div>
+        <ul>
             <li><a href="dispatch.html">運転指令編</a></li>
             <li><a href="scenario.html">シナリオモード</a></li>
+            <li><a href="coop.html">協力プレイ編</a></li>
+        </ul>
+        <div class="group-label">作る・共有する</div>
+        <ul>
             <li><a href="diagram-edit.html">ダイヤ作成編</a></li>
             <li><a href="map-editor.html">マップ作成編</a></li>
-            <li><a href="map-editor-advanced.html">マップ作成・くわしい編</a></li>
+            <li><a href="map-editor-advanced.html">マップ作成・くわしい編①：配線</a></li>
+            <li><a href="map-editor-interlocking.html">マップ作成・くわしい編②：てこ・進路・信号</a></li>
+            <li><a href="map-lint.html">残作業の一覧と直し方</a></li>
             <li><a href="workshop.html">Workshop 編</a></li>
-            <li><a href="coop.html">協力プレイ編</a></li>
-            <li><a href="glossary.html">用語集</a></li>
         </ul>
         <div class="nav-home"><a href="index.html">🏠 ヘルプトップへ戻る</a></div>
     </nav>
@@ -84,8 +94,11 @@
             <div class="callout tip">
                 このページは<strong>全体の入口</strong>です。実際の指令操作は
                 <a href="dispatch.html">運転指令編</a>、ダイヤを自分で作るなら
-                <a href="diagram-edit.html">ダイヤ作成編</a>、鉄道用語がわからなくなったら
-                <a href="glossary.html">用語集</a>を開いてください。
+                <a href="diagram-edit.html">ダイヤ作成編</a>、路線ごとの特徴や番線の決まりは
+                <a href="lines.html">路線ガイド</a>、鉄道用語がわからなくなったら
+                <a href="glossary.html">用語集</a>を開いてください。<br>
+                このページは<strong>始める</strong>（遊び方の入口・基本の流れ）→ <strong>遊ぶ</strong>（画面・マップ・時間・セーブ・設定・キー）→
+                <strong>困ったら</strong>（よくある質問）の順に並んでいます。
             </div>
         </section>
 
@@ -96,7 +109,8 @@
                 <li><strong>シナリオ</strong> — トラブルに対応する実戦モード。車両故障や運転見合わせが起き、
                     <strong>クリア条件</strong>の達成を目指します。→ <a href="scenario.html">シナリオモード</a></li>
                 <li><strong>サンドボックス</strong> — 自由に運行を指令する練習モード。決められた目標はなく、
-                    好きなダイヤを選んで一日を回します。<strong>オートセーブが効くのはこのモードだけ</strong>です。</li>
+                    好きなダイヤを選んで一日を回します。<strong>オートセーブが効くのはこのモードだけ</strong>です。
+                    → <a href="dispatch.html">運転指令編</a></li>
                 <li><strong>協力プレイ</strong> — Steam の友だちと一緒に指令するオンラインのモード。
                     → <a href="coop.html">協力プレイ編</a></li>
                 <li><strong>チュートリアル</strong> — 操作を一から学べる入門モード。<strong>全 5 本</strong>あり、
@@ -135,7 +149,9 @@
                 <li>タイトル画面で遊び方を選び、路線を選びます。シナリオならシナリオを、
                     サンドボックスならダイヤと<strong>開始時刻</strong>を選びます
                     （「始発から」のほか、途中の正時（7:00 など）からも始められます。<strong>※</strong> 付きの時刻は初回だけ、その時刻まで高速で進めるため
-                    数十秒かかります。2 回目からはすぐ始まります）。</li>
+                    数十秒かかります。2 回目からはすぐ始まります）。
+                    路線ごとの特徴は<a href="lines.html">路線ガイド</a>にあります。
+                    サンドボックスで前回の続きがあるときは、ここで案内が出ます（<a href="#resume">続きから遊ぶ</a>）。</li>
                 <li>読み込みが終わっても<strong>時間はまだ止まっています</strong>。
                     上部メニューの <strong>「ゲームプレイ → ゲームを開始」</strong> で動き出します。</li>
                 <li>列車は計画ダイヤに沿って進みます。<strong>進路は既定ではすべて自動で開通</strong>するので、
@@ -163,6 +179,52 @@
                 「ウィンドウ → 窓の位置をリセット」で戻せます。
             </p>
 
+            <h3 id="menus">上部メニューの項目</h3>
+            <p>
+                上部メニューの項目は、遊んでいるモードによって出るものが変わります。
+                使えない項目は灰色になり、項目が 1 つも無い分類（プレイ中の「ダイヤ編集」、ダイヤ作成中の「ゲームプレイ」）は分類ごと灰色になります。
+                マップ作成の画面は別のメニューです（<a href="map-editor.html">マップ作成編</a>）。
+            </p>
+            <table>
+                <tr><th style="width:14%;">メニュー</th><th style="width:30%;">項目</th><th style="width:26%;">出るとき</th><th>説明</th></tr>
+                <tr><td rowspan="10"><strong>システム</strong></td>
+                    <td>ダイヤ・仕業を保存 (Ctrl+S)</td><td>ダイヤ作成</td><td><a href="diagram-edit.html#save">ダイヤ作成編</a></td></tr>
+                <tr><td>ダイヤを開く…／名前を付けて保存…</td><td>ダイヤ作成</td><td><a href="diagram-edit.html#save">ダイヤ作成編</a></td></tr>
+                <tr><td>セーブ/ロード…</td><td>プレイ（チュートリアルを除く）</td><td><a href="#save">セーブとロード</a></td></tr>
+                <tr><td>このダイヤを編集／このダイヤでプレイ</td><td>プレイ／ダイヤ作成（協力プレイ中は使えません）</td><td><a href="diagram-edit.html#to-play">ダイヤ作成編</a></td></tr>
+                <tr><td>シナリオを最初からやり直す</td><td>シナリオ</td><td><a href="scenario.html#conditions">シナリオモード</a></td></tr>
+                <tr><td>タイトルに戻る</td><td>いつでも</td><td><a href="#save">セーブとロード</a></td></tr>
+                <tr><td>ゲーム終了 (Shift+Esc)</td><td>いつでも</td><td><a href="#settings">設定画面</a></td></tr>
+                <tr><td>設定 (Esc)</td><td>いつでも</td><td><a href="#settings">設定画面</a></td></tr>
+                <tr><td>ヘルプ (F1)</td><td>いつでも</td><td>プレイ中は運転指令編、ダイヤ作成中はダイヤ作成編を開きます</td></tr>
+                <tr><td>スクショ保存先を開く（撮影は F12）</td><td>いつでも</td><td><a href="#save">セーブとロード</a></td></tr>
+                <tr><td rowspan="8"><strong>ダイヤ編集</strong></td>
+                    <td>シナリオ設定</td><td>ダイヤ作成</td><td><a href="diagram-edit.html#scenario-settings">ダイヤ作成編</a></td></tr>
+                <tr><td>ダイヤ筋の編集 (F2)</td><td>ダイヤ作成</td><td><a href="diagram-edit.html#edit-lines">ダイヤ作成編</a></td></tr>
+                <tr><td>列車番号一括設定</td><td>ダイヤ作成</td><td><a href="diagram-edit.html#train-numbers">ダイヤ作成編</a></td></tr>
+                <tr><td>経路を一括再計算…</td><td>ダイヤ作成</td><td><a href="diagram-edit.html#recalc">ダイヤ作成編</a></td></tr>
+                <tr><td>仕業配置 (F3)</td><td>ダイヤ作成</td><td><a href="diagram-edit.html#vehicles">ダイヤ作成編</a></td></tr>
+                <tr><td>列車種別マスタ (F4)</td><td>ダイヤ作成</td><td><a href="diagram-edit.html#classes">ダイヤ作成編</a></td></tr>
+                <tr><td>プレビュー（試走）… (F5)</td><td>ダイヤ作成</td><td><a href="diagram-edit.html#preview">ダイヤ作成編</a></td></tr>
+                <tr><td>ダイヤ検証 (F6)</td><td>ダイヤ作成</td><td><a href="diagram-edit.html#validation">ダイヤ作成編</a></td></tr>
+                <tr><td rowspan="7"><strong>ゲームプレイ</strong></td>
+                    <td>ゲームを開始</td><td>プレイ（開始する前だけ）</td><td><a href="#flow">基本の流れ</a></td></tr>
+                <tr><td>駅扱い…</td><td>プレイ</td><td><a href="dispatch.html#station-control">運転指令編</a></td></tr>
+                <tr><td>インシデント発令…</td><td>プレイ（シナリオ・チュートリアルは終了時刻のあと解除だけ。協力プレイの参加者は使えません）</td><td><a href="dispatch.html#incidents">運転指令編</a></td></tr>
+                <tr><td>発車抑止・解除…</td><td>プレイ</td><td><a href="dispatch.html#commands">運転指令編</a></td></tr>
+                <tr><td>一時停止 (Space)</td><td>プレイ（開始したあと）</td><td><a href="#time">時間の操作</a></td></tr>
+                <tr><td>協力プレイ: 部屋の窓</td><td>協力プレイ中</td><td><a href="coop.html#host">協力プレイ編</a></td></tr>
+                <tr><td>協力プレイ: やめる…</td><td>協力プレイ中</td><td><a href="coop.html#leave">協力プレイ編</a></td></tr>
+                <tr><td rowspan="7"><strong>ウィンドウ</strong></td>
+                    <td>ダイヤグラム表示</td><td>いつでも</td><td><a href="dispatch.html#diagram-view">運転指令編</a></td></tr>
+                <tr><td>ダイヤグラム窓を追加</td><td>プレイ</td><td><a href="dispatch.html#diagram-view">運転指令編</a></td></tr>
+                <tr><td>ログ表示</td><td>いつでも</td><td><a href="#log">通知ログについて</a></td></tr>
+                <tr><td>列車情報</td><td>列車を選んでいるとき</td><td><a href="dispatch.html#train-info">運転指令編</a></td></tr>
+                <tr><td>指令</td><td>プレイ（列車を選んでいるとき）</td><td><a href="dispatch.html#commands">運転指令編</a></td></tr>
+                <tr><td>路線の案内 (F7)</td><td>いつでも</td><td><a href="dispatch.html#line-guide">運転指令編</a></td></tr>
+                <tr><td>窓の位置をリセット</td><td>いつでも</td><td>ずれた窓を元の位置へ戻します</td></tr>
+            </table>
+
             <h3>線路と信号の色</h3>
             <p>マップの軌道回路（線路の 1 区間）は、状態によって色が変わります。</p>
             <ul>
@@ -187,77 +249,9 @@
 
             <h3 id="track-direction">番線と方面の読み方</h3>
             <p>
-                「1 番線」「2 番線」がどちら行きなのかは、路線ごとに決まりがあります。
+                「1 番線」「2 番線」がどちら行きなのか（路線ごとの番線と方面の決まり）は、
+                <a href="lines.html#track-direction">路線ガイド（番線と方面）</a>へ移しました。
             </p>
-            <p><strong>仙台地方鉄道</strong></p>
-            <ul>
-                <li><strong>1 番線 = ひより台方面</strong></li>
-                <li><strong>2 番線 = 球場前方面</strong></li>
-            </ul>
-            <p>
-                例外は待避線を持つ<strong>福祉大前駅</strong>で、<strong>1・2 番線がひより台方面</strong>
-                （1 番線が待避線、2 番線が本線）、<strong>3・4 番線が球場前方面</strong>
-                （3 番線が本線、4 番線が折返し）です。
-            </p>
-            <p><strong>内房電鉄</strong></p>
-            <ul>
-                <li><strong>1 番線 = 発電所前方面</strong>（横田線内はゴルフ場前方面）</li>
-                <li><strong>2 番線 = 電鉄千葉方面</strong>（横田線内は電鉄姉ヶ崎方面）</li>
-            </ul>
-            <p>例外は 2 面 4 線の駅と、行き止まりの駅です。</p>
-            <ul>
-                <li><strong>電鉄鎌取</strong> — 1・2 番線が発電所前方面、3・4 番線が電鉄千葉方面（1・4 番線は待避線）</li>
-                <li><strong>市原</strong> — 1・2 番線が発電所前方面、3・4 番線が電鉄千葉方面（1・4 番線は待避線）</li>
-                <li><strong>電鉄姉ヶ崎</strong> — 1・2 番線が発電所前方面・ゴルフ場前方面、3・4 番線が電鉄千葉方面
-                    （内側の 2・3 番線は横田線の列車が使います）</li>
-                <li><strong>電鉄木更津</strong> — 1・2 番線が発電所前方面、3・4 番線が電鉄千葉方面</li>
-                <li><strong>電鉄千葉・発電所前・ゴルフ場前</strong> — 行き止まりの駅で、どのホームにも両方向の列車が発着します</li>
-            </ul>
-            <p><strong>横浜新都市鉄道3号線</strong></p>
-            <ul>
-                <li><strong>1 番線 = 二俣川方面</strong></li>
-                <li><strong>2 番線 = 日吉方面</strong></li>
-            </ul>
-            <p>例外は 2 面 3 線の鶴見駅と、行き止まりの駅です。</p>
-            <ul>
-                <li><strong>鶴見</strong> — 1 番線が二俣川方面、3 番線が日吉方面。挟まれた <strong>2 番線（中線）</strong>は
-                    折返しや車庫への出入りに使い、両方向の列車が発着します</li>
-                <li><strong>日吉・二俣川</strong> — 行き止まりの駅で、どのホームにも両方向の列車が発着します</li>
-            </ul>
-            <p><strong>新千歳空港アクセス線</strong></p>
-            <ul>
-                <li><strong>1 番線 = 新千歳空港・支笏湖温泉方面</strong></li>
-                <li><strong>2 番線 = 札幌方面</strong>（研究所前より空港側では、地下鉄へ乗り入れるさっぽろ方面の列車も使います）</li>
-            </ul>
-            <p>地下鉄区間（さっぽろ〜福住）は <strong>1 番線 = 研究所前方面</strong>、<strong>2 番線 = さっぽろ方面</strong>です。</p>
-            <p>例外は 3 線以上の駅、支笏湖温泉へ向かう単線区間、行き止まりの駅です。</p>
-            <ul>
-                <li><strong>山鼻・南平岸</strong> — 1・2 番線が新千歳空港方面、3・4 番線が札幌方面</li>
-                <li><strong>研究所前</strong> — 1 番線が新千歳空港方面、4 番線が札幌方面。内側の 2・3 番線は地下鉄と行き来する列車が使い、
-                    2 番線が新千歳空港方面、3 番線がさっぽろ方面です</li>
-                <li><strong>清田・美しが丘・北広島</strong> — 1・2 番線が新千歳空港方面、3・4 番線が札幌・さっぽろ方面</li>
-                <li><strong>恵庭</strong> — 1・2 番線が新千歳空港方面、3 番線が札幌方面</li>
-                <li><strong>新千歳空港</strong> — 折り返しの多い駅で、どのホームにも両方向の列車が発着します</li>
-                <li><strong>泉沢・水明郷・西森</strong>（単線区間） — 泉沢は 1 番線が支笏湖温泉方面、2 番線が新千歳空港方面。
-                    行き違いの水明郷は、どちらの番線にも両方向の列車が発着します。西森はホームが 1 つです</li>
-                <li><strong>札幌・支笏湖温泉・さっぽろ</strong> — 行き止まりの駅で、どのホームにも両方向の列車が発着します</li>
-            </ul>
-            <p><strong>日本海新幹線</strong></p>
-            <ul>
-                <li><strong>1 番線 = 札幌方面</strong></li>
-                <li><strong>2 番線 = 金沢方面</strong></li>
-            </ul>
-            <p>3 線以上の駅でも、<strong>番号の小さい側が札幌方面、大きい側が金沢方面</strong>です。</p>
-            <ul>
-                <li><strong>上越</strong> — 1・2 番線が札幌方面、3 番線が金沢方面</li>
-                <li><strong>燕三条・村上・大館</strong> — 1・2 番線が札幌方面、3・4 番線が金沢方面</li>
-                <li><strong>鶴岡</strong> — 2・3 番線が札幌方面、4・5 番線が金沢方面</li>
-                <li><strong>新青森・奥津軽いまべつ・長万部</strong> — 2 番線が札幌方面、3 番線が金沢方面</li>
-                <li><strong>富山・長岡・新潟・秋田</strong> — 2 番線が札幌方面、3 番線が金沢方面。外側の 1・4 番線は、
-                    この駅で折り返す列車が両方向に使います</li>
-                <li><strong>函館新北斗</strong> — 2 番線が札幌方面、3 番線が金沢方面（1 番線は折り返し用）</li>
-                <li><strong>金沢・札幌</strong> — 行き止まりの駅で、どのホームにも両方向の列車が発着します</li>
-            </ul>
 
             <h3 id="hover-label">左下のカーソル説明</h3>
             <p>
@@ -322,8 +316,10 @@
             <h2>💾 セーブとロード</h2>
             <ul>
                 <li>上部メニューの <strong>「システム → セーブ/ロード…」</strong> から、
-                    <strong>オートセーブ枠 1 つ ＋ 手動 5 スロット</strong>を使えます</li>
-                <li><kbd>Ctrl</kbd>+<kbd>S</kbd> で<strong>オートセーブ枠へクイックセーブ</strong>
+                    <strong>オートセーブ枠 1 つ ＋ 手動 5 スロット</strong>を使えます
+                    （シナリオ中は、先頭の枠がシナリオ用の<strong>クイックセーブ枠</strong>になります）</li>
+                <li><kbd>Ctrl</kbd>+<kbd>S</kbd> で先頭の枠へクイックセーブ。サンドボックスでは<strong>オートセーブ枠</strong>、シナリオでは<strong>クイックセーブ枠</strong>に入るので、
+                    シナリオで保存しても<strong>サンドボックスの前回の続きは消えません</strong>
                     （開始時刻まで早送りで進めている間と、「前回のセーブがあります」の案内が出ている間は保存できません。
                     高い速度倍率で動かしている間は保存できます）</li>
                 <li>サンドボックスでは、<strong>約 1 分（実時間）ごとと、ゲームを終了したとき</strong>にオートセーブ枠へ自動で保存します</li>
@@ -341,7 +337,7 @@
                 別のダイヤで遊ぶと上書きされるので、残したい進行は<strong>手動スロット</strong>へ保存してください。
                 また、ゲーム終了・タイトルに戻るときの確認で<strong>「保存せず終了」「保存せず戻る」を選ぶと、オートセーブ枠も消えます</strong>。
             </div>
-            <h3>続きから遊ぶ</h3>
+            <h3 id="resume">続きから遊ぶ</h3>
             <p>
                 サンドボックスで前回と<strong>同じ路線・ダイヤ</strong>を選ぶと、「前回のセーブがあります（○時点）。」と出ます。
                 <strong>「続きから再開」</strong>で前回の続きから、<strong>「最初から（セーブ破棄）」</strong>でオートセーブ枠を消して最初から始めます
@@ -411,7 +407,7 @@
                 タイトル画面ではすぐに終了します。
             </p>
 
-            <h3>通知ログについて</h3>
+            <h3 id="log">通知ログについて</h3>
             <p>
                 画面のお知らせは<strong>すべて「ログ」ウィンドウに集約</strong>されています
                 （「ウィンドウ → ログ表示」）。指令の結果も、失敗した理由もここに出ます。
@@ -484,13 +480,13 @@
                 <div class="faq-q">進路は全部、自分で開通させるのですか？</div>
                 <div class="faq-a">いいえ。<strong>既定ではすべて自動</strong>です。手で扱いたい駅だけ、
                     「ゲームプレイ → 駅扱い…」で手動に切り替えてください。詳しくは
-                    <a href="dispatch.html#auto-manual">運転指令編</a>をご覧ください。</div>
+                    <a href="dispatch.html#station-control">運転指令編</a>をご覧ください。</div>
             </div>
 
             <div class="faq-item">
                 <div class="faq-q">列車が遅れてしまいました。どうすればよいですか？</div>
                 <div class="faq-a">列車をクリックして<strong>指令ウィンドウ</strong>を開き、延発・抑止・臨時停車／通過などで
-                    整えます。打ち切りや折返しの仕立て直しは<strong>ダイヤ変更</strong>ウィンドウです。
+                    整えます。打ち切りや折り返しの仕立て直しは<strong>ダイヤ変更</strong>ウィンドウです。
                     → <a href="dispatch.html#diagram-change">運転整理</a></div>
             </div>
 
@@ -512,6 +508,12 @@
                 <div class="faq-q">シナリオの途中でやめたら、続きから遊べますか？</div>
                 <div class="faq-a">シナリオは<strong>自動保存されません</strong>。続きから遊びたいときは
                     「システム → セーブ/ロード…」で手動セーブしてください。</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q">路線ごとの違いや、どの番線がどちら行きかを知りたい。</div>
+                <div class="faq-a"><a href="lines.html">路線ガイド</a>に、各路線の特徴と
+                    <a href="lines.html#track-direction">番線と方面</a>の決まりをまとめています。</div>
             </div>
 
             <div class="faq-item">

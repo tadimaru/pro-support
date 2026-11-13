@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>用語集 | 鉄道運行管理シミュレーターPro</title>
-    <meta name="description" content="軌道回路・てこ・鎖錠・抑止・仕業など、ゲーム中に出てくる鉄道用語をまとめています。">
+    <meta name="description" content="軌道回路・閉塞・てこ・鎖錠・抑止・仕業・併結など、ゲーム中に出てくる鉄道用語をまとめています。">
     <link rel="alternate" hreflang="ja" href="https://tadimaru.github.io/pro-support/glossary.html">
     <link rel="alternate" hreflang="en" href="https://tadimaru.github.io/pro-support/glossary.en.html">
     <link rel="alternate" hreflang="x-default" href="https://tadimaru.github.io/pro-support/glossary.en.html">
@@ -52,16 +52,26 @@
             <li><a href="#operation-terms">📣 指令・運転整理</a></li>
         </ul>
         <div class="section-title">遊びかた</div>
+        <div class="group-label">はじめる</div>
         <ul>
             <li><a href="help.html">はじめに</a></li>
+            <li><a href="lines.html">路線ガイド</a></li>
+            <li><a class="active" href="glossary.html">用語集</a></li>
+        </ul>
+        <div class="group-label">遊ぶ</div>
+        <ul>
             <li><a href="dispatch.html">運転指令編</a></li>
             <li><a href="scenario.html">シナリオモード</a></li>
+            <li><a href="coop.html">協力プレイ編</a></li>
+        </ul>
+        <div class="group-label">作る・共有する</div>
+        <ul>
             <li><a href="diagram-edit.html">ダイヤ作成編</a></li>
             <li><a href="map-editor.html">マップ作成編</a></li>
-            <li><a href="map-editor-advanced.html">マップ作成・くわしい編</a></li>
+            <li><a href="map-editor-advanced.html">マップ作成・くわしい編①：配線</a></li>
+            <li><a href="map-editor-interlocking.html">マップ作成・くわしい編②：てこ・進路・信号</a></li>
+            <li><a href="map-lint.html">残作業の一覧と直し方</a></li>
             <li><a href="workshop.html">Workshop 編</a></li>
-            <li><a href="coop.html">協力プレイ編</a></li>
-            <li><a class="active" href="glossary.html">用語集</a></li>
         </ul>
         <div class="nav-home"><a href="index.html">🏠 ヘルプトップへ戻る</a></div>
     </nav>
@@ -125,12 +135,27 @@
                     <td><span class="term">番線／方面</span></td>
                     <td>駅の線路の番号（1 番線・2 番線…）と、列車が<strong>向かう先を駅名で表したもの</strong>（○○方面）。</td>
                     <td>本作では「上り／下り」ではなく<strong>方面</strong>で呼ぶ。どの番線がどの方面かは路線ごとに決まっている
-                        （<a href="help.html#track-direction">はじめに</a>）。</td>
+                        （<a href="lines.html#track-direction">路線ガイド</a>）。</td>
                 </tr>
                 <tr id="single-track">
                     <td><span class="term">単線／行き違い</span></td>
                     <td>上下の列車が<strong>1 本の線路を共用する区間</strong>。向かい合う列車は、線路が 2 本ある駅ですれ違う（行き違い）。</td>
                     <td>行き違いの駅で相手の列車を待つので、片方が遅れるともう片方にも遅れが移りやすい。</td>
+                </tr>
+                <tr id="home-starting-signal">
+                    <td><span class="term">場内信号機／出発信号機</span></td>
+                    <td><strong>場内</strong>＝駅に入る手前の信号機、<strong>出発</strong>＝駅から出る所の信号機。</td>
+                    <td>てこで組む進路ごとに付く信号機。閉塞信号機と違い、設定で消すことはできず常に表示される。同じ場所に重ねた進路ごとの信号機は、開いている進路の現示が手前に出る（<a href="help.html#screen">はじめに</a>）。</td>
+                </tr>
+                <tr id="crossover">
+                    <td><span class="term">渡り線</span></td>
+                    <td>並ぶ 2 本の線路を<strong>斜めにつなぐ短い線路</strong>。</td>
+                    <td>片渡りの両端の 2 つの分岐器は、<strong>いっしょに転換する</strong>（双動。<a href="dispatch.html#station-control">運転指令編</a>）。</td>
+                </tr>
+                <tr id="headshunt">
+                    <td><span class="term">引上線</span></td>
+                    <td>折り返しや入換のために、列車を<strong>いったん引き込む行き止まりの線路</strong>。</td>
+                    <td>ダイヤ変更の「└引上線」で行き先にでき、入ったあとは新規運用で反対向きの列車として出せる（<a href="dispatch.html#diagram-change">運転指令編</a>）。</td>
                 </tr>
                 <tr id="shunting-signal">
                     <td><span class="term">入換信号機</span></td>
@@ -141,6 +166,11 @@
                     <td><span class="term">CTC</span></td>
                     <td>列車集中制御。<strong>路線全体を 1 か所から見て動かす仕組み</strong>。</td>
                     <td>本作のメイン画面そのもの。指令所から路線全体を俯瞰している。</td>
+                </tr>
+                <tr id="atc">
+                    <td><span class="term">ATC</span></td>
+                    <td><strong>車内信号で速度を指示する</strong>自動列車制御。</td>
+                    <td>日本海新幹線で使う。マップの信号機は<strong>赤＝停止／緑＝進行</strong>の 2 つだけで、駅間の閉塞信号機は表示されない（<a href="lines.html#japan-sea">路線ガイド</a>）。</td>
                 </tr>
             </table>
         </section>
@@ -224,6 +254,11 @@
                     <td><strong>1 本の列車としての仕事</strong>。終点に着いたら、折り返して次の運用に就く。</td>
                     <td>運用どうしを「連結」でつなぐと、同じ車両が続けて担当する。</td>
                 </tr>
+                <tr id="trainset">
+                    <td><span class="term">編成</span></td>
+                    <td>つながった車両の<strong>ひとまとまり</strong>。</td>
+                    <td>仕業配置で駅に置く単位。<strong>編成番号</strong>はその編成の呼び名で、列車番号一括設定でも使われる（<a href="diagram-edit.html#vehicles">ダイヤ作成編</a>）。</td>
+                </tr>
                 <tr id="vehicle-duty">
                     <td><span class="term">仕業</span></td>
                     <td><strong>1 編成の車両が、一日にこなす仕事のまとまり</strong>。</td>
@@ -236,15 +271,20 @@
                     <td>仕業配置で最初のダイヤを「（予備）」にした車両。マップには <code>1003 予備</code> のように出る。
                         ダイヤ変更の「連結」で運用を割り当てて、代わりの列車を出せる（<a href="dispatch.html#diagram-change">運転指令編</a>）。</td>
                 </tr>
+                <tr id="deadhead-depot">
+                    <td><span class="term">回送／出庫・入庫</span></td>
+                    <td><strong>回送</strong>＝客を乗せずに走る列車。<strong>出庫</strong>＝車庫から本線へ出ること、<strong>入庫</strong>＝本線から車庫へ入ること。</td>
+                    <td>計画ダイヤには出庫・入庫や回送の列車もある。ダイヤグラムでは「車庫/引上線」のボタンで車庫・引上線も表示できる（<a href="dispatch.html#diagram-view">運転指令編</a>）。</td>
+                </tr>
                 <tr id="train-class">
                     <td><span class="term">種別</span></td>
                     <td>普通・快速など、<strong>止まる駅の違いによる列車の区分</strong>。</td>
                     <td>「列車種別マスタ（<kbd>F4</kbd>）」で停車駅と色を決める。ダイヤグラムの線の色になる。</td>
                 </tr>
                 <tr id="turnback">
-                    <td><span class="term">折返し</span></td>
+                    <td><span class="term">折り返し</span></td>
                     <td>終点に着いた列車が<strong>向きを変えて、来た方向へ戻る</strong>こと。</td>
-                    <td>最低 60 秒が必要。区間が不通になったときは、手前の駅で折返しを仕立てて輸送を保つ。</td>
+                    <td>最低 60 秒が必要。区間が不通になったときは、手前の駅で折り返しを仕立てて輸送を保つ。</td>
                 </tr>
                 <tr id="continuation">
                     <td><span class="term">続行</span></td>
@@ -297,7 +337,22 @@
                 <tr id="truncate">
                     <td><span class="term">打ち切り</span></td>
                     <td>終点まで行かず、<strong>手前の駅で運転をやめる</strong>こと。</td>
-                    <td>不通区間の手前で打ち切り、そこから折返しを仕立てるのが基本形。</td>
+                    <td>不通区間の手前で打ち切り、そこから折り返しを仕立てるのが基本形。</td>
+                </tr>
+                <tr id="cancel">
+                    <td><span class="term">運休</span></td>
+                    <td>その列車の<strong>運転を取りやめる</strong>こと。</td>
+                    <td>列車の状態に「運休」と出て、ダイヤグラムの筋に×印が付く（<a href="dispatch.html#diagram-view">運転指令編</a>）。運休の列車は順序制御の順番から外れる。</td>
+                </tr>
+                <tr id="suspension">
+                    <td><span class="term">運転見合わせ／不通</span></td>
+                    <td>事故や災害で区間の運転を止めること／その区間を<strong>列車が通れない</strong>こと。</td>
+                    <td>「区間運転見合わせ」はインシデントの種類のひとつ（<a href="dispatch.html#incidents">運転指令編</a>）。不通区間の手前で打ち切り、折り返しを仕立てて輸送を保つのが基本形。</td>
+                </tr>
+                <tr id="draft">
+                    <td><span class="term">草稿</span></td>
+                    <td>ダイヤ変更で<strong>確定する前の仮の内容</strong>。</td>
+                    <td>ダイヤグラムに<strong>オレンジの点線</strong>で出る。打ち切りで残った区間も草稿として残り、あとで別の車両に引き継げる（<a href="dispatch.html#diagram-change">運転指令編</a>）。</td>
                 </tr>
                 <tr id="leave-stabled">
                     <td><span class="term">留め置き</span></td>
