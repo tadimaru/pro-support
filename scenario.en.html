@@ -83,6 +83,12 @@
                 For how to use routes, levers, and rescheduling, see <a href="dispatch.en.html">Dispatching</a>.
                 This page covers only <strong>the screens and mechanics specific to Scenario mode</strong>.
             </p>
+            <p>
+                However, <strong>time jumps, triggering incidents, random incidents and co-op</strong> are not available in scenarios
+                (trouble happens at the times the scenario sets). After the end time has passed, you can only
+                <strong>clear</strong> incidents that are still active, from "Gameplay → Trigger Incident..."
+                (for when you close the results and keep watching).
+            </p>
             <div class="callout warn">
                 <strong>Scenarios are not saved automatically.</strong>
                 If you want to stop partway, save manually with "System → Save/Load..."
@@ -93,7 +99,9 @@
         <section id="select">
             <h2>📋 Choosing a Scenario</h2>
             <p>
-                Choose "Scenario" on the title screen to see a list on the left and details on the right. The details show the following.
+                Choose "Scenario" on the title screen and then <strong>choose a line</strong> to see that line's scenarios on the left and details on the right.
+                Select with <kbd>↑</kbd><kbd>↓</kbd> or the mouse, and start with <kbd>Enter</kbd> or a click (<kbd>Esc</kbd> goes back).
+                The details show the following.
             </p>
             <ul>
                 <li><strong>Difficulty</strong> (★1–★5) and <strong>start–end time</strong></li>
@@ -101,7 +109,7 @@
                 <li>A list of <strong>objectives</strong></li>
             </ul>
             <p>
-                Scenarios you have cleared get a gold <strong>"Cleared"</strong> badge in the list.
+                Scenarios you have cleared get a gold <strong>"Cleared"</strong> badge in the list ("Cleared" also appears on the difficulty line of the details; tutorials work the same way).
                 This record is kept separately from save data, so it isn't lost even if you delete your saves.
             </p>
         </section>
@@ -111,7 +119,7 @@
             <p>
                 You can check what you need to achieve at any time in the <strong>Objectives</strong> window.
                 Open it with the <strong>"Objectives"</strong> button just to the right of the top menu bar
-                (it also opens once automatically when the scenario starts).
+                (it also opens once automatically when the scenario starts, unless the scenario opens with a Dispatch Help message).
             </p>
             <p>It is a full-screen modal, and <strong>time stops</strong> while it is open. From top to bottom, it shows:</p>
             <ul>
@@ -126,7 +134,7 @@
             <div class="callout warn">
                 <strong>Objectives marked ✕ can't be recovered.</strong>
                 With an objective such as "don't stop between stations," breaking it once settles the failure at that moment.
-                The instant you violate one, "Objective failed: ..." appears in red in the log.
+                The instant you violate one, "Objective failed: ..." appears in red in the log, and the notification log window opens.
             </div>
 
             <h3>Types of Objectives</h3>
@@ -137,13 +145,19 @@
                     <td>You fail if, during the set time window, any train stops somewhere other than a station for a certain number of seconds or more.
                         Trains that an incident stops directly, such as a train failure, are excluded. Trains waiting short of a blocked or suspended section, or behind a stopped train, still count. <strong>The result is settled the moment you violate it</strong>.
                         How many seconds count as a stop outside station is shown on the objective's row in the Objectives window as
-                        "A N s stop between stations is a violation."</td>
+                        "A N s stop between stations is a violation."
+                        Some objectives have an <strong>allowance</strong> (for example, "1 allowed"): stops outside a station up to that number don't fail the objective,
+                        and you fail only when you exceed it. In that case, the right end of the row shows "stops outside station / allowed".
+                        The same train counts as one, however many times it stops.</td>
                 </tr>
                 <tr>
                     <td><strong>Keep departure intervals</strong></td>
                     <td>You fail if the interval between departures at the target station and track exceeds the set time.
                         <strong>The result is settled the moment you violate it</strong>.
-                        The time since the last departure is shown <strong>down to the second</strong>, such as "4 min 59 s / 5 min."</td>
+                        The time since the last departure is shown <strong>down to the second</strong>, such as "4 min 59 s / 5 min."
+                        The interval is counted from the start of the monitoring window, so a late first departure is also a violation.
+                        While an incident is active, monitoring is paused (the row shows "Paused during incident"),
+                        and it starts measuring again from the moment the incident is cleared.</td>
                 </tr>
                 <tr>
                     <td><strong>Limit maximum delay</strong></td>
@@ -158,6 +172,12 @@
                     <td>You clear it if, during the set time window, at least the required number of trains depart from the target station and track.
                         If the count falls short when the time window ends, <strong>the failure is settled at that moment</strong>.</td>
                 </tr>
+                <tr>
+                    <td><strong>Secure the number of arrivals</strong></td>
+                    <td>You clear it if, during the set time window, at least the required number of trains arrive at the target station (track).
+                        <strong>Trains that pass through are not counted</strong>.
+                        If the count falls short when the time window ends, <strong>the failure is settled at that moment</strong>.</td>
+                </tr>
             </table>
             <p>
                 For objectives "rated at the end," <strong>the current value updates live</strong> while you play,
@@ -166,8 +186,9 @@
             <h3>When You Can No Longer Clear</h3>
             <p>
                 When any objective is settled as not achieved, a warning sound plays and a red banner saying
-                <strong>"Objective “...” has failed"</strong> appears at the top of the screen.
-                <strong>"Restart from Beginning"</strong> lets you start the scenario over.
+                <strong>"Objective “...” has failed. This scenario can no longer be cleared"</strong> appears at the top of the screen
+                (if more objectives fail after it, they are grouped as "and N more").
+                <strong>"Restart from Beginning"</strong> asks for confirmation and then starts the scenario over.
                 You can also press <strong>"Continue"</strong> to close the banner and keep dispatching.
             </p>
             <p>
@@ -178,7 +199,7 @@
         <section id="help-window">
             <h2>💬 Dispatch Help</h2>
             <p>
-                When trouble occurs during a scenario, the <strong>Dispatch Help</strong> window opens automatically,
+                When trouble occurs during a scenario, and when it is cleared, the <strong>Dispatch Help</strong> window opens automatically,
                 and <strong>time stops at the same moment</strong>. It describes the situation and how to approach it.
             </p>
             <p>
@@ -187,9 +208,10 @@
                 Help may appear again when recovery comes into sight.
             </p>
             <p>
-                When you have finished reading, press <strong>"Close"</strong>. Resume with <kbd>Space</kbd> or a speed key.
-                At this point the game <strong>always resumes at normal speed (×1)</strong>
+                When you have finished reading, press <strong>"Close"</strong>. If you resume with <kbd>Space</kbd>,
+                the game <strong>resumes at normal speed (×1)</strong> even if you were fast-forwarding
                 (so that you don't rush into the situation at high speed and miss it).
+                If you resume with a speed key, the game runs at that speed.
             </p>
         </section>
 
@@ -211,7 +233,7 @@
             </p>
             <ul>
                 <li><strong>Total delay</strong> (how many minutes, how many trains)</li>
-                <li><strong>Max delay</strong> (how many minutes, which train)</li>
+                <li><strong>Max delay</strong> (how many minutes, which train; not shown if no train was late)</li>
                 <li><strong>Hold orders</strong> (how many you issued)</li>
                 <li><strong>Incidents</strong> (how many, and how many remain uncleared)</li>
                 <li><strong>Terminated short</strong> (how many trains you terminated at an intermediate station).
@@ -232,7 +254,8 @@
 
         <section id="scenarios">
             <h2>🚉 Included Scenarios</h2>
-            <p>Scenarios are listed by line, in order of difficulty (solutions are not discussed, to avoid spoilers).</p>
+            <p>Scenarios are listed by line, in order of difficulty (solutions are not discussed, to avoid spoilers).
+                Niigata Chiho Railway (DLC) currently has no scenarios (choosing that line shows "No scenarios yet").</p>
             <h3>Sendai Regional Railway (5 scenarios)</h3>
             <table>
                 <tr>

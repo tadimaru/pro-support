@@ -110,6 +110,28 @@
                         <strong>赤＝停止 / 橙＝警戒 / 黄＝注意 / 黄緑＝減速 / 水色＝進行</strong>。
                         ATC（車内信号）の路線では<strong>赤＝停止 / 緑＝進行</strong>の 2 つだけ。</td>
                 </tr>
+                <tr id="aspect">
+                    <td><span class="term">現示</span></td>
+                    <td>信号機がいま<strong>示している色と、その意味</strong>。</td>
+                    <td>停止（R）・警戒（YY）・注意（Y）・減速（YG）・進行（G）。色の対応は<a href="help.html#screen">はじめに</a>。</td>
+                </tr>
+                <tr id="block">
+                    <td><span class="term">閉塞／閉塞信号機</span></td>
+                    <td>線路を区切り、<strong>1 つの区間には 1 本の列車しか入れない</strong>しくみ。その区間の入口に立つのが閉塞信号機。</td>
+                    <td>駅間の閉塞信号機は、てこを持たず先の区間の空き具合で自動的に変わる。
+                        設定の「閉塞信号機」で非表示にできる。ATC の路線では表示されない。</td>
+                </tr>
+                <tr id="track-number">
+                    <td><span class="term">番線／方面</span></td>
+                    <td>駅の線路の番号（1 番線・2 番線…）と、列車が<strong>向かう先を駅名で表したもの</strong>（○○方面）。</td>
+                    <td>本作では「上り／下り」ではなく<strong>方面</strong>で呼ぶ。どの番線がどの方面かは路線ごとに決まっている
+                        （<a href="help.html#track-direction">はじめに</a>）。</td>
+                </tr>
+                <tr id="single-track">
+                    <td><span class="term">単線／行き違い</span></td>
+                    <td>上下の列車が<strong>1 本の線路を共用する区間</strong>。向かい合う列車は、線路が 2 本ある駅ですれ違う（行き違い）。</td>
+                    <td>行き違いの駅で相手の列車を待つので、片方が遅れるともう片方にも遅れが移りやすい。</td>
+                </tr>
                 <tr id="shunting-signal">
                     <td><span class="term">入換信号機</span></td>
                     <td>車庫や引上線での<strong>入換（営業運転でない移動）専用</strong>の信号機。</td>
@@ -163,12 +185,9 @@
                     <td><span class="term">順序制御</span></td>
                     <td>競合進路の取り合いを、早い者勝ち（＝<strong>要求制御</strong>）ではなく
                         <strong>計画ダイヤの順番</strong>で決めること。</td>
-                    <td>仙台地方鉄道では<strong>福祉大前の出発進路（12H・13H・15I・16I）と、
-                        それに競合する場内進路（11F・11G）の 6 本</strong>。
-                        内房電鉄では<strong>電鉄鎌取・市原・電鉄姉ヶ崎・電鉄木更津の
-                        折返し・待避ホームの出発進路と、その競合の計 18 本</strong>
-                        （詳しくは<a href="dispatch.html">運転指令編</a>）。
-                        横浜新都市鉄道では使っていない。遅れていても計画上の順序が守られる。
+                    <td>追い越し・行き違い・合流のある駅の、決められた進路にだけかかっている
+                        （どの路線のどの駅かは<a href="dispatch.html#auto-manual">運転指令編</a>）。
+                        遅れていても計画上の順序が守られる。
                         <strong>抑止・打ち切り・運休の列車、車両故障などのインシデントで止まっている列車と、支障で到達できなくなった列車は順番から外れる</strong>。</td>
                 </tr>
                 <tr id="overrun">
@@ -197,7 +216,7 @@
                 <tr id="planned-actual">
                     <td><span class="term">計画ダイヤ／実施ダイヤ</span></td>
                     <td><strong>計画＝もともとの予定</strong>、<strong>実施＝実際にどう走ったか</strong>。</td>
-                    <td>ダイヤグラムでは計画が<strong>細い灰色</strong>、実施が<strong>種別色の太線</strong>。
+                    <td>ダイヤグラムでは計画が<strong>細い薄い線</strong>（種別の色を薄くしたもの。選んだ列車だけ灰色）、実施が<strong>種別色の太線</strong>。
                         2 本の開きが遅れの大きさ。</td>
                 </tr>
                 <tr id="operation">
@@ -210,6 +229,12 @@
                     <td><strong>1 編成の車両が、一日にこなす仕事のまとまり</strong>。</td>
                     <td>「仕業配置（<kbd>F3</kbd>）」で車両を駅に置き、最初に担当する運用を決める。
                         <strong>配置した車両しか走らない</strong>。</td>
+                </tr>
+                <tr id="spare-vehicle">
+                    <td><span class="term">予備車</span></td>
+                    <td>運用を持たずに<strong>待機している編成</strong>。</td>
+                    <td>仕業配置で最初のダイヤを「（予備）」にした車両。マップには <code>1003 予備</code> のように出る。
+                        ダイヤ変更の「連結」で運用を割り当てて、代わりの列車を出せる（<a href="dispatch.html#diagram-change">運転指令編</a>）。</td>
                 </tr>
                 <tr id="train-class">
                     <td><span class="term">種別</span></td>
@@ -287,7 +312,8 @@
                 <tr id="incident">
                     <td><span class="term">インシデント</span></td>
                     <td>車両故障・線路の支障など、<strong>ダイヤを乱す出来事</strong>。</td>
-                    <td>シナリオでは決まった時刻に発生する。自分で発令して練習することもできる。</td>
+                    <td>シナリオでは決まった時刻に発生する。自分で発令して練習することもできる。
+                        サンドボックスでは設定の「ランダムなインシデント」で不意に起こすこともできる（<a href="help.html#settings">はじめに</a>）。</td>
                 </tr>
             </table>
         </section>

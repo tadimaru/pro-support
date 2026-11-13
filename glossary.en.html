@@ -110,6 +110,28 @@
                         <strong>Red = stop / orange = restricted / yellow = caution / yellow-green = reduced speed / light blue = proceed</strong>.
                         On ATC (cab signal) lines there are only two: <strong>red = stop / green = proceed</strong>.</td>
                 </tr>
+                <tr id="aspect">
+                    <td><span class="term">Aspect</span></td>
+                    <td><strong>The color a signal is showing, and what it means</strong>.</td>
+                    <td>Stop (R), restricted (YY), caution (Y), reduced speed (YG), proceed (G). For the colors, see <a href="help.en.html#screen">Getting Started</a>.</td>
+                </tr>
+                <tr id="block">
+                    <td><span class="term">Block / Block signal</span></td>
+                    <td>A system that divides the line into sections and <strong>lets only one train into each section</strong>. A block signal stands at the entrance to each section.</td>
+                    <td>Block signals between stations have no levers and change automatically depending on whether the section ahead is clear.
+                        You can hide them with the "Block signals" setting. They are not shown on ATC lines.</td>
+                </tr>
+                <tr id="track-number">
+                    <td><span class="term">Track number / Direction</span></td>
+                    <td>The number of a track at a station (Track 1, Track 2…), and <strong>where a train is heading, named after a station</strong> ("toward …").</td>
+                    <td>The game uses <strong>directions</strong> rather than "up/down". Which track serves which direction is set for each line
+                        (<a href="help.en.html#track-direction">Getting Started</a>).</td>
+                </tr>
+                <tr id="single-track">
+                    <td><span class="term">Single track / Passing</span></td>
+                    <td>A section where <strong>trains in both directions share one track</strong>. Opposing trains pass each other at stations with two tracks.</td>
+                    <td>Because a train waits for the opposing train at the passing station, a delay to one easily spreads to the other.</td>
+                </tr>
                 <tr id="shunting-signal">
                     <td><span class="term">Shunting signal</span></td>
                     <td>A signal used <strong>only for shunting (moves that aren't revenue service)</strong> in depots and headshunts.</td>
@@ -163,12 +185,9 @@
                     <td><span class="term">Sequence control</span></td>
                     <td>Settling contention for conflicting routes by <strong>the order in the planned timetable</strong>,
                         instead of first come, first served (= <strong>first-come control</strong>).</td>
-                    <td>On the Sendai Regional Railway: <strong>6 routes, the starting routes at Fukushidai-mae (12H, 13H, 15I, 16I) and
-                        the home routes that conflict with them (11F, 11G)</strong>.
-                        On the Uchibo Electric Railway: <strong>the starting routes from the turnback and passing platforms at Dentetsu-Kamatori, Ichihara, Dentetsu-Anegasaki and Dentetsu-Kisarazu,
-                        plus their conflicting routes, 18 in total</strong>
-                        (details in the <a href="dispatch.en.html">Dispatching</a>).
-                        Not used on the Yokohama New Urban Railway. The planned order is kept even when trains are late.
+                    <td>Applied only to selected routes at stations with overtaking, passing or merging
+                        (which stations on which line: see <a href="dispatch.en.html#auto-manual">Dispatching</a>).
+                        The planned order is kept even when trains are late.
                         <strong>Trains that are held, terminated short, cancelled or stopped by a train failure or similar incident, and trains that can no longer reach the route because of an obstruction, are taken out of the order</strong>.</td>
                 </tr>
                 <tr id="overrun">
@@ -197,7 +216,7 @@
                 <tr id="planned-actual">
                     <td><span class="term">Planned / actual timetable</span></td>
                     <td><strong>Planned = the original schedule</strong>, <strong>actual = how the trains really ran</strong>.</td>
-                    <td>On the diagram, the planned timetable is a <strong>thin gray line</strong> and the actual one a <strong>thick line in the train type's color</strong>.
+                    <td>On the diagram, the planned timetable is a <strong>thin pale line</strong> (a faded version of the train type's color; gray only for the selected train) and the actual one a <strong>thick line in the train type's color</strong>.
                         The gap between the two is the size of the delay.</td>
                 </tr>
                 <tr id="operation">
@@ -210,6 +229,12 @@
                     <td><strong>The set of jobs one trainset does in a day</strong>.</td>
                     <td>In "Duty Assignment (<kbd>F3</kbd>)", you place vehicles at stations and decide the first service each one runs.
                         <strong>Only vehicles you have placed will run</strong>.</td>
+                </tr>
+                <tr id="spare-vehicle">
+                    <td><span class="term">Spare trainset</span></td>
+                    <td>A trainset <strong>waiting with no service assigned</strong>.</td>
+                    <td>A vehicle whose first timetable is set to "(Spare)" in Duty Assignment. On the map it shows like <code>1003 Spare</code>.
+                        You can give it a service with "Link" in Timetable Change to run a replacement train (<a href="dispatch.en.html#diagram-change">Dispatching</a>).</td>
                 </tr>
                 <tr id="train-class">
                     <td><span class="term">Train type</span></td>
@@ -287,7 +312,8 @@
                 <tr id="incident">
                     <td><span class="term">Incident</span></td>
                     <td>An <strong>event that disrupts the timetable</strong>, such as a train failure or an obstruction on the track.</td>
-                    <td>In scenarios, incidents occur at set times. You can also trigger them yourself to practice.</td>
+                    <td>In scenarios, incidents occur at set times. You can also trigger them yourself to practice.
+                        In Sandbox, the "Random incidents" setting can also make them happen unexpectedly (<a href="help.en.html#settings">Getting Started</a>).</td>
                 </tr>
             </table>
         </section>
