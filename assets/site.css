@@ -641,7 +641,8 @@ figure.shot img:hover { opacity: 0.85; }
 .portal .lead { color: var(--text-dim); margin-bottom: 28px; }
 .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    align-items: start;
     gap: 18px;
 }
 .card {
@@ -670,6 +671,9 @@ figure.shot img:hover { opacity: 0.85; }
 .card li a:hover { background: var(--surface2); color: var(--accent); }
 .card li.sub a { padding-left: 22px; font-size: 13px; color: var(--text-dim); }
 .card li.sub a:hover { color: var(--accent); }
+/* サポートは横長の 1 段（リンクを横に並べる） */
+.card-wide { grid-column: 1 / -1; }
+.card-wide ul { display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .card .group-label {
     font-size: 12px;
     font-weight: bold;
