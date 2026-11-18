@@ -441,7 +441,7 @@
                     To match them again by hand, use <strong>"Actions…" → "Match tracks to (partner's train number)"</strong>. If a train can't leave the uncoupling station's track toward its destination, nothing is changed and the notification log tells you</li>
                 <li>Once a coupling is set, <strong>changing one train also updates its partner</strong>. When you change dwell times, extra stops/passes, the departure time,
                     shift by dragging or with <kbd>←</kbd> <kbd>→</kbd>, use bulk edit, or change the train type, car type, switch positions, origin or destination,
-                    the partner's stopping pattern, tracks and departures in the coupled section are matched to this train path (following paths of the "same train" shift with them).
+                    the partner's stopping pattern, tracks and departures in the coupled section are matched to this train path (following paths of the "same train" shift with them; when dragging, the partner is matched when you release).
                     If a new destination makes the train end in the middle of the coupled section, it is uncoupled at that station</li>
                 <li>If the two departures drift apart, <strong>"Actions…" → "Match times to (partner's train number)"</strong>
                     matches this train path's departures to the partner (by lengthening dwell times; stations where it arrives after the partner can't be matched).
@@ -450,7 +450,7 @@
                     The 120 seconds for coupling are made <strong>automatically by delaying both departures</strong> when you set a coupling or change one of the trains (validation warns you if uncoupling is shorter than 60 seconds).
                     After uncoupling, the <strong>rear train leaving in the same direction departs at least 90 seconds after the front train</strong> (it can't move until the front train has left; this is corrected automatically)</li>
                 <li>Two coupled trains overlap on the diagram. <strong>After clicking a train path, click the same spot again to select its partner</strong>
-                    (you can also pick it from the train list in the window)</li>
+                    (clicking near the ○ at the end of a path starts linking instead, so click away from the ○; you can also pick it from the train list in the window)</li>
                 <li>Up to <strong>two trainsets</strong> can be coupled, and their combined length must fit on the track</li>
                 <li>To stay coupled past a final stop into the next train paths, set the coupling on the <strong>origin row of the next train path</strong> with the partner's next train path</li>
                 <li><strong>"Actions…" → "Uncouple here…"</strong> on a station within the coupled section changes where they uncouple.
