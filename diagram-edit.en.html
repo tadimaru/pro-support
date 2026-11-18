@@ -366,6 +366,9 @@
                 <li>On the diagram, you can also link by <strong>clicking the ○ at the end of a train path</strong>
                     (final-stop end → origin end, in that order; <kbd>Esc</kbd> cancels)</li>
                 <li>To remove a link, press <strong>"Release"</strong> in the same field. Linking to another path removes the previous link automatically (the link is replaced)</li>
+                <li>Two trains that arrive <a href="#coupling">coupled</a>, or two that depart coupled, have overlapping ○ marks on the diagram.
+                    Whichever ○ you link from, <strong>both pairs are linked together, matching trainsets with the same car type</strong>
+                    (if only one train departs, it is linked from the trainset with the same car type). "Release" also removes both links together</li>
             </ul>
             <p>
                 Once linked, the following train path is <strong>laid out again so that it departs from the track where the previous service arrived</strong>.
@@ -387,7 +390,8 @@
             <ul>
                 <li>An arriving train path is linked to the first train path that departs from the same track after it (since there is only one track, the partner is determined by that).
                     If there isn't enough turnback time (20 seconds in the same direction, 60 seconds in the opposite direction), it isn't linked and you are notified</li>
-                <li>Services that are already linked are left alone. It doesn't link train paths with a different car type, or train paths that are the head of a vehicle placement</li>
+                <li>Services that are already linked are left alone. It doesn't link train paths with a different car type, or train paths that are the head of a vehicle placement.
+                    It also doesn't link two trains that arrive or depart <a href="#coupling">coupled</a> (link them by hand from the ○; trainsets with the same car type are linked)</li>
                 <li>The first press shows how many will be linked. <strong>Press again within 6 seconds to link them</strong> (you can go back with <kbd>Ctrl</kbd>+<kbd>Z</kbd>).
                     Train paths that weren't linked are listed in the log with the reason (if there are no pairs to link, the reason appears on the first press).
                     Train paths that are stabled at the end of the day normally have no partner, so only their count is shown</li>
@@ -435,10 +439,18 @@
                 <li>Entering a track that is already occupied needs a <strong>guide signal</strong> on the route into that track (set on the map side; only lines that have guide signals set up can use it. Guide signals can't be set on your own maps in the current version yet)</li>
                 <li>When you set a coupling, this train path's <strong>tracks and path in the coupled section are matched to the partner automatically</strong>, and its times are matched too (beyond the uncoupling station it is re-traced without changing its destination).
                     To match them again by hand, use <strong>"Actions…" → "Match tracks to (partner's train number)"</strong>. If a train can't leave the uncoupling station's track toward its destination, nothing is changed and the notification log tells you</li>
-                <li>Keep the two trains' times the same in the coupled section. <strong>"Actions…" → "Match times to (partner's train number)"</strong>
-                    matches this train path's departures to the partner (by lengthening dwell times; stations where it arrives after the partner can't be matched)</li>
-                <li>Allow <strong>at least 120 seconds</strong> from the later arrival to departure for coupling, and <strong>at least 60 seconds</strong> from arrival to departure for uncoupling. Validation warns you if it's shorter.
-                    After uncoupling, the <strong>rear train leaving in the same direction departs at least 90 seconds after the front train</strong> (it can't move until the front train has left; this is corrected automatically when you match times or tracks)</li>
+                <li>Once a coupling is set, <strong>changing one train also updates its partner</strong>. When you change dwell times, extra stops/passes, the departure time,
+                    shift by dragging or with <kbd>←</kbd> <kbd>→</kbd>, use bulk edit, or change the train type, car type, switch positions, origin or destination,
+                    the partner's stopping pattern, tracks and departures in the coupled section are matched to this train path (following paths of the "same train" shift with them).
+                    If a new destination makes the train end in the middle of the coupled section, it is uncoupled at that station</li>
+                <li>If the two departures drift apart, <strong>"Actions…" → "Match times to (partner's train number)"</strong>
+                    matches this train path's departures to the partner (by lengthening dwell times; stations where it arrives after the partner can't be matched).
+                    Arrival times depend on car type performance, so two trainsets of different car types arrive slightly apart; this is fine, because they run as one train while coupled</li>
+                <li>Coupling needs <strong>at least 120 seconds</strong> from the later arrival to departure, and uncoupling <strong>at least 60 seconds</strong> from arrival to departure.
+                    The 120 seconds for coupling are made <strong>automatically by delaying both departures</strong> when you set a coupling or change one of the trains (validation warns you if uncoupling is shorter than 60 seconds).
+                    After uncoupling, the <strong>rear train leaving in the same direction departs at least 90 seconds after the front train</strong> (it can't move until the front train has left; this is corrected automatically)</li>
+                <li>Two coupled trains overlap on the diagram. <strong>After clicking a train path, click the same spot again to select its partner</strong>
+                    (you can also pick it from the train list in the window)</li>
                 <li>Up to <strong>two trainsets</strong> can be coupled, and their combined length must fit on the track</li>
                 <li>To stay coupled past a final stop into the next train paths, set the coupling on the <strong>origin row of the next train path</strong> with the partner's next train path</li>
                 <li><strong>"Actions…" → "Uncouple here…"</strong> on a station within the coupled section changes where they uncouple.
@@ -684,7 +696,7 @@
                     (they run with the same vehicle, so the actual running uses the previous train path's car type performance)</li>
                 <li>A path is marked "same train as next path" but isn't linked to a next path, or the same train's chain of paths forms a loop
                     (the destination can't be determined; choose "Make separate from next path" on one final-stop row)</li>
-                <li>Coupling cautions — the two trains' times differ in the coupled section (align them with "Match times to (partner's train number)") / both arrive at the same time /
+                <li>Coupling cautions — the two trains' departures differ in the coupled section (align them with "Match times to (partner's train number)") / both arrive at the same time /
                     no route can enter the occupied track on a guide signal / less than 120 seconds for coupling or 60 seconds for uncoupling /
                     the coupled train doesn't fit in the track circuit where it stops and extends into the next one</li>
                 <li id="single-line-meet"><strong>Facing each other on a single-track section</strong> — Two trains running in opposite directions use the same single-track section
@@ -696,6 +708,8 @@
             <p>
                 Car type mismatches can be <strong>fixed all at once to the first car type</strong> of each linked chain with the
                 <strong>"Match Car Type to Prev. Train Path"</strong> button at the bottom of the check window (running times are recalculated too).
+                Links involving coupling (one that should be linked from the partner that arrived with it, or a train path with a coupling) are left unchanged:
+                link again from the partner that arrived with it, or select the train path in <kbd>F2</kbd> and change its car type.
                 The list is rechecked automatically every time you edit. To check the current state again yourself, press <strong>"Recheck"</strong>.
             </p>
             <div class="callout">
