@@ -397,7 +397,8 @@
             <p>
                 In the <strong>"Line-clear departure"</strong> part of the same window, you can put <strong>all trains</strong> or one direction under line-clear departure at once,
                 and remove it with <strong>"Release All Line-clear"</strong> or per direction.
-                These bulk orders apply to <strong>every service that exists at that moment (including turnbacks that haven't left yet)</strong>.
+                These bulk orders apply to <strong>every service that exists at that moment (including turnbacks that haven't left yet)</strong>,
+                except the rear train of a <a href="#coupling-orders">coupled</a> pair (once the front train has the order, both stop).
                 A train can't be held and under line-clear departure at the same time; whichever order comes later replaces the other.
             </p>
 
@@ -597,6 +598,13 @@
                 While coupled, give orders (holds, departure delays and so on) to <strong>the train whose timetable is being followed</strong> (for a scheduled coupling, the front train).
                 <strong>Route changes, extra stops and skip stops in the coupled section are not possible until the trains are uncoupled</strong>.
             </p>
+            <ul>
+                <li><strong>Bulk holds and bulk line-clear departure</strong> are not applied to the rear train of a coupled pair (once the front train has them, they work for both).
+                    When the trains uncouple, the rear train starts running on its own timetable without a hold (except a hold at a specified station) or line-clear departure</li>
+                <li>If you gave the train that will become the rear one a <strong>departure delay</strong> before coupling (at the coupling station, or a station after it before the uncoupling station),
+                    the delay is <strong>carried over to the front train</strong> when they couple, and they leave at the later of the two departure times (this is also shown in the log).
+                    After that, release it as the front train's delay. A delay at the uncoupling station stays with each train</li>
+            </ul>
             <h3>Bringing a train onto an occupied track on a guide signal</h3>
             <p>
                 To bring a second train onto a track where a train is already standing, you need a <strong>guide signal</strong>.
