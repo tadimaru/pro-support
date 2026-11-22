@@ -581,7 +581,7 @@
                     (any later re-coupling of the same pair after a turnback is cancelled too).</li>
                 <li><strong>"Couple with B (run on C's train path)"</strong> — couples two trains that are not scheduled to couple.
                     The two must be <strong>stopped next to each other on the same track</strong>, their <strong>combined length must fit on the track</strong>,
-                    and <strong>no more than two trainsets</strong> can be coupled. They do not need to face the same way.
+                    <strong>no more than two trainsets</strong> can be coupled, and <strong>neither may have a vehicle failure</strong>. They do not need to face the same way.
                     You choose whose timetable the coupled train follows; the upper button is <strong>the train that was on the track first</strong> (the usual choice).
                     The rest of the other train's timetable is <strong>cancelled</strong> (the same as terminating it short).
                     If the followed timetable continues with a turnback, the coupled train turns back as one.
@@ -601,6 +601,8 @@
             <p>
                 To bring a second train onto a track where a train is already standing, you need a <strong>guide signal</strong>.
                 For a scheduled coupling, the arriving train's route <strong>opens on a guide signal automatically</strong>.
+                However, if the train already there <strong>has a vehicle failure</strong>, the route does not open on a guide signal and the trains are not coupled; the arriving train waits outside the home signal and comes in to couple once the failure is cleared.
+                Likewise, a pair whose <strong>combined length</strong>, counted with the trainsets actually running, <strong>does not fit on the track</strong> is neither guided in nor coupled (you get a notice, and each train runs on its own).
                 To bring in a train that isn't scheduled to couple, put the station under station control and set a route that allows guiding with the levers; it opens on a guide signal.
                 Either way, the arriving train stops right behind the one already there.
                 The signal itself stays red; <strong>a pale orange light (the guide signal) comes on at its upper right</strong>, and the train creeps in at <strong>15 km/h or less</strong>.
