@@ -559,6 +559,13 @@
                 Scheduled coupling and uncoupling happen automatically.
                 When the timetable is disrupted, you use the Orders window to cancel a coupling, or to couple and uncouple trains that aren't scheduled to.
             </p>
+            <p>
+                A train that arrives first <strong>never departs alone if its partner is late; it keeps waiting until the partner arrives</strong>.
+                If the partner still hasn't arrived 60 seconds after the departure time (or after the train arrived, if it arrived late), you are alerted with a <strong>sound and a pause</strong>.
+                To let the train go without waiting, cancel the coupling (below).
+                You are alerted the same way when, after uncoupling, the rear train keeps waiting for the front train to depart.
+                (You can change how you are alerted under <strong>Notifications → "Waiting on coupling / uncoupling"</strong> in Settings.)
+            </p>
             <h3>The "Coupling / Uncoupling" section of the Orders window</h3>
             <p>
                 A <strong>"Coupling / Uncoupling"</strong> section appears in the Orders window only when the selected train
