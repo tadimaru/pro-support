@@ -294,13 +294,18 @@
                 <tr id="coupling-term">
                     <td><span class="term">Coupling</span></td>
                     <td><strong>Joining two trains at a station and running them as one</strong>.</td>
-                    <td>Set it with "Actions…" → "Couple here…" in the Timetable Builder (up to two trainsets). The map label shows both train numbers, such as "1001M＋1201M"
-                        (<a href="diagram-edit.en.html#coupling">Timetable Builder</a>).</td>
+                    <td>Set it with "Actions…" → "Couple here…" in the Timetable Builder (up to two trainsets). During play you can book one before the trains arrive with "Set a coupling…" in the Orders window. The map label shows both train numbers, such as "1001M＋1201M"
+                        (<a href="diagram-edit.en.html#coupling">Timetable Builder</a>, <a href="dispatch.en.html#coupling-orders">Dispatching</a>).</td>
                 </tr>
                 <tr id="uncoupling-term">
                     <td><span class="term">Uncoupling</span></td>
                     <td><strong>Splitting a coupled train at a station so each part runs on its own</strong>.</td>
-                    <td>Done automatically at the station in the timetable. When things are disrupted, you can uncouple at the station where the train is stopped from "Coupling / Uncoupling" in the Orders window.</td>
+                    <td>Done automatically at the station in the timetable. When things are disrupted, you can uncouple at the station where the train is stopped from "Coupling / Uncoupling" in the Orders window, or use "Change uncoupling station…" to move it earlier, later, or to the final stop.</td>
+                </tr>
+                <tr id="follow-term">
+                    <td><span class="term">Follow</span></td>
+                    <td><strong>Rewriting the rest of one train's timetable to the other train's path, stops and times</strong>, so that two trains with different paths or stops can be coupled.</td>
+                    <td>Choose which train follows in "Set a coupling…" in the Orders window. After uncoupling, the following train returns to its original destination and may no longer stop at some stations in between (<a href="dispatch.en.html#coupling-orders">Dispatching</a>).</td>
                 </tr>
             </table>
         </section>
@@ -357,7 +362,7 @@
                 <tr id="leave-stabled">
                     <td><span class="term">Leave stabled</span></td>
                     <td><strong>Leaving a trainset where it is without giving it a service yet</strong>, such as one just uncoupled.</td>
-                    <td>A trainset uncoupled by a dispatch order is left stabled on that track. A trainset that was added by an unscheduled coupling shows as "Spare" on the map, and you can give it a service with "Link" in Timetable Change, the same as a spare trainset.</td>
+                    <td>A trainset uncoupled by a dispatch order is left stabled on that track. A trainset carried by another train (two trains that stayed coupled after being terminated short, or "Stay together beyond the final stop") shows as "Spare" on the map once separated, and you can give it a service with "Link" in Timetable Change, the same as a spare trainset.</td>
                 </tr>
                 <tr id="outside-stop">
                     <td><span class="term">Stopped outside station</span></td>
