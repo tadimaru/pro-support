@@ -650,13 +650,18 @@
                     <td><strong>Change uncoupling station…</strong> → <strong>Stay together beyond the final stop</strong></td></tr>
                 <tr><td>You want to move just one trainset</td>
                     <td>With <strong>Set a coupling…</strong>, make the train to be moved follow the other, then <strong>to the final stop</strong> or <strong>together beyond the final stop</strong></td></tr>
+                <tr><td>You want to add a stabled spare trainset to an arriving train</td>
+                    <td>A spare trainset <strong>can't be chosen as a coupling partner as it is</strong>. First, in Timetable Change, use <strong>Create New Service</strong> to give the spare
+                        <strong>a new service starting from that station</strong>, leaving within 30 minutes of the arriving train's arrival. Then open <strong>Set a coupling…</strong> on the arriving train and choose that station and the spare's service.
+                        The spare waits in front, and the arriving train enters behind it on a guide signal</td></tr>
                 <tr><td>A vehicle failure occurred while coupled</td>
                     <td>Wait for the failure to be cleared (coupled trains can't be separated meanwhile)</td></tr>
             </table>
             <p>
                 When changing the uncoupling station, you can only choose stations where both trains stop (you can't extend it to where their paths split).
                 If they aren't coupled yet, set the coupling again with <strong>Set a coupling…</strong> and make one follow.
-                Coupling with a spare trainset or a stabled trainset can't be set in the current version (give it a service with "Link" in Timetable Change first).
+                A spare or stabled trainset <strong>can't be chosen as a coupling partner while it has no service</strong>.
+                Create a new service for it in Timetable Change, or give it one with "Link", and then set the coupling (see "add a stabled spare trainset" in the table above).
             </p>
             <p>
                 While coupled, give orders (holds, departure delays and so on) to <strong>the train that runs the consist</strong> (for a scheduled coupling, the front train).
