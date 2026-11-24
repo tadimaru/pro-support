@@ -431,6 +431,7 @@
                 They couple and uncouple automatically at the stations, as the timetable says.
                 On the diagram, the coupled section is drawn as <strong>one thick train path</strong> (with a light band), labeled with the car counts and the order,
                 such as "<strong>4+2, 4 at Niigata end</strong>". Hover over it to see the formation picture described below.
+                "4+2" gives the car counts from the rear trainset to the front trainset in the direction of travel, and "4 at Niigata end" tells which end the first-listed (rear) trainset is at and how many cars it has.
                 Where the two trains' times differ, both paths are drawn so you can see the difference.
             </p>
             <p>
@@ -464,7 +465,7 @@
                     The 120 seconds for coupling are made <strong>automatically by delaying both departures</strong> when you set a coupling or change one of the trains (validation warns you if uncoupling is shorter than 60 seconds).
                     After uncoupling, the <strong>rear train leaving in the same direction departs at least 90 seconds after the front train</strong> (it can't move until the front train has left; this is corrected automatically)</li>
                 <li>Two coupled trains are drawn as one train path on the diagram. <strong>After clicking a train path, click the same spot again to select its partner</strong>
-                    (clicking near the ○ at the end of a path starts linking instead, so click away from the ○; you can also pick it from the train list in the window).
+                    (clicking near the ○ at the end of a path starts a link or coupling operation instead, so click away from the ○; you can also pick it from the train list in the window).
                     The selected train path is drawn in full, and dragging shifts the selected one</li>
                 <li>Up to <strong>two trainsets</strong> can be coupled, and their combined length must fit on the track</li>
                 <li>To stay coupled past a final stop into the next train paths, set the coupling on the <strong>origin row of the next train path</strong> with the partner's next train path
@@ -492,6 +493,7 @@
                 <li><strong>Whether to add it to the rest of the service</strong> — shown only when this train path continues to a next train path through a service link.
                     Choose "Add to this train path only" or "Also add to the rest of the service (until arr. 10:12 at …)" to choose how far (the bottom item is to the end of the service)</li>
             </ol>
+            <p>An end you can't add at (the arrival order doesn't match, it doesn't fit on the track, etc.) is shown grayed out with the reason, and train paths beyond the first one that can't take the cars are not listed; a grayed-out row tells you why it stops there. If this train path can't take added cars at all (it already has a coupling, etc.), a grayed-out "Add cars… (reason)" appears at the end of "Actions…".</p>
             <ul>
                 <li>A partner train path with <strong>the same times, route, stops and tracks</strong> as the selected one is created with the chosen car type and <strong>coupled from the start</strong>.
                     The partner train path has the same train number as the original (as with copy and paste)</li>
