@@ -246,7 +246,7 @@
                     Duplicates the path shifted later by the time in the "min" and "sec" fields to the right of the buttons (5 min 0 sec by default). You can copy one path at a time.
                     <strong>The interval adds up each time you paste again</strong>, so you can create a run of evenly spaced following trains in one go.
                     For paths joined as <a href="#same-train">the same train</a> by a switchback or a train type change, <strong>the selected path and every path after it are copied together</strong>, and the copies are joined as the same train too (ordinary links beyond them aren't copied).
-                    When you copy a path that is <a href="#coupling">coupled</a>, <strong>its coupling partner (and the paths after it) are copied together</strong>, and the two copies get the same coupling settings (coupling station, uncoupling station, front/rear)</li>
+                    When you copy a path that is <a href="#coupling">coupled</a>, <strong>its coupling partner (and the paths after it) are copied together</strong>, and the two copies get the same coupling settings (coupling station, uncoupling station, order of the trainsets)</li>
                 <li><strong>Undo / redo</strong> — While editing, <kbd>Ctrl</kbd>+<kbd>Z</kbd> goes back one step, and <kbd>Ctrl</kbd>+<kbd>Y</kbd> (or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>) redoes it.
                     Train paths and duty assignments go back (duty assignments count as one step until you close that window or a train path changes). Train type and stop pattern settings (F4) don't, so once you change them and close the window (or save) you can't go back past that point, and you can't undo between changing them and closing the window. The history is cleared when you reopen the timetable.</li>
                 <li><strong>Shifting times with ← →</strong> — Select a train path, hold the cursor over the diagram or the edit window, and press <kbd>←</kbd> <kbd>→</kbd> to shift it by 5 seconds (1 minute while holding <kbd>Shift</kbd>).
@@ -424,21 +424,28 @@
             <h3 id="coupling">Setting Up Coupling and Uncoupling</h3>
             <p>
                 You can join two trains and run them as one (<strong>coupling</strong>) and separate them at a later station (<strong>uncoupling</strong>).
-                They couple and uncouple automatically at the stations, as the timetable says. In the coupled section the two train paths are still drawn on top of each other,
-                and on the diagram <strong>a light band links the two paths only where they are coupled</strong>.
+                They couple and uncouple automatically at the stations, as the timetable says.
+                On the diagram, the coupled section is drawn as <strong>one thick train path</strong> (with a light band), labeled with the car counts and the order,
+                such as "<strong>4+2, 4 at Niigata end</strong>". Hover over it to see the formation picture described below.
+                Where the two trains' times differ, both paths are drawn so you can see the difference.
+            </p>
+            <p>
+                The order of coupled trainsets is shown not as "front/rear" but by <strong>the station at that end of the line</strong> (for example, 4 cars at the Niigata end + 2 cars at the Murakami end).
+                Front and rear swap when the train reverses, but the end names stay the same, so a trainset keeps the same name after a turnback.
+                Even for a train path that runs only part of the line (such as Niigata–Shibata), the name is the end of the line (Murakami), not the intermediate terminus.
             </p>
             <ol>
                 <li>On a train path that passes the coupling station, press <strong>"Actions…" → "Couple here…"</strong> on that station's row in the Path field (also available on the origin row)</li>
                 <li>Train paths that stop at that station within 30 minutes before or after are listed <strong>by track</strong>; choose the track, then the partner train path</li>
-                <li>Choose <strong>"Put this train path in front"</strong> or <strong>"Put this train path at the rear"</strong>. The one that matches the arrival order is marked "(matches arrival order)"</li>
+                <li>Choose one of the two <strong>"Put this train path at the (station) end"</strong> items (for example, "Put this train path at the Murakami end"). The one that matches the arrival order is marked "(matches arrival order)"</li>
                 <li>Choose the <strong>station to uncouple</strong> (or stay coupled to the final stop). After uncoupling, each runs on its own train path</li>
             </ol>
             <ul>
-                <li>The later train enters <strong>behind</strong> the train already stopped there, from the same side.
-                    If they leave in the same direction, the train that arrived first is in front; if they reverse, it is at the rear</li>
+                <li>The later train enters behind the train already stopped there, from the same side.
+                    In other words, <strong>the later train ends up at the end it came in from</strong> (if it came in from the Niigata side, it is at the Niigata end)</li>
                 <li>As an exception, if the train that arrived first is <strong>what was left on that track after uncoupling</strong>, the later train can also enter from <strong>the side the detached part left from</strong> (the opposite side).
                     For example, a 4+2-car train arrives, the 2 cars on the leading side go on ahead, and then 2 cars coming from the other direction are coupled to the remaining 4 cars, which head back the way they came.
-                    Time the later train to arrive after the detached part has left the track. The front/rear rule is the same as above</li>
+                    Time the later train to arrive after the detached part has left the track. As above, the later train ends up at the end it came in from</li>
                 <li>Entering a track that is already occupied needs a <strong>guide signal</strong> on the route into that track (set on the map side; only lines that have guide signals set up can use it. Guide signals can't be set on your own maps in the current version yet)</li>
                 <li>When you set a coupling, this train path's <strong>tracks and path in the coupled section are matched to the partner automatically</strong> (beyond the uncoupling station it is re-traced without changing its destination), and <strong>the partner's departures in the coupled section are matched to this train path</strong>.
                     To match them again by hand, use <strong>"Actions…" → "Match tracks to (partner's train number)"</strong>. If a train can't leave the uncoupling station's track toward its destination, nothing is changed and the notification log tells you</li>
@@ -452,8 +459,9 @@
                 <li>Coupling needs <strong>at least 120 seconds</strong> from the later arrival to departure, and uncoupling <strong>at least 60 seconds</strong> from arrival to departure.
                     The 120 seconds for coupling are made <strong>automatically by delaying both departures</strong> when you set a coupling or change one of the trains (validation warns you if uncoupling is shorter than 60 seconds).
                     After uncoupling, the <strong>rear train leaving in the same direction departs at least 90 seconds after the front train</strong> (it can't move until the front train has left; this is corrected automatically)</li>
-                <li>Two coupled trains overlap on the diagram. <strong>After clicking a train path, click the same spot again to select its partner</strong>
-                    (clicking near the ○ at the end of a path starts linking instead, so click away from the ○; you can also pick it from the train list in the window)</li>
+                <li>Two coupled trains are drawn as one train path on the diagram. <strong>After clicking a train path, click the same spot again to select its partner</strong>
+                    (clicking near the ○ at the end of a path starts linking instead, so click away from the ○; you can also pick it from the train list in the window).
+                    The selected train path is drawn in full, and dragging shifts the selected one</li>
                 <li>Up to <strong>two trainsets</strong> can be coupled, and their combined length must fit on the track</li>
                 <li>To stay coupled past a final stop into the next train paths, set the coupling on the <strong>origin row of the next train path</strong> with the partner's next train path</li>
                 <li><strong>"Actions…" → "Uncouple here…"</strong> on a station within the coupled section changes where they uncouple.
@@ -463,7 +471,9 @@
                 <li>For two trains that <strong>leave coupled from their origin</strong>, place them one after the other on the same track in <a href="#vehicles">Duty Assignment (F3)</a>; the two trainsets are placed front and rear</li>
             </ul>
             <p>
-                Coupled rows show "＋" before the station name in the Path field. During play, a coupled train's label shows both train numbers, such as "1001M＋1201M",
+                Coupled rows show "＋" before the station name in the Path field, and below the coupling station's row a <strong>formation picture</strong>
+                appears: "＋ Niigata [■■■■|■■] Murakami (4 cars 1001 + 2 cars 1002)".
+                The left is the end behind in the direction of travel, the right is the end ahead, and each ■ is one car (the car count comes from the car type). During play, a coupled train's label shows both train numbers, such as "1001M＋1201M",
                 and the train info panel shows the front and rear trainsets with their own destinations. Deleting the partner train path also removes the coupling.
             </p>
         </section>
@@ -686,7 +696,7 @@
                 <li>The turnback time is negative (the next train departs before this one arrives)</li>
                 <li>Two train paths are linked to the same train path (release one of the links)</li>
                 <li>A coupling setting is broken — the partner train path doesn't exist / the coupling station or track differs between the two / the calling points, tracks or route differ in the coupled section /
-                    the front/rear setting doesn't match the arrival order (the later train enters from the same side as the earlier one; to a train left behind after uncoupling, it can also enter from the side the detached part left from) / three trainsets would be coupled / the same pair is set twice /
+                    the order of the trainsets (which end) doesn't match the arrival order (the later train enters from the same side as the earlier one; to a train left behind after uncoupling, it can also enter from the side the detached part left from) / three trainsets would be coupled / the same pair is set twice /
                     the combined length doesn't fit on the track / coupling is set on a final-stop row (set it on the origin row of the next train path that continues) /
                     the uncoupling station comes before the coupling station / the partner train path ends partway through the coupled section</li>
             </ul>
