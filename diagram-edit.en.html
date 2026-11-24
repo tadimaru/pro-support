@@ -481,6 +481,31 @@
                 The left is the end behind in the direction of travel, the right is the end ahead, and each ■ is one car (the car count comes from the car type). During play, a coupled train's label shows both train numbers, such as "1001M＋1201M",
                 and the train info panel shows the front and rear trainsets with their own destinations. Deleting the partner train path also removes the coupling.
             </p>
+            <h3 id="coupling-add">Adding Cars (Creating a Partner Train Path Coupled from the Start)</h3>
+            <p>
+                To add cars to a train, such as 2 extra cars on a 4-car local train, you don't need to create the partner train path yourself; it takes one step.
+                Select the train path, press <strong>"Actions…" → "Add cars…" on the origin row</strong> of the Path field, and choose these three in turn.
+            </p>
+            <ol>
+                <li><strong>Car type</strong> — the car type of the trainset to add (e.g. Series 1000, 2 cars)</li>
+                <li><strong>Which end to add it at</strong> — chosen by the station name at the end of the line, such as "Add at the Niigata end" or "Add at the Murakami end" (front/rear is not shown)</li>
+                <li><strong>Whether to add it to the rest of the service</strong> — shown only when this train path continues to a next train path through a service link.
+                    Choose "Add to this train path only" or "Also add to the rest of the service (until arr. 10:12 at …)" to choose how far (the bottom item is to the end of the service)</li>
+            </ol>
+            <ul>
+                <li>A partner train path with <strong>the same times, route, stops and tracks</strong> as the selected one is created with the chosen car type and <strong>coupled from the start</strong>.
+                    The partner train path has the same train number as the original (as with copy and paste)</li>
+                <li>When you also add it to the rest of the service, a partner train path is created and coupled for each following train path, and <strong>the partner train paths are linked to each other as well</strong>.
+                    Even when the train turns back and changes direction, the added cars stay at <strong>the same station-name end</strong> (front on the outbound run means rear on the return)</li>
+                <li>If you stop partway and that train path continues further, the added trainset is uncoupled at that train path's terminus and stays on the track (the notification log tells you).
+                    Link it onward to another train path with <a href="#coupling-circle">the ○</a></li>
+                <li>If even one train path can't be done (one is already coupled, the combined length doesn't fit on a track, the chosen end doesn't match the arrival order, etc.),
+                    <strong>nothing is created</strong> and the reason is shown. One <kbd>Ctrl</kbd>+<kbd>Z</kbd> removes everything that was created</li>
+                <li>When the train path arrives from a previous service, the added trainset waits on the track first and the arriving train enters later.
+                    So the arrival order decides which end is possible; choosing the other end is refused with the reason</li>
+                <li>To add or remove the cars at a station partway, adjust afterwards with "Uncouple here…" or <a href="#coupling-circle">the ○</a>.
+                    Like any other train path, the added trainset needs <a href="#vehicles">vehicle placement (F3)</a> to run</li>
+            </ul>
             <h3 id="coupling-circle">Coupling and Uncoupling with the ○ on the Diagram (Section-by-Section Train Paths)</h3>
             <p>
                 When you build local trains as <strong>separate train paths for each section</strong> (Niigata–Shibata, Shibata–Murakami, and so on), you can join them with coupling and uncoupling using the ○ at the ends of the train paths.
