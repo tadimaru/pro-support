@@ -421,7 +421,8 @@
             <p>
                 During play, the train info panel keeps showing the current type on the earlier part and adds the station and new type, such as "Local from Hon-Atsugi";
                 the following path is shown as "▼ Continues". Removing the link or linking to another path makes them separate trains again.
-                When you move the earlier path's times (applying a departure time, dragging the path on the diagram, changing a dwell time so the final stop's time changes, and so on), <strong>the paths that continue as the same train move by the same amount</strong> (moving a later path doesn't move the earlier one, and paths beyond an ordinary link don't move).
+                When you move the earlier path's times (applying a departure time, dragging the path on the diagram, changing a dwell time so the final stop's time changes, and so on), <strong>the paths that continue as the same train move by the same amount</strong> (moving a later path doesn't move the earlier one, and paths beyond an ordinary link don't move.
+                If a following path <strong>is <a href="#coupling-circle">coupled</a> from its origin</strong>, the shift stops there and the coupled path doesn't move).
                 Every action can be undone with <kbd>Ctrl</kbd>+<kbd>Z</kbd>.
             </p>
             <h3 id="coupling">Setting Up Coupling and Uncoupling</h3>
@@ -466,7 +467,8 @@
                     (clicking near the ○ at the end of a path starts linking instead, so click away from the ○; you can also pick it from the train list in the window).
                     The selected train path is drawn in full, and dragging shifts the selected one</li>
                 <li>Up to <strong>two trainsets</strong> can be coupled, and their combined length must fit on the track</li>
-                <li>To stay coupled past a final stop into the next train paths, set the coupling on the <strong>origin row of the next train path</strong> with the partner's next train path</li>
+                <li>To stay coupled past a final stop into the next train paths, set the coupling on the <strong>origin row of the next train path</strong> with the partner's next train path
+                    (you can also do this with the ○ on the diagram; see <a href="#coupling-circle">below</a>)</li>
                 <li><strong>"Actions…" → "Uncouple here…"</strong> on a station within the coupled section changes where they uncouple.
                     <strong>"Remove the coupling with (partner's train number)"</strong> cancels it. Every action can be undone with <kbd>Ctrl</kbd>+<kbd>Z</kbd></li>
                 <li>Using <strong>"Change train type from here…"</strong> within the coupled section keeps the new train path coupled as well.
@@ -479,6 +481,37 @@
                 The left is the end behind in the direction of travel, the right is the end ahead, and each ■ is one car (the car count comes from the car type). During play, a coupled train's label shows both train numbers, such as "1001M＋1201M",
                 and the train info panel shows the front and rear trainsets with their own destinations. Deleting the partner train path also removes the coupling.
             </p>
+            <h3 id="coupling-circle">Coupling and Uncoupling with the ○ on the Diagram (Section-by-Section Train Paths)</h3>
+            <p>
+                When you build local trains as <strong>separate train paths for each section</strong> (Niigata–Shibata, Shibata–Murakami, and so on), you can join them with coupling and uncoupling using the ○ at the ends of the train paths.
+                The data is the same coupling setting and service link as "Couple here…", so you can also adjust it later with "Actions…".
+            </p>
+            <ul>
+                <li><strong>Uncoupling</strong> — Link from the <strong>final-stop ○</strong> of a train path that arrives coupled to the <strong>origin ○</strong> of the next train path
+                    while holding <kbd>Shift</kbd> (click the two ○ in order with <kbd>Shift</kbd> held, or drag from the final-stop ○ to the origin ○).
+                    A list of choices appears:
+                    <ul>
+                        <li><strong>"Link only the 2 cars at the Murakami end (train 1002)" / "Link only the 4 cars at the Niigata end (train 1001)"</strong> — only the chosen trainset continues into the next train path.
+                            The other trainset <strong>is uncoupled at that station and stays on the track</strong>. You can link it to another train path's origin ○ later in the usual way</li>
+                        <li><strong>"Link all 6 cars together"</strong> — appears when the next train path is one of two paths that leave coupled from their origin. It is the same as linking without <kbd>Shift</kbd>: two pairs are linked, matching car types</li>
+                    </ul>
+                    If the car count of the next train path's car type differs from the linked trainset, the notification log tells you, and it is linked anyway.
+                    Linking without <kbd>Shift</kbd> is the usual service link</li>
+                <li><strong>Coupling</strong> — <strong>Drag a ○ (final stop or origin) and release it over a train on a track at the same station</strong>
+                    (over its train path, its ○, or the link line of a station whose tracks are expanded). Choose <strong>"Couple to (train number)"</strong>.
+                    <ul>
+                        <li>The coupling is set between the <strong>train paths leaving that station</strong> (for a final-stop ○, the next train path it is linked to).
+                            If the partner ends on that track, it couples with the partner's linked next train path. Link both with service links first</li>
+                        <li>The order (which end) is decided <strong>automatically from the arrival order and the direction each came in</strong> (the later train ends up at the end it came in from; the same applies when entering from the opposite side onto what was left after uncoupling).
+                            If they arrive at the same time or the order can't be decided, choose the order with "Couple here…"</li>
+                        <li>The train path you dragged is <strong>matched to the partner on the track</strong> in times and tracks (the same as "Match times to…"; the 120 seconds for coupling are also made).
+                            Where they continue coupled and where they uncouple is decided by the ○ links that follow</li>
+                    </ul></li>
+                <li>Only a drag that starts on a ○ is a ○ operation. <kbd>Shift</kbd>+drag away from a ○ is still range selection, and dragging the line of a selected train path still shifts its times</li>
+                <li>With section-by-section train paths, <strong>time changes stop at the coupling station</strong>. Changing the earlier train path (for example, the dwell time at Nakajo) doesn't move the next train path that couples from its origin.
+                    If they drift apart, validation tells you: not enough time for coupling (120 seconds) / the arrival order has swapped and no longer matches the order setting / the earlier train path doesn't arrive in time for the next train path's departure (negative turnaround time)</li>
+                <li>Each operation can be undone with one <kbd>Ctrl</kbd>+<kbd>Z</kbd>. Close the list of choices by clicking outside it or pressing <kbd>Esc</kbd></li>
+            </ul>
         </section>
 
         <section id="vehicles">
