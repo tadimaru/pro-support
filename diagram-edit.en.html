@@ -436,6 +436,9 @@
             <ul>
                 <li>The later train enters <strong>behind</strong> the train already stopped there, from the same side.
                     If they leave in the same direction, the train that arrived first is in front; if they reverse, it is at the rear</li>
+                <li>As an exception, if the train that arrived first is <strong>what was left on that track after uncoupling</strong>, the later train can also enter from <strong>the side the detached part left from</strong> (the opposite side).
+                    For example, a 4+2-car train arrives, the 2 cars on the leading side go on ahead, and then 2 cars coming from the other direction are coupled to the remaining 4 cars, which head back the way they came.
+                    Time the later train to arrive after the detached part has left the track. The front/rear rule is the same as above</li>
                 <li>Entering a track that is already occupied needs a <strong>guide signal</strong> on the route into that track (set on the map side; only lines that have guide signals set up can use it. Guide signals can't be set on your own maps in the current version yet)</li>
                 <li>When you set a coupling, this train path's <strong>tracks and path in the coupled section are matched to the partner automatically</strong> (beyond the uncoupling station it is re-traced without changing its destination), and <strong>the partner's departures in the coupled section are matched to this train path</strong>.
                     To match them again by hand, use <strong>"Actions…" → "Match tracks to (partner's train number)"</strong>. If a train can't leave the uncoupling station's track toward its destination, nothing is changed and the notification log tells you</li>
@@ -683,7 +686,7 @@
                 <li>The turnback time is negative (the next train departs before this one arrives)</li>
                 <li>Two train paths are linked to the same train path (release one of the links)</li>
                 <li>A coupling setting is broken — the partner train path doesn't exist / the coupling station or track differs between the two / the calling points, tracks or route differ in the coupled section /
-                    the front/rear setting doesn't match the arrival order (the later train enters from the same side as the earlier one) / three trainsets would be coupled / the same pair is set twice /
+                    the front/rear setting doesn't match the arrival order (the later train enters from the same side as the earlier one; to a train left behind after uncoupling, it can also enter from the side the detached part left from) / three trainsets would be coupled / the same pair is set twice /
                     the combined length doesn't fit on the track / coupling is set on a final-stop row (set it on the origin row of the next train path that continues) /
                     the uncoupling station comes before the coupling station / the partner train path ends partway through the coupled section</li>
             </ul>
