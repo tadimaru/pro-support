@@ -475,7 +475,7 @@
                     (you can also do this with the ○ on the diagram; see <a href="#coupling-circle">below</a>)</li>
                 <li><strong>"Actions…" → "Uncouple here…"</strong> on a station within the coupled section changes where they uncouple.
                     <strong>"Remove the coupling with (partner's train number)"</strong> cancels it. Every action can be undone with <kbd>Ctrl</kbd>+<kbd>Z</kbd></li>
-                <li>Using <strong>"Change train type from here…"</strong> within the coupled section keeps the new train path coupled as well.
+                <li>Using <strong>"Change train type from here…"</strong> within the coupled section keeps the new train path coupled as well. <strong>The partner train path coupled across that station is also split at the same station into the same train type</strong> (if the partner can't be changed, you are told so with the "can't do" sound).
                     Using <strong>"Reverse here and continue"</strong> uncouples them at that station and removes the coupling beyond it</li>
                 <li>For two trains that <strong>leave coupled from their origin</strong>, place them one after the other on the same track in <a href="#vehicles">Duty Assignment (F3)</a>; the two trainsets are placed front and rear</li>
             </ul>
@@ -575,7 +575,7 @@
                 This is so that Bulk Train Numbering can use even numbers (trainset number + 1) for inbound trains.
                 If there are too many trainsets to fit within 99 using odd numbers with room for spares, <strong>all of them are numbered sequentially as 01, 02, 03…</strong>
                 The reason is shown in the Vehicle Placement window. Because even numbers can't then be used for inbound trains, train numbers are assigned by "hour + trainset number".
-                Use the numbers after the sequence for spare trainsets.
+                Use the numbers after the sequence for spares.
                 The placed vehicles list is grouped <strong>by vehicle type</strong>, and each type's heading shows the number of trainsets and the range of trainset numbers.
             </p>
             <div class="callout warn">
