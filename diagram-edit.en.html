@@ -235,7 +235,7 @@
                     (it aligns everything to the end of the linked chain at once)</li>
                 <li><strong>Changing the origin</strong> — Choose a station and track in the "Origin" field and press <strong>"Change"</strong>.
                     Press the station name field to choose a station from a list (you can also step through with <kbd>◀</kbd> <kbd>▶</kbd>).
-                    The train path is laid out again from the new origin (departure time, train type, car type, and final stop stay the same; if the train can't proceed in that direction, it is rebuilt as a turnback).
+                    The train path is laid out again from the new origin (train type, car type, and final stop stay the same; if the train can't proceed in that direction, it is rebuilt as a turnback). When you change the origin <strong>station</strong>, the times are rebuilt so that <strong>the arrival time at the final stop stays the same</strong> (changing an Ojiya start to a Nagaoka start does not change when it reaches Niigata; extending it back to an earlier station works the same way). When you only change the track at the same station, or the final stop changes because the new origin can't reach the old one, the departure time stays the same.
                     This is also where you change the track of a train leaving the depot.
                     If the path is linked to a previous service and would no longer match that service's arrival track, <strong>you are asked to confirm that the link will be removed</strong> before the change.
                     If a vehicle placement starts from this path, changing to another track at the same station also changes the placement's track.
@@ -246,7 +246,7 @@
                     Duplicates the path shifted later by the time in the "min" and "sec" fields to the right of the buttons (5 min 0 sec by default). You can copy one path at a time.
                     <strong>The interval adds up each time you paste again</strong>, so you can create a run of evenly spaced following trains in one go.
                     For paths joined as <a href="#same-train">the same train</a> by a switchback or a train type change, <strong>the selected path and every path after it are copied together</strong>, and the copies are joined as the same train too (ordinary links beyond them aren't copied).
-                    When you copy a path that is <a href="#coupling">coupled</a>, <strong>its coupling partner (and the paths after it) are copied together</strong>, and the two copies get the same coupling settings (coupling station, uncoupling station, order of the trainsets)</li>
+                    When you copy a path that is <a href="#coupling">coupled</a>, <strong>its coupling partner (and the paths after it) are copied together</strong>, and the two copies get the same coupling settings (coupling station, uncoupling station, order of the trainsets). When two trains that arrive separately are coupled at the origin station (e.g. a train from Ojiya and a train from Tsubame coupled at Sanjo for Niigata), <strong>the two paths that arrive to be coupled (the paths into Sanjo) are copied too</strong>, and the copies are linked to each other (services before them are not copied)</li>
                 <li><strong>Undo / redo</strong> — While editing, <kbd>Ctrl</kbd>+<kbd>Z</kbd> goes back one step, and <kbd>Ctrl</kbd>+<kbd>Y</kbd> (or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>) redoes it.
                     Train paths and duty assignments go back (duty assignments count as one step until you close that window or a train path changes). Train type and stop pattern settings (F4) don't, so once you change them and close the window (or save) you can't go back past that point, and you can't undo between changing them and closing the window. The history is cleared when you reopen the timetable.</li>
                 <li><strong>Shifting times with ← →</strong> — Select a train path, hold the cursor over the diagram or the edit window, and press <kbd>←</kbd> <kbd>→</kbd> to shift it by 5 seconds (1 minute while holding <kbd>Shift</kbd>).
@@ -370,7 +370,7 @@
                     Whichever ○ you link from, <strong>both pairs are linked together, matching trainsets with the same car type</strong>
                     (if only one train departs, it is linked from the trainset with the same car type). "Release" also removes both links together</li>
                 <li>On the diagram, a thin line joins the ● at the final stop to the ● at the next origin.
-                    While a station's <strong>tracks are expanded</strong> (by clicking the station name), a turnback on the same track is drawn as <strong>a straight line along that track's row</strong>, so you can read which track it waits on.
+                    While a station's <strong>tracks are expanded</strong> (by clicking the station name), a turnback on the same track is drawn as <strong>a straight line along that track's row</strong>, so you can read which track it waits on. The line is as thick as a train path and takes <strong>the color of the train type that departs next</strong> (arriving as a local and leaving as a limited express gives the limited express color).
                     Stations that aren't expanded, and links that change tracks, keep the curved line. When the "Arcs" button hides long layovers, the straight line is hidden the same way</li>
             </ul>
             <p>
@@ -485,22 +485,19 @@
             <h3 id="coupling-add">Adding Cars (Creating a Partner Train Path Coupled from the Start)</h3>
             <p>
                 To add cars to a train, such as 2 extra cars on a 4-car local train, you don't need to create the partner train path yourself; it takes one step.
-                Select the train path, press <strong>"Actions…" → "Add cars…" on the origin row</strong> of the Path field, and choose these three in turn.
+                Select the train path, press <strong>"Actions…" → "Add cars…" on the origin row</strong> of the Path field, and choose these two in turn.
             </p>
             <ol>
                 <li><strong>Car type</strong> — the car type of the trainset to add (e.g. Series 1000, 2 cars)</li>
                 <li><strong>Which end to add it at</strong> — chosen by the station name at the end of the line, such as "Add at the Niigata end" or "Add at the Murakami end" (front/rear is not shown)</li>
-                <li><strong>Whether to add it to the rest of the service</strong> — shown only when this train path continues to a next train path through a service link.
-                    Choose "Add to this train path only" or "Also add to the rest of the service (until arr. 10:12 at …)" to choose how far (the bottom item is to the end of the service)</li>
             </ol>
-            <p>An end you can't add at (the arrival order doesn't match, it doesn't fit on the track, etc.) is shown grayed out with the reason, and train paths beyond the first one that can't take the cars are not listed; a grayed-out row tells you why it stops there. If this train path can't take added cars at all (it already has a coupling, etc.), a grayed-out "Add cars… (reason)" appears at the end of "Actions…".</p>
+            <p>The added trainset stays on <strong>from this train path to the end of the service</strong> (you are not asked how far). To take it off partway, uncouple it explicitly at that station with "Uncouple here…" or <a href="#coupling-circle">the ○</a>.</p>
+            <p>An end you can't add at (the arrival order doesn't match, it doesn't fit on the track, a later train path in the service can't take the cars, etc.) is shown grayed out with the reason. If this train path can't take added cars at all (it already has a coupling, etc.), a grayed-out "Add cars… (reason)" appears at the end of "Actions…".</p>
             <ul>
                 <li>A partner train path with <strong>the same times, route, stops and tracks</strong> as the selected one is created with the chosen car type and <strong>coupled from the start</strong>.
                     The partner train path has the same train number as the original (as with copy and paste)</li>
-                <li>When you also add it to the rest of the service, a partner train path is created and coupled for each following train path, and <strong>the partner train paths are linked to each other as well</strong>.
+                <li>A partner train path is created and coupled for each following train path, and <strong>the partner train paths are linked to each other as well</strong>.
                     Even when the train turns back and changes direction, the added cars stay at <strong>the same station-name end</strong> (front on the outbound run means rear on the return)</li>
-                <li>If you stop partway and that train path continues further, the added trainset is uncoupled at that train path's terminus and stays on the track (the notification log tells you).
-                    Link it onward to another train path with <a href="#coupling-circle">the ○</a></li>
                 <li>If even one train path can't be done (one is already coupled, the combined length doesn't fit on a track, the chosen end doesn't match the arrival order, etc.),
                     <strong>nothing is created</strong> and the reason is shown. One <kbd>Ctrl</kbd>+<kbd>Z</kbd> removes everything that was created</li>
                 <li>When the train path arrives from a previous service, the added trainset waits on the track first and the arriving train enters later.
