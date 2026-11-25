@@ -453,6 +453,8 @@
                     For example, a 4+2-car train arrives, the 2 cars on the leading side go on ahead, and then 2 cars coming from the other direction are coupled to the remaining 4 cars, which head back the way they came.
                     Time the later train to arrive after the detached part has left the track. As above, the later train ends up at the end it came in from</li>
                 <li>Entering a track that is already occupied needs a <strong>guide signal</strong> on the route into that track (set on the map side; only lines that have guide signals set up can use it. Guide signals can't be set on your own maps in the current version yet)</li>
+                <li>A train that arrives later and enters on a guide signal runs slowly (15 km/h) through the guided section and stops behind the waiting train, so <strong>its arrival time is automatically made later by that amount</strong> (tens of seconds).
+                    The 120 seconds until departure are counted from this later arrival time</li>
                 <li>When you set a coupling, this train path's <strong>tracks and path in the coupled section are matched to the partner automatically</strong> (beyond the uncoupling station it is re-traced without changing its destination), and <strong>the partner's departures in the coupled section are matched to this train path</strong>.
                     To match them again by hand, use <strong>"Actions…" → "Match tracks to (partner's train number)"</strong>. If a train can't leave the uncoupling station's track toward its destination, nothing is changed and the notification log tells you</li>
                 <li>Once a coupling is set, <strong>changing one train also updates its partner</strong>. When you change dwell times, extra stops/passes, the departure time,
@@ -553,7 +555,10 @@
                 <li><strong>Car type</strong> — Choose from the car type master</li>
                 <li><strong>Trainset no.</strong> — The name for that trainset (also used by Bulk Train Numbering)</li>
                 <li><strong>First train</strong> — The first train it runs. Choosing <strong>"(Spare)"</strong>
-                    makes it a standby vehicle with no service</li>
+                    makes it a standby vehicle with no service.
+                    When a track already has exactly one spare, you can place another spare with <strong>"Place coupled behind the spare on this track"</strong>
+                    to park the two as one coupled spare (such as 4 cars + 2 cars = 6 cars), one behind the other. The list shows "Spare (coupled with ...)".
+                    Removing the front spare turns the rear one back into a single spare</li>
             </ul>
             <ul>
                 <li>If you place it on a <strong>different track</strong> from the train path's origin, the arrival and departure times stay as in the timetable and only the departure route is recalculated.
