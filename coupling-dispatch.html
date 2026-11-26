@@ -46,6 +46,7 @@
             <li><a href="#intro">🔗 併結・解結 — 指令編について</a></li>
             <li><a href="#basics">📘 おさらい — 言葉と決まり</a></li>
             <li><a href="#where">📍 併結できる駅・番線</a></li>
+            <li><a href="#direction">🧭 向きの決まり — できる・できない</a></li>
             <li><a href="#auto">⚙️ ダイヤどおりに自動で起きること</a></li>
             <li><a href="#window">📣 指令ウィンドウの「併結・解結」の欄</a></li>
             <li><a href="#cases">🧭 場面ごとの操作</a></li>
@@ -166,6 +167,83 @@
                 <tr><td>車庫・留置線・引上げ線・停止線</td><td>すべての番線（予備を併結して置いたり、入庫で並べたりできます）</td></tr>
                 <tr><td>上のほかの駅（新津・亀田・加茂・中之島など）</td><td>なし（途中の駅では併結・併結のし直しはできません）</td></tr>
             </table>
+        </section>
+
+        <section id="direction">
+            <h2>🧭 向きの決まり — できる・できない</h2>
+            <p>
+                併結は「後から来た列車が、止まっている列車の<strong>後ろにそっと付く</strong>」ものです。そのため、どんな 2 本でも併結できるわけではありません。
+                次の 2 つが決まりです。
+            </p>
+            <ol>
+                <li>後から着く列車は、先に着いた列車が<strong>入ってきたのと同じ側から</strong>入ります（反対の端は、先に着いた列車がふさいでいます）</li>
+                <li>併結したあとは 1 本で走るので、<strong>2 本の行き先の向きは同じ</strong>です</li>
+            </ol>
+            <div class="fig-grid-cards">
+                <figure class="diagram">
+                    <svg viewBox="0 0 300 120" role="img" aria-label="できる: 同じ側から入って後ろに付く">
+                        <text class="fig-ok" x="10" y="20">○ できる</text>
+                        <path class="fig-thin" d="M50 46 H250"/>
+                        <path class="fig-track" d="M10 62 H290"/>
+                        <rect class="fig-b" x="60" y="55" width="50" height="14" rx="2"/>
+                        <rect class="fig-a" x="150" y="55" width="90" height="14" rx="2"/>
+                        <path class="fig-arrow" d="M140 62 l10 -6 v12 z" transform="rotate(180 145 62)"/>
+                        <text class="fig-small" x="85" y="90" text-anchor="middle">先に着いて待つ</text>
+                        <text class="fig-small" x="195" y="90" text-anchor="middle">同じ側から入る</text>
+                        <text class="fig-small" x="10" y="112">← 2 本とも新潟へ</text>
+                    </svg>
+                    <figcaption>先に着いた列車と同じ側（長岡の側）から入って後ろに付き、そろって新潟へ向かいます。</figcaption>
+                </figure>
+                <figure class="diagram">
+                    <svg viewBox="0 0 300 120" role="img" aria-label="できない: 反対の側から入る">
+                        <text class="fig-ng" x="10" y="20">✕ できない</text>
+                        <path class="fig-thin" d="M50 46 H250"/>
+                        <path class="fig-track" d="M10 62 H290"/>
+                        <rect class="fig-b" x="60" y="55" width="50" height="14" rx="2"/>
+                        <path class="fig-arrow" d="M110 62 l10 -6 v12 z" transform="rotate(180 115 62)"/>
+                        <rect class="fig-a" x="10" y="78" width="40" height="12" rx="2" opacity="0.8"/>
+                        <path d="M52 84 L60 70" stroke="#d33" stroke-width="2" fill="none"/>
+                        <text class="fig-ng" x="56" y="80">✕</text>
+                        <text class="fig-small" x="85" y="40" text-anchor="middle">長岡の側から入った</text>
+                        <text class="fig-small" x="160" y="104">新潟の側の端はふさがっている</text>
+                    </svg>
+                    <figcaption>先に着いた列車が入ってきたのと<strong>反対の側</strong>（新潟の側）からは入れません。</figcaption>
+                </figure>
+                <figure class="diagram">
+                    <svg viewBox="0 0 300 120" role="img" aria-label="できる（例外）: 解結で残った編成へ、切り離した側から入る">
+                        <text class="fig-ok" x="10" y="20">○ できる（例外）</text>
+                        <path class="fig-thin" d="M50 46 H250"/>
+                        <path class="fig-track" d="M10 62 H290"/>
+                        <rect class="fig-a" x="150" y="55" width="90" height="14" rx="2"/>
+                        <rect class="fig-b" x="8" y="30" width="34" height="10" rx="2" opacity="0.35"/>
+                        <text class="fig-small" x="46" y="38">先に出ていった 2 両</text>
+                        <rect class="fig-b" x="80" y="55" width="50" height="14" rx="2"/>
+                        <path class="fig-arrow" d="M130 62 l10 -6 v12 z"/>
+                        <text class="fig-small" x="195" y="90" text-anchor="middle">解結で残った 4 両</text>
+                        <text class="fig-small" x="105" y="90" text-anchor="middle">空いた端から入る</text>
+                        <text class="fig-small" x="10" y="112">← そろって、2 両が来た方へ折り返す</text>
+                    </svg>
+                    <figcaption>先に着いた列車が<strong>その番線で解結して残った編成</strong>なら、切り離した方が出ていった端から入れます。</figcaption>
+                </figure>
+                <figure class="diagram">
+                    <svg viewBox="0 0 300 120" role="img" aria-label="できない: 行き先の向きが違う">
+                        <text class="fig-ng" x="10" y="20">✕ できない</text>
+                        <path class="fig-thin" d="M50 46 H250"/>
+                        <path class="fig-track" d="M10 62 H290"/>
+                        <rect class="fig-b" x="80" y="55" width="50" height="14" rx="2"/>
+                        <rect class="fig-a" x="134" y="55" width="90" height="14" rx="2"/>
+                        <path class="fig-arrow" d="M60 62 l10 -6 v12 z" transform="rotate(180 65 62)"/>
+                        <path class="fig-arrow" d="M235 62 l10 -6 v12 z"/>
+                        <text class="fig-small" x="65" y="90" text-anchor="middle">新潟へ</text>
+                        <text class="fig-small" x="240" y="90" text-anchor="middle">長岡へ</text>
+                    </svg>
+                    <figcaption>併結したあとは 1 本で走るので、<strong>反対の向きへ行く 2 本</strong>は併結できません（その駅で別々に発車させます）。</figcaption>
+                </figure>
+            </div>
+            <p>
+                ダイヤ作成では、決まりに合わない並びを選ぶと理由を添えて断り、検証でも知らせます（「並びの指定が着く順と合いません」など）。
+                指令では、確認の帯に理由が出て指定できません。
+            </p>
         </section>
 
         <section id="auto">
@@ -410,8 +488,11 @@
 
         <section id="details">
             <h2>📏 細かい決まり</h2>
+            <p>ふだんは開かなくてかまいません。うまくいかないときに、見出しと 1 行の要点から探してください。</p>
 
-            <h3 id="yoseru">経路や停車駅が違う列車どうし ―「寄せる」</h3>
+            <details class="rule" id="yoseru">
+                <summary><span class="rule-title">経路や停車駅が違う列車どうし ―「寄せる」</span>
+                    <span class="rule-gist">番線・経路・停車駅が違う 2 本は、どちらかの経路に寄せる。寄せた経路は取りやめても戻らない。</span></summary>
             <p>
                 2 本の番線・経路・停車駅が併結の区間で違うときは、<strong>どちらの列車に寄せるか</strong>を選びます。
                 寄せた側の列車は、残りのダイヤを<strong>相手の経路・停車駅・時刻</strong>で書き換えて走ります（併結の駅の番線も相手に合わせます）。
@@ -427,15 +508,21 @@
                     相手がその終着より先へ続く組では選べません（その駅で解結を選びます）</li>
                 <li>寄せた経路は、併結を<strong>取りやめても戻りません</strong>。戻すには、併結する前に <kbd>Ctrl</kbd>+<kbd>Z</kbd> で指定そのものを取り消します</li>
             </ul>
+            </details>
 
-            <h3 id="specify-rules">併結を指定するときの決まり</h3>
+            <details class="rule" id="specify-rules">
+                <summary><span class="rule-title">併結を指定するときの決まり</span>
+                    <span class="rule-gist">同じ駅の古い予定は付け替えで取りやめになる。誘導の無い番線・長すぎる組・出られなくなる形は指定できない。</span></summary>
             <ul>
                 <li>同じ駅でどちらかが持っていた併結の予定は、指定すると<strong>付け替え</strong>として取りやめになります（相手を替える・併結の駅を変えるも同じ操作です）</li>
                 <li>確認の帯には、止まらなくなる駅、車両未定になる運用、付け替えで取りやめる併結、経路が変わって取り消される臨時停車・臨時通過・延発、発車の繰り下げなども書きます</li>
                 <li>誘導で入れる進路が無い番線・合わせた長さが番線に収まらない組・解結の駅で片方が塞がれて出られなくなる形は、指定できません（確認の帯に理由が出ます）</li>
             </ul>
+            </details>
 
-            <h3 id="guide">誘導で番線へ入れる</h3>
+            <details class="rule" id="guide">
+                <summary><span class="rule-title">誘導で番線へ入れる</span>
+                    <span class="rule-gist">予定の併結なら進路は自動で誘導で開く。駅扱いなら発点→着点のてこで開く。故障中・長すぎる組は入れない。</span></summary>
             <p>
                 予定どおりの併結（指令で指定した併結も同じ）なら、後から来る列車の進路は<strong>自動で誘導で開きます</strong>。
                 ただし、先に着いた列車が<strong>車両故障中</strong>のときは誘導で開かず、併結もしません。後から来る列車は場内信号の手前で待ち、故障が直ると入って併結します。
@@ -447,8 +534,11 @@
                 入換信号で誘導するときは、肌色の灯ではなく<strong>内側の円がオレンジ</strong>で点きます。
                 逆の順で着いた列車を入れずに<strong>別の番線へ回す</strong>ときは、今までどおりダイヤ変更で着く番線を変えます。
             </p>
+            </details>
 
-            <h3 id="orders-while-coupled">併結している間の指令</h3>
+            <details class="rule" id="orders-while-coupled">
+                <summary><span class="rule-title">併結している間の指令</span>
+                    <span class="rule-gist">指令は前の列車に出す。経路の変更・臨時停車・臨時通過は解結するまでできない。</span></summary>
             <p>
                 併結している間の指令（抑止・延発など）は、<strong>走りを決めている列車</strong>（予定の併結なら前の列車）に出します。
                 併結している区間の<strong>経路の変更・臨時停車・臨時通過は、解結するまでできません</strong>。
@@ -460,8 +550,11 @@
                     併結したときに<strong>前の列車の延発として引き継ぎ</strong>、2 本の発車時刻の遅い方で発車します（ログにも出ます）。
                     引き継いだあとは、前の列車の延発として解除します。解結の駅の延発は、それぞれの列車のものです</li>
             </ul>
+            </details>
 
-            <h3 id="truncate">併結している列車の打ち切り・臨時停車・故障</h3>
+            <details class="rule" id="truncate">
+                <summary><span class="rule-title">併結している列車の打ち切り・臨時停車・故障</span>
+                    <span class="rule-gist">2 本は 1 本として扱う。打ち切ると相手も留まり、故障の間は解結できない。</span></summary>
             <div class="callout">
                 <strong>併結している列車は 1 本として扱います。</strong>
                 <ul>
@@ -479,6 +572,8 @@
                 その編成は列車の情報パネルに<strong>「乗せている編成」</strong>として出ます。「解結（編成 ○○ をここに留め置く）」で切り離すと、
                 マップには「予備」と出て、あとからダイヤ変更の「連結」で予備車と同じように運用を割り当てられます。
             </div>
+            </details>
+
         </section>
     </main>
 </div>

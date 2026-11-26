@@ -834,6 +834,34 @@ figure.diagram figcaption { color: var(--text-dim); font-size: 12.5px; margin-to
 .ui-mock-pair { display: flex; flex-wrap: wrap; gap: 16px; }
 .ui-mock-pair > div { flex: 1 1 300px; }
 
+/* 併結の手引き: できる／できないの小さな図を並べる・細かい決まりの折りたたみ */
+.fig-grid-cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); margin: 14px 0 18px; }
+.fig-grid-cards figure.diagram { margin: 0; }
+.fig-ok { fill: var(--green); font-family: inherit; font-size: 15px; font-weight: bold; }
+.fig-ng { fill: #d33; font-family: inherit; font-size: 15px; font-weight: bold; }
+.fig-cursor { fill: var(--strong); stroke: var(--surface); stroke-width: 1; }
+.fig-pop { fill: #23262d; stroke: #3a3f4a; stroke-width: 1; }
+.fig-pop-text { fill: rgba(255, 255, 255, 0.92); font-family: inherit; font-size: 11px; }
+.fig-pop-hl { fill: #424a59; stroke: #ffc850; stroke-width: 1.5; }
+details.rule {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin: 8px 0;
+    padding: 0 14px;
+}
+details.rule > summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 10px 0;
+}
+details.rule > summary::-webkit-details-marker { display: none; }
+details.rule > summary::before { color: var(--accent); content: "▶"; display: inline-block; font-size: 11px; margin-right: 8px; transition: transform 0.15s; }
+details.rule[open] > summary::before { transform: rotate(90deg); }
+details.rule > summary .rule-title { color: var(--strong); font-weight: bold; }
+details.rule > summary .rule-gist { color: var(--text-dim); display: block; font-size: 13.5px; margin: 2px 0 0 19px; }
+details.rule[open] { padding-bottom: 6px; }
+
 /* ↓ build.py が :root[data-theme="dark"] から自動展開（OSのダーク設定追従用） */
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
