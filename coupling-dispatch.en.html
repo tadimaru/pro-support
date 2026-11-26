@@ -319,7 +319,7 @@
             <table>
                 <tr><th style="width:40%;">Button</th><th>When it appears / what it does</th></tr>
                 <tr><td><strong>Set a coupling…</strong></td>
-                    <td>Always shown for a running or stopped train. Creates a new coupling. You can book it before the trains arrive (<a href="#case-recouple">change the partner / couple again at a later station</a>).</td></tr>
+                    <td>Always shown for a running or stopped train (not shown on lines that have no guide routes at all). Creates a new coupling. You can book it before the trains arrive (<a href="#case-recouple">change the partner / couple again at a later station</a>).</td></tr>
                 <tr><td><strong>Couple with (train number)…</strong></td>
                     <td>When the train is <strong>stopped right next to</strong> a train it isn't scheduled to couple with <strong>on the same track</strong>. Couples them on the spot.</td></tr>
                 <tr><td><strong>Change uncoupling station with (train number)…</strong></td>
@@ -329,7 +329,7 @@
                 <tr><td><strong>Couple with (train number) (scheduled coupling, in the swapped order)</strong></td>
                     <td>When the two trains of a scheduled coupling arrived <strong>in the reverse order</strong> and are standing next to each other (they don't couple automatically in the reverse order).</td></tr>
                 <tr><td><strong>Uncouple (<em>train number</em> stays here)</strong></td>
-                    <td>When a coupled train is stopped at a station. Separates them here and leaves one of them stabled on the spot.</td></tr>
+                    <td>When a coupled train is stopped at a station. Separates them here and leaves one of them stabled on the spot. The rest of the stabled train's timetable will not run, so you <strong>press it again to confirm</strong>.</td></tr>
             </table>
             <p>
                 When you select the rear train of a coupled pair (or, for a carried trainset, the train it originally belonged to), the section tells you which train to give orders to (the front train).
@@ -425,18 +425,17 @@
                 The train departs no earlier than 120 seconds after coupling.
             </p>
 
-            <h3 id="case-split-station">Change the uncoupling station — send all 6 cars on</h3>
+            <h3 id="case-split-station">Change the uncoupling station — uncouple at an earlier station</h3>
             <p>
-                Service between Sanjo and Tsubame has been suspended. A train that left Niigata with 6 cars and was to detach 2 cars at Sanjo for the Tsubame Line would leave those 2 cars with nowhere to go.
-                With <strong>"Change uncoupling station with (train number)…"</strong>, choose <strong>"Stay coupled to the final stop Nagaoka"</strong>, and the train runs to Nagaoka as 6 cars.
+                A train left Niigata with 6 cars and is to detach 2 cars (1606C for Tsubame) at Sanjo. Sanjo's tracks are tight, and you don't want to spend time uncoupling there.
+                With <strong>"Change uncoupling station with (train number)…"</strong>, choose the earlier <strong>"Uncouple at Niitsu"</strong>. The trains uncouple at Niitsu, and from there each runs on its own timetable.
             </p>
             <div class="ui-mock">
                 <div class="ui-title">Orders — 1606A Local for Nagaoka<span class="x">✕</span></div>
                 <div class="ui-body">
                     <div class="ui-sec">Coupling / Uncoupling</div>
                     <div class="ui-note">Choose the uncoupling station with 1606C</div>
-                    <div class="ui-btn">Uncouple here (Sanjo)</div>
-                    <div class="ui-btn hl">Stay coupled to the final stop Nagaoka</div>
+                    <div class="ui-btn hl">Uncouple at Niitsu</div>
                     <div class="ui-btn">Cancel</div>
                 </div>
             </div>
@@ -446,6 +445,10 @@
                 <li><strong>"Stay together beyond the final stop (station)"</strong> keeps them together at the final stop and takes them on into the next service (including the turnback). Use it when you just want to move a trainset</li>
                 <li>After you choose, a confirmation bar appears, and <strong>"Change"</strong> applies it</li>
             </ul>
+            <p>
+                If service between Sanjo and Tsubame is suspended and the 2 cars for Tsubame have nowhere to go, you can't extend the uncoupling station beyond Sanjo (the two paths split there).
+                At Sanjo, <a href="#case-leave">detach just one and leave it stabled</a>, and send only the 4 cars on to Nagaoka.
+            </p>
 
             <h3 id="case-reversed">They arrived in the reverse order</h3>
             <p>
@@ -471,7 +474,7 @@
 
             <h3 id="case-leave">Detach just one and leave it stabled</h3>
             <p>
-                <strong>"Uncouple (<em>train number</em> stays here)"</strong> separates them at the station where they are stopped and leaves one of them stabled there (the rest of that train's timetable is treated as not run).
+                <strong>"Uncouple (<em>train number</em> stays here)"</strong> separates them at the station where they are stopped and leaves one of them stabled there (the rest of that train's timetable is treated as not run). The button turns red on the first press; press it again to confirm.
                 Only <strong>the train at the front in the direction of travel</strong> can run on (if the rear one ran on, the front one left standing would block it; you can still choose the rear one when it ends or turns back at this station).
                 To let both continue on their own timetables, don't leave one stabled; use <strong>"Change uncoupling station…" → "Uncouple here (<em>station</em>)"</strong> instead.
                 The stabled trainset shows as "Spare" on the map, and you can give it a service later with "Link" in Timetable Change.
