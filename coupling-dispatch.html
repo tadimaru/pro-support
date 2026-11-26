@@ -154,7 +154,7 @@
             </p>
             <h3 id="where-ingame">ゲームの中で確かめる</h3>
             <ul>
-                <li><strong>指令の「併結を指定する…」</strong> — 駅を選ぶ段に、駅ごとの「併結できる番線: 3番線」（無ければ「併結できる番線なし」）が付きます。
+                <li><strong>指令の「併結を指定する…」</strong> — 駅を選ぶ段に、駅ごとの「併結できる番線: 1・2・3番線」が付きます。併結できる番線の無い駅は出ず、「併結できる番線の無い駅（○ 駅）は出していません」と数だけ出ます（いま停車中の駅だけは、「併結できる番線なし」と付いて出ることがあります）。
                     相手を選ぶ段では、誘導で入れない番線にいる相手に「（誘導で入れない番線）」と付きます</li>
                 <li><strong>路線の案内ウィンドウ（<kbd>F7</kbd>）の時刻表</strong> — 下の行に、その駅の「併結できる番線」が出ます（誘導の進路がある路線だけ）</li>
                 <li><strong>ダイヤ作成の「ここで併結する…」</strong> — 番線を選ぶ段で、誘導で入れない番線に「（誘導で入れない＝始発から併結のみ）」と付きます</li>
@@ -368,12 +368,12 @@
             </p>
             <div class="callout warn">
                 併結できるのは、後から来る列車を<strong>誘導で入れる進路がある番線</strong>だけです。
-                駅を選ぶ段に、駅ごとの「併結できる番線」が出ます（<a href="#where">併結できる駅・番線</a>）。
-                できない駅を選ぶと、確認の帯に理由が出て指定できません。
+                駅を選ぶ段には、併結できる番線のある駅だけが、駅ごとの「併結できる番線」つきで並びます（<a href="#where">併結できる駅・番線</a>）。
+                選んだ番線で併結できないとき（誘導で入れない番線にいる相手・長すぎる組など）は、確認の帯に理由が出て指定できません。
             </div>
             <ol class="step-list coupling">
                 <li><div class="step-content"><strong>「併結を指定する…」</strong> — 列車を選んで押すと、欄の中で順に選ぶ段に変わります。</div></li>
-                <li><div class="step-content"><strong>併結の駅</strong> — この列車がこれから停まる駅（いま停車中の駅を含む）から選びます。通過する駅で併結したいときは、先に臨時停車にします。</div></li>
+                <li><div class="step-content"><strong>併結の駅</strong> — この列車がこれから停まる駅のうち、後から来る列車を誘導で入れる番線のある駅（と、いま停車中の駅）が並びます。ほかの駅は出さず、「併結できる番線の無い駅（○ 駅）は出していません」と数だけ出します。まだ現れていない列車では、始発の駅が「新潟（08:12:00 発）」のように発時刻で出ます。通過する駅で併結したいときは、先に臨時停車にします。</div></li>
                 <li><div class="step-content"><strong>相手</strong> — その駅に前後 30 分に着く・いる列車が、番線と着く時刻つきで並びます。</div></li>
                 <li><div class="step-content"><strong>寄せ方</strong> — 2 本の番線・経路・停車駅が違うときだけ出ます（<a href="#yoseru">寄せる</a>）。</div></li>
                 <li><div class="step-content"><strong>解結の駅</strong> — 2 本がそろって停まる駅、「終着の ○○ まで併結」、「終着の ○○ から先も一緒に」から選びます。</div></li>
@@ -385,10 +385,11 @@
                         <div class="ui-title">指令 — 827A 普通 新潟行<span class="x">✕</span></div>
                         <div class="ui-body">
                             <div class="ui-sec">併結・解結</div>
-                            <div class="ui-note">相手を選んでください（三条）</div>
-                            <div class="ui-btn">806C　3番線　8:39 着</div>
-                            <div class="ui-btn hl">810C　3番線　8:54 着</div>
+                            <div class="ui-note">三条 で併結する相手を選んでください</div>
+                            <div class="ui-btn">806C（3番線・08:39:00 着）</div>
+                            <div class="ui-btn hl">810C（3番線・08:54:00 着）</div>
                             <div class="ui-btn">戻る</div>
+                            <div class="ui-btn">やめる</div>
                         </div>
                     </div>
                     <p class="ui-mock-caption">相手を選ぶ段（見本）。</p>
@@ -398,10 +399,11 @@
                         <div class="ui-title">指令 — 827A 普通 新潟行<span class="x">✕</span></div>
                         <div class="ui-body">
                             <div class="ui-sec">併結・解結</div>
-                            <div class="ui-band">三条 で 810C と併結 → 終着の 新潟 まで併結<br>
-                                <span class="ui-dim">827A が前で待ち、810C が誘導で後ろに入ります<br>806C との三条での併結は取りやめます（付け替え）</span></div>
+                            <div class="ui-band">列車 827A と列車 810C を 三条 で併結するよう指定（終着の 新潟 まで併結）<br>
+                                <span class="ui-dim">先に着く 827A が待ち、810C が誘導で後ろに入って結びます<br>付け替えのため、三条 での列車 827A と列車 806C の併結の予定を取りやめます</span></div>
                             <div class="ui-btn go">指定する</div>
                             <div class="ui-btn">戻る</div>
+                            <div class="ui-btn">やめる</div>
                         </div>
                     </div>
                     <p class="ui-mock-caption">確認の帯（見本）。どちらが前で待ち、どちらが誘導で入るか、取りやめになる予定も書きます。</p>
@@ -425,20 +427,19 @@
             <h3 id="case-split-station">解結の駅を変える — 6 両のまま先へ送る</h3>
             <p>
                 三条〜燕が運転見合わせになりました。新潟から 6 両で来て、三条で 2 両を燕線へ切り離す予定の列車は、切り離しても 2 両の行き場がありません。
-                <strong>「△△ との解結の駅を変える…」</strong>で、解結の駅を<strong>長岡</strong>にすると、6 両のまま長岡まで走ります。
+                <strong>「△△ との解結の駅を変える…」</strong>で<strong>「終着の 長岡 まで併結」</strong>を選ぶと、6 両のまま長岡まで走ります。
             </p>
             <div class="ui-mock">
                 <div class="ui-title">指令 — 1606A 普通 長岡行<span class="x">✕</span></div>
                 <div class="ui-body">
                     <div class="ui-sec">併結・解結</div>
-                    <div class="ui-note">解結の駅を選んでください</div>
+                    <div class="ui-note">1606C との解結の駅を選んでください</div>
                     <div class="ui-btn">ここ（三条）で解結</div>
-                    <div class="ui-btn hl">長岡 で解結</div>
-                    <div class="ui-btn off">終着の 長岡 から先も一緒に（2 本とも次の運用があります）</div>
-                    <div class="ui-btn">戻る</div>
+                    <div class="ui-btn hl">終着の 長岡 まで併結</div>
+                    <div class="ui-btn">やめる</div>
                 </div>
             </div>
-            <p class="ui-mock-caption">解結の駅を選ぶ段（見本）。選べない項目は灰色で理由を添えます。</p>
+            <p class="ui-mock-caption">解結の駅を選ぶ段（見本）。選べない項目は出ません（1 つも選べないときは理由が出ます）。途中の駅が多くても、「終着の ○○ まで併結」「終着の ○○ から先も一緒に」は（選べるなら）いつも出ます。</p>
             <ul>
                 <li>選べるのは、<strong>2 本がそろって停まる駅</strong>だけです（経路が分かれる先へは延ばせません）。まだ併結していなければ、「併結を指定する…」で寄せてから指定し直します</li>
                 <li><strong>「終着の ○○ から先も一緒に」</strong>は、終着でばらさずに次の運用へ一緒に行きます（折り返しも一緒）。車両だけを運びたいときに使います</li>

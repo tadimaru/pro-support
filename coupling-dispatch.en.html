@@ -155,9 +155,9 @@
             </p>
             <h3 id="where-ingame">Checking in the game</h3>
             <ul>
-                <li><strong>"Set a coupling…" in the Orders window</strong> — In the step where you choose the station, each station shows "Coupling possible on track 3" (or "No track for coupling").
+                <li><strong>"Set a coupling…" in the Orders window</strong> — In the step where you choose the station, each station shows "Tracks for coupling: 1, 2, 3". Stations with no such track are not listed; instead a note says "Stations with no track for coupling (…) are not listed" (only the station where the train is stopped now may still appear, marked "No track for coupling").
                     In the step where you choose the partner, a partner standing on a track it can't be guided onto is marked "(no guided entry to this track)"</li>
-                <li><strong>The schedule in the Line Guide window (<kbd>F7</kbd>)</strong> — The bottom line shows the station's "Coupling possible on track …" (only on lines that have guide routes)</li>
+                <li><strong>The schedule in the Line Guide window (<kbd>F7</kbd>)</strong> — The bottom line shows the station's "Tracks for coupling: …" (only on lines that have guide routes)</li>
                 <li><strong>"Couple here…" in the Timetable Builder</strong> — In the step where you choose the track, tracks without guided entry are marked "(no guided entry: couple from departure only)"</li>
             </ul>
             <h3 id="where-niigata">Stations where trains can couple on the Niigata Chiho Railway</h3>
@@ -369,12 +369,12 @@
             </p>
             <div class="callout warn">
                 Trains can couple only on <strong>tracks with a route the later train can enter on a guide signal</strong>.
-                In the step where you choose the station, each station shows its "Coupling possible on track …" (<a href="#where">stations and tracks where trains can couple</a>).
-                If you choose a station where coupling isn't possible, the confirmation bar shows the reason and the coupling can't be set.
+                The step where you choose the station lists only stations that have such a track, each with its "Tracks for coupling: …" (<a href="#where">stations and tracks where trains can couple</a>).
+                If coupling still isn't possible on the chosen track (the partner is on a track it can't be guided onto, the pair is too long, etc.), the confirmation bar shows the reason and the coupling can't be set.
             </div>
             <ol class="step-list coupling">
                 <li><div class="step-content"><strong>"Set a coupling…"</strong> — Select the train and press it; the section changes into a series of steps to choose from.</div></li>
-                <li><div class="step-content"><strong>Coupling station</strong> — Choose from the stations where this train will stop (including the one it is stopped at now). To couple at a station it passes, give it an extra stop first.</div></li>
+                <li><div class="step-content"><strong>Coupling station</strong> — Of the stations where this train will stop, those with a track a later train can be guided into are listed (plus the station where it is stopped now). The others are left out, with a note "Stations with no track for coupling (…) are not listed". For a train that hasn't appeared yet, its origin is shown with its departure time, as in "Niigata (dep. 08:12:00)". To couple at a station it passes, give it an extra stop first.</div></li>
                 <li><div class="step-content"><strong>Partner</strong> — Trains that arrive at or are at that station within 30 minutes before or after are listed with their track and arrival time.</div></li>
                 <li><div class="step-content"><strong>Which train follows</strong> (one train takes the other's track and route; see "follow" below) — Shown only when the two trains differ in track, path or stops (<a href="#yoseru">follow</a>).</div></li>
                 <li><div class="step-content"><strong>Uncoupling station</strong> — Choose a station where both trains stop, "Stay coupled to the final stop (station)", or "Stay together beyond the final stop (station)".</div></li>
@@ -387,9 +387,10 @@
                         <div class="ui-body">
                             <div class="ui-sec">Coupling / Uncoupling</div>
                             <div class="ui-note">Choose the train to couple with at Sanjo</div>
-                            <div class="ui-btn">806C (track 3, arr. 8:39)</div>
-                            <div class="ui-btn hl">810C (track 3, arr. 8:54)</div>
+                            <div class="ui-btn">806C (track 3, arr. 08:39:00)</div>
+                            <div class="ui-btn hl">810C (track 3, arr. 08:54:00)</div>
                             <div class="ui-btn">Back</div>
+                            <div class="ui-btn">Cancel</div>
                         </div>
                     </div>
                     <p class="ui-mock-caption">Choosing the partner (sample).</p>
@@ -403,6 +404,7 @@
                                 <span class="ui-dim">827A arrives first and waits; 810C enters behind it on a guide signal and couples<br>To replace it, the coupling of trains 827A and 806C planned at Sanjo will be cancelled</span></div>
                             <div class="ui-btn go">Set</div>
                             <div class="ui-btn">Back</div>
+                            <div class="ui-btn">Cancel</div>
                         </div>
                     </div>
                     <p class="ui-mock-caption">The confirmation bar (sample). It says which train waits in front and which is guided in, and which planned couplings will be cancelled.</p>
@@ -426,20 +428,19 @@
             <h3 id="case-split-station">Change the uncoupling station — send all 6 cars on</h3>
             <p>
                 Service between Sanjo and Tsubame has been suspended. A train that left Niigata with 6 cars and was to detach 2 cars at Sanjo for the Tsubame Line would leave those 2 cars with nowhere to go.
-                With <strong>"Change uncoupling station with (train number)…"</strong>, set the uncoupling station to <strong>Nagaoka</strong>, and the train runs to Nagaoka as 6 cars.
+                With <strong>"Change uncoupling station with (train number)…"</strong>, choose <strong>"Stay coupled to the final stop Nagaoka"</strong>, and the train runs to Nagaoka as 6 cars.
             </p>
             <div class="ui-mock">
                 <div class="ui-title">Orders — 1606A Local for Nagaoka<span class="x">✕</span></div>
                 <div class="ui-body">
                     <div class="ui-sec">Coupling / Uncoupling</div>
-                    <div class="ui-note">Choose the uncoupling station</div>
+                    <div class="ui-note">Choose the uncoupling station with 1606C</div>
                     <div class="ui-btn">Uncouple here (Sanjo)</div>
-                    <div class="ui-btn hl">Uncouple at Nagaoka</div>
-                    <div class="ui-btn off">Stay together beyond the final stop Nagaoka (both trains have a following service)</div>
-                    <div class="ui-btn">Back</div>
+                    <div class="ui-btn hl">Stay coupled to the final stop Nagaoka</div>
+                    <div class="ui-btn">Cancel</div>
                 </div>
             </div>
-            <p class="ui-mock-caption">Choosing the uncoupling station (sample). Items you can't choose are grayed out with the reason.</p>
+            <p class="ui-mock-caption">Choosing the uncoupling station (sample). Items you can't choose are not shown (if none can be chosen, the reason is shown). However many intermediate stations there are, "Stay coupled to the final stop (station)" and "Stay together beyond the final stop (station)" are always shown when they can be chosen.</p>
             <ul>
                 <li>You can only choose <strong>stations where both trains stop</strong> (you can't extend it to where their paths split). If they aren't coupled yet, set the coupling again with "Set a coupling…" and make one follow</li>
                 <li><strong>"Stay together beyond the final stop (station)"</strong> keeps them together at the final stop and takes them on into the next service (including the turnback). Use it when you just want to move a trainset</li>

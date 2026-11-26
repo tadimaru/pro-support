@@ -393,13 +393,13 @@
                     </div>
                     <div class="ui-menu">
                         <div class="ui-menu-title">増結する形式</div>
-                        <div class="ui-btn hl">1000系 2両</div>
-                        <div class="ui-btn">1000系 4両</div>
+                        <div class="ui-btn hl">1000系_2連（2両）</div>
+                        <div class="ui-btn">1000系_4連（4両）</div>
                     </div>
                     <div class="ui-menu">
-                        <div class="ui-menu-title">どちら寄りに付けるか</div>
+                        <div class="ui-menu-title">付ける寄り</div>
                         <div class="ui-btn hl">新潟寄りに付ける</div>
-                        <div class="ui-btn off">長岡寄りに付ける（着く順と合いません）</div>
+                        <div class="ui-btn off">長岡寄りに付ける（付けられません: 着く順と合いません）</div>
                     </div>
                 </div>
             </div>
@@ -427,7 +427,7 @@
                 <li><div class="step-content"><strong>「ここで併結する…」</strong> — どちらかの筋を選び、経路欄の<strong>三条の行の「操作…」</strong>を押して「ここで併結する…」を選びます。</div></li>
                 <li><div class="step-content"><strong>番線と相手</strong> — 三条に前後 30 分の間に停まる筋が<strong>番線ごと</strong>に並ぶので、番線を選び、続けて相手の筋を選びます。</div></li>
                 <li><div class="step-content"><strong>並び</strong> — 「この筋を新潟寄りにする」「この筋を長岡寄りにする」のどちらかを選びます。着く順から決まる方に「（着く順どおり）」と付きます。</div></li>
-                <li><div class="step-content"><strong>解結する駅</strong> — ここでは「終着まで併結」を選びます。途中の駅を選ぶと、そこで切り離して、それぞれ自分の筋のとおりに走ります。</div></li>
+                <li><div class="step-content"><strong>解結する駅</strong> — ここでは「終着の 新潟 まで併結のまま」を選びます。途中の駅を選ぶと、そこで切り離して、それぞれ自分の筋のとおりに走ります。</div></li>
             </ol>
             <div class="ui-mock-pair">
                 <div>
@@ -453,22 +453,23 @@
                         <div class="ui-title">ダイヤ筋の編集 — 806A 普通 新潟行<span class="x">✕</span></div>
                         <div class="ui-body">
                             <div class="ui-menu" style="margin-left:0;">
-                                <div class="ui-menu-title">三条 3番線で併結する相手</div>
-                                <div class="ui-btn hl">827A 普通 新潟行（8:41 着）</div>
+                                <div class="ui-btn hl">3番（2 本）</div>
                             </div>
                             <div class="ui-menu" style="margin-left:0;">
-                                <div class="ui-menu-title">並び</div>
+                                <div class="ui-btn hl">827A 発8:43（新潟行・着8:41）</div>
+                                <div class="ui-btn">810C 発8:58（新潟行・着8:54）</div>
+                            </div>
+                            <div class="ui-menu" style="margin-left:0;">
                                 <div class="ui-btn hl">この筋を新潟寄りにする（着く順どおり）</div>
                                 <div class="ui-btn">この筋を長岡寄りにする</div>
                             </div>
                             <div class="ui-menu" style="margin-left:0;">
-                                <div class="ui-menu-title">解結する駅</div>
-                                <div class="ui-btn">新津</div>
-                                <div class="ui-btn hl">終着まで併結</div>
+                                <div class="ui-btn">新津で解結</div>
+                                <div class="ui-btn hl">終着の 新潟 まで併結のまま</div>
                             </div>
                         </div>
                     </div>
-                    <p class="ui-mock-caption">相手・並び・解結する駅を順に選ぶ（見本）。</p>
+                    <p class="ui-mock-caption">番線 → 相手 → 並び → 解結する駅を順に選ぶ（見本。実際は 1 段ずつ出ます）。</p>
                 </div>
             </div>
             <p>指定すると、次のことが自動で行われます。</p>
