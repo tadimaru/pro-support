@@ -7,7 +7,8 @@
     <title>併結・解結 — 指令編 | 鉄道運行管理シミュレーターPro</title>
     <meta name="description" content="プレイ中の併結・解結。ダイヤどおりに自動で起きること、指令ウィンドウの「併結・解結」の欄、相手が遅れた・予備を足したいなど場面ごとの操作をまとめています。">
     <link rel="alternate" hreflang="ja" href="https://tadimaru.github.io/pro-support/coupling-dispatch.html">
-    <link rel="alternate" hreflang="x-default" href="https://tadimaru.github.io/pro-support/coupling-dispatch.html">
+    <link rel="alternate" hreflang="en" href="https://tadimaru.github.io/pro-support/coupling-dispatch.en.html">
+    <link rel="alternate" hreflang="x-default" href="https://tadimaru.github.io/pro-support/coupling-dispatch.en.html">
     <script>/* テーマ初期反映（FOUC回避）: 保存済みの明示テーマを CSS 読込前に適用 */
     (function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}}catch(e){}})();</script>
     <link rel="stylesheet" href="assets/site.css">
@@ -34,6 +35,7 @@
             <summary>🌐 日本語</summary>
             <div class="menu">
                 <a class="current" href="coupling-dispatch.html" lang="ja">日本語</a>
+                <a href="coupling-dispatch.en.html" lang="en">English</a>
             </div>
         </details>
     </div>
@@ -306,7 +308,7 @@
                 <div class="ui-title">指令 — 827A 普通 新潟行<span class="x">✕</span></div>
                 <div class="ui-body">
                     <div class="ui-sec">併結・解結</div>
-                    <div class="ui-plan">予定: 三条 で 806C と併結 → 終着まで</div>
+                    <div class="ui-plan">予定: 三条 で 806C と併結 → 終着の 新潟 まで併結</div>
                     <div class="ui-btn">806C との解結の駅を変える…</div>
                     <div class="ui-btn">三条 での 806C との併結を取りやめる</div>
                     <div class="ui-btn">併結を指定する…</div>
@@ -340,7 +342,7 @@
 
             <h3 id="case-late">相手が遅れて来ない — 併結を取りやめる</h3>
             <p>
-                燕から来る 806B が手前の駅で故障し、三条に来られなくなりました。長岡方から来た 827A は三条の番線で 806C を待ち続け、
+                燕から来る 806C が手前の駅で故障し、三条に来られなくなりました。長岡方から来た 827A は三条の番線で 806C を待ち続け、
                 後ろから来る列車が三条に入れなくなりかけています。
             </p>
             <ol>
@@ -351,7 +353,7 @@
                 <div class="ui-title">指令 — 827A 普通 新潟行<span class="x">✕</span></div>
                 <div class="ui-body">
                     <div class="ui-sec">併結・解結</div>
-                    <div class="ui-plan">予定: 三条 で 806C と併結 → 終着まで</div>
+                    <div class="ui-plan">予定: 三条 で 806C と併結 → 終着の 新潟 まで併結</div>
                     <div class="ui-btn armed">三条 での 806C との併結を取りやめる（もう一度押すと確定）</div>
                 </div>
             </div>
@@ -361,7 +363,7 @@
             <h3 id="case-recouple">相手を替える・先の駅で併結し直す — 併結を指定する…</h3>
             <p>
                 併結の予定を新しく作ったり、作り直したりするときは<strong>「併結を指定する…」</strong>を使います。
-                たとえば、806B が故障して三条に来られないあいだに、三条で待っている 827A を<strong>別の列車と組ませる</strong>（相手を替える）ことができます。
+                たとえば、806C が故障して三条に来られないあいだに、三条で待っている 827A を<strong>別の列車と組ませる</strong>（相手を替える）ことができます。
                 同じ操作で、併結の駅を<strong>先の駅</strong>に付け直すこともできます。
             </p>
             <div class="callout warn">

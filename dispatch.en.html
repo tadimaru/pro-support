@@ -71,10 +71,10 @@
             <li><a href="scenario.en.html">Scenario Mode</a></li>
             <li><a href="coop.en.html">Co-op</a></li>
         </ul>
-        <div class="group-label">Coupling &amp; Splitting</div>
+        <div class="group-label">Coupling &amp; Uncoupling</div>
         <ul>
-            <li><a href="coupling-dispatch.html">併結・解結 — 指令編</a></li>
-            <li><a href="coupling-diagram.html">併結・解結 — ダイヤ作成編</a></li>
+            <li><a href="coupling-dispatch.en.html">Coupling — Dispatching</a></li>
+            <li><a href="coupling-diagram.en.html">Coupling — Timetable Builder</a></li>
         </ul>
         <div class="group-label">Create &amp; Share</div>
         <ul>
@@ -562,156 +562,15 @@
         <section id="coupling-orders">
             <h2>🔗 Coupling and Uncoupling</h2>
             <p>
-                Scheduled coupling and uncoupling happen automatically.
-                When the timetable is disrupted, you can <strong>rearrange couplings</strong> from the Orders window
-                (cancel one, couple again at a later station, change the partner, change the uncoupling station, or couple two trains that weren't scheduled to).
-                A coupling set by order works just like one written in the timetable: <strong>waiting, guiding in, coupling and uncoupling all happen automatically</strong>.
+                Scheduled coupling and uncoupling happen automatically. When the timetable is disrupted, you can rearrange couplings
+                from the <strong>"Coupling / Uncoupling"</strong> section of the Orders window (cancel one, change the partner, couple again at a later station,
+                change the uncoupling station, or couple two trains that weren't scheduled to).
             </p>
             <p>
-                A train that arrives first <strong>never departs alone if its partner is late; it keeps waiting until the partner arrives</strong>.
-                If the partner still hasn't arrived 60 seconds after the departure time (or after the train arrived, if it arrived late), you are alerted with a <strong>sound and a pause</strong>.
-                To let the train go without waiting, cancel the coupling (below).
-                You are alerted the same way when, after uncoupling, the rear train keeps waiting for the front train to depart.
-                (You can change how you are alerted under <strong>Notifications → "Waiting on coupling / uncoupling"</strong> in Settings.)
+                How to do it is now on its own page, <a href="coupling-dispatch.en.html">Coupling — Dispatching</a>, with an example line and sample screens.
+                Jump to <a href="coupling-dispatch.en.html#auto">what happens automatically</a>, <a href="coupling-dispatch.en.html#window">the section in the Orders window</a>,
+                <a href="coupling-dispatch.en.html#cases">what to do case by case</a>, or <a href="coupling-dispatch.en.html#details">the detailed rules</a>.
             </p>
-            <h3>The "Coupling / Uncoupling" section of the Orders window</h3>
-            <p>
-                When you select a running or stopped train, a <strong>"Coupling / Uncoupling"</strong> section appears in the Orders window.
-                The buttons shown depend on the train's situation.
-                When you select the rear train of a coupled pair (or, for a carried trainset, the train it originally belonged to), the section tells you which train to give orders to.
-            </p>
-            <ul>
-                <li><strong>"Set a coupling…"</strong> — creates a new coupling. You can book it before the trains arrive (next section).</li>
-                <li><strong>"Couple with B…"</strong> — appears when the train is <strong>stopped right next to</strong> a train it isn't scheduled to couple with <strong>on the same track</strong>.
-                    It couples them on the spot (the steps are the same as "Set a coupling…", starting after the station and partner are chosen).</li>
-                <li><strong>"Change uncoupling station with B…"</strong> — changes where the train uncouples from a partner it is coupled with or will couple with.
-                    After you choose, a confirmation band appears and <strong>"Change"</strong> applies it (if no station can be chosen, the button is greyed out with the reason).</li>
-                <li><strong>"Cancel coupling with B at X"</strong> — drops the planned coupling; each train departs on its own timetable.
-                    Use it when the partner is late and the train that arrived first is blocking the track (any later re-coupling of the same pair after a turnback is cancelled too).
-                    To avoid mistakes, you <strong>press it a second time to confirm</strong>. Planned couplings are shown above the button as a line such as "Planned: couple with B at X → Uncouple at Y".</li>
-                <li><strong>"Couple with B (scheduled coupling, in the swapped order)"</strong> — appears when the two trains of a scheduled coupling
-                    arrived in the reverse order and are stopped next to each other (they are not coupled automatically in that case, and you get a notice).
-                    They couple as scheduled with front and rear swapped, and uncouple at the scheduled station.</li>
-                <li><strong>"Uncouple (X stays here)"</strong> — separates them at the current station and leaves one of them stabled there
-                    (the rest of its timetable is cancelled). Only the train <strong>at the front in the direction of travel</strong> can run on
-                    (if the rear one ran on, the front one left standing would block it; you can still choose the rear one when it ends or turns back at this station).
-                    To let both continue on their own timetables, use <strong>"Change uncoupling station…" → "Uncouple here (X)"</strong> instead.</li>
-            </ul>
-            <h3>Setting a coupling (booked or right now)</h3>
-            <p>
-                Press <strong>"Set a coupling…"</strong> and choose step by step inside the section (<strong>"Back"</strong> returns to the previous step).
-                At the end a confirmation band appears, and <strong>"Set"</strong> applies it.
-            </p>
-            <ol>
-                <li><strong>Coupling station</strong> — a station where this train will stop (including the one it is stopped at now). To couple at a station it passes, give it an extra stop first.</li>
-                <li><strong>Partner</strong> — trains that arrive at or are at that station within 30 minutes (with their track and arrival time).</li>
-                <li><strong>Which train follows</strong> — shown only when the two trains differ in track, path or stops (next section).</li>
-                <li><strong>Uncoupling station</strong> — a station where both trains stop, <strong>"Stay coupled to the final stop X"</strong>,
-                    or <strong>"Stay together beyond the final stop X"</strong> (they don't separate at the final stop and go on together into the next service, including a turnback).</li>
-                <li><strong>Confirmation band</strong> — shows a one-line summary of your choices (station, partner, which train follows, uncoupling station), which train waits in front and which is guided in behind, stations that will no longer be served, services that will have no vehicle assigned, couplings cancelled by the replacement, extra stops, skip stops and departure delays that will be cancelled because the path changes, the later departure, and so on.</li>
-            </ol>
-            <p>
-                <strong>You don't choose front and rear.</strong> The train already on the track (the one arriving first) waits in front, and the later train is <strong>guided in automatically</strong> behind it and couples
-                (no need to work the levers yourself; this works only on routes that have guide signals set up).
-                To change the order, let the train you want in front pass first at an earlier station, or hold the other one there.
-                You can <strong>book</strong> a coupling even while the trains are far away or the partner hasn't appeared yet.
-                Any coupling either train had planned at the same station is <strong>replaced</strong> (cancelled) when you set the new one — this is also how you change the partner or the coupling station.
-                The train departs no earlier than 120 seconds after coupling when you couple right now (<strong>"Couple with B…"</strong>), or 120 seconds after the later train arrives when you book the coupling.
-                A track with no route for a guide signal, a pair whose combined length doesn't fit on the track, and a layout where one train would be blocked at the uncoupling station cannot be set (the confirmation band shows the reason).
-            </p>
-            <h3>Trains with different paths or stops — "follow"</h3>
-            <p>
-                When the two trains differ in track, path or stops within the coupled section, you choose <strong>which train follows the other</strong>.
-                The following train has the rest of its timetable rewritten to run on <strong>the other train's path, stops and times</strong> (including the track at the coupling station).
-                If they uncouple before their paths split, you can also choose <strong>"Neither follows"</strong>.
-            </p>
-            <ul>
-                <li>If the uncoupling station is partway, the following train is <strong>rerouted to its original destination</strong> after uncoupling.
-                    It <strong>no longer stops</strong> at stations on its original path in between (the confirmation band lists them). If it can't get from the uncoupling station to its original destination, the coupling can't be set.</li>
-                <li>If they stay coupled to the final stop, the following train also ends there. If its final station changes, the following train's <strong>next services will have no vehicle assigned</strong>
-                    (you can reassign them later with "Link" in Timetable Change). If the final station is the same and only the track changes, the next service is rerouted from the new track.</li>
-                <li><strong>"Stay together beyond the final stop X"</strong> is for moving a trainset only (sending one trainset on, or turning back still strengthened).
-                    At the final stop the two become one train: <strong>the train that has a following service</strong> carries the other trainset.
-                    If both have following services, the next services of the train that will be at the rear will have no vehicle assigned ("Change uncoupling station…" does not offer this when both have following services).
-                    It can't be chosen when the partner continues beyond that final stop (choose to uncouple there instead).</li>
-                <li>The changed path <strong>is not undone by cancelling</strong> the coupling. To undo it, use <kbd>Ctrl</kbd>+<kbd>Z</kbd> on the order itself before the trains couple.</li>
-            </ul>
-            <h3>What you can do when things go wrong</h3>
-            <table>
-                <tr><th style="width:42%;">Situation</th><th>What you can do</th></tr>
-                <tr><td>The partner is late and the train that arrived first keeps waiting</td>
-                    <td><strong>Cancel</strong> the coupling (each leaves on its own) / use <strong>Set a coupling…</strong> to couple again at a later station / change the partner to another train at the same station</td></tr>
-                <tr><td>The train that should be in front looks like it will be late</td>
-                    <td>Holding the other train at an earlier station to keep the order is the surest way. Front and rear are decided by the order of arrival, so to swap them, set the coupling again with <strong>Set a coupling…</strong> after they arrive</td></tr>
-                <tr><td>They arrived in the reverse order and stopped next to each other</td>
-                    <td>Couple <strong>in the swapped order</strong> / cancel and let each leave</td></tr>
-                <tr><td>You want them to run together from a later station</td>
-                    <td>Choose the later station with <strong>Set a coupling…</strong> (both keep their own services)</td></tr>
-                <tr><td>You want to couple two trains that weren't scheduled to, and return them to their own services later</td>
-                    <td><strong>Set a coupling…</strong> (or <strong>Couple with B…</strong> if they are next to each other) and choose the uncoupling station. If the paths differ, make one follow</td></tr>
-                <tr><td>You want to uncouple earlier, later, or not at all before the final stop</td>
-                    <td><strong>Change uncoupling station…</strong> (here, a later station, to the final stop, or together beyond the final stop)</td></tr>
-                <tr><td>You want them to turn back together at the final stop</td>
-                    <td><strong>Change uncoupling station…</strong> → <strong>Stay together beyond the final stop</strong></td></tr>
-                <tr><td>You want to move just one trainset</td>
-                    <td>With <strong>Set a coupling…</strong>, make the train to be moved follow the other, then <strong>to the final stop</strong> or <strong>together beyond the final stop</strong></td></tr>
-                <tr><td>You want to add a stabled spare trainset to an arriving train</td>
-                    <td>A spare trainset <strong>can't be chosen as a coupling partner as it is</strong>. First, in Timetable Change, use <strong>Create New Service</strong> to give the spare
-                        <strong>a new service starting from that station</strong>, leaving within 30 minutes of the arriving train's arrival. Then open <strong>Set a coupling…</strong> on the arriving train and choose that station and the spare's service.
-                        The spare waits in front, and the arriving train enters behind it on a guide signal</td></tr>
-                <tr><td>A vehicle failure occurred while coupled</td>
-                    <td>Wait for the failure to be cleared (coupled trains can't be separated meanwhile)</td></tr>
-            </table>
-            <p>
-                When changing the uncoupling station, you can only choose stations where both trains stop (you can't extend it to where their paths split).
-                If they aren't coupled yet, set the coupling again with <strong>Set a coupling…</strong> and make one follow.
-                A spare or stabled trainset <strong>can't be chosen as a coupling partner while it has no service</strong>.
-                Create a new service for it in Timetable Change, or give it one with "Link", and then set the coupling (see "add a stabled spare trainset" in the table above).
-            </p>
-            <p>
-                While coupled, give orders (holds, departure delays and so on) to <strong>the train that runs the consist</strong> (for a scheduled coupling, the front train).
-                <strong>Route changes, extra stops and skip stops in the coupled section are not possible until the trains are uncoupled</strong>.
-            </p>
-            <ul>
-                <li><strong>Bulk holds and bulk line-clear departure</strong> are not applied to the rear train of a coupled pair (once the front train has them, they work for both).
-                    When the trains uncouple, the rear train starts running on its own timetable without a hold (except a hold at a specified station) or line-clear departure</li>
-                <li>If you gave the train that will become the rear one a <strong>departure delay</strong> before coupling (at the coupling station, or a station after it before the uncoupling station),
-                    the delay is <strong>carried over to the front train</strong> when they couple, and they leave at the later of the two departure times (this is also shown in the log).
-                    After that, release it as the front train's delay. A delay at the uncoupling station stays with each train</li>
-            </ul>
-            <h3>Bringing a train onto an occupied track on a guide signal</h3>
-            <p>
-                To bring a second train onto a track where a train is already standing, you need a <strong>guide signal</strong>.
-                For a scheduled coupling (including one set by order), the arriving train's route <strong>opens on a guide signal automatically</strong>.
-                However, if the train already there <strong>has a vehicle failure</strong>, the route does not open on a guide signal and the trains are not coupled; the arriving train waits outside the home signal and comes in to couple once the failure is cleared.
-                Likewise, a pair whose <strong>combined length</strong>, counted with the trainsets actually running, <strong>does not fit on the track</strong> is neither guided in nor coupled (you get a notice, and each train runs on its own).
-                To bring in a train that isn't scheduled to couple, book a coupling with <strong>Set a coupling…</strong> and the route opens on a guide signal automatically
-                (you can also put the station under station control and set a route that allows guiding with the levers).
-                Either way, the arriving train stops right behind the one already there.
-                The signal itself stays red; <strong>a pale orange light (the guide signal) comes on at its upper right</strong>, and the train creeps in at <strong>15 km/h or less</strong>.
-                On a shunting signal there is no such light; instead <strong>its inner circle lights orange</strong>.
-                Guide signals can only be used on routes of lines that have them set up (they can't be set on your own maps in the current version yet).
-                To <strong>send a reverse-order train to another track</strong> instead, change its arrival track in Timetable Change as before.
-            </p>
-            <h3>Terminating short and extra stops for coupled trains</h3>
-            <div class="callout">
-                <strong>A coupled train is handled as one train.</strong>
-                <ul>
-                    <li>Terminating it short also terminates its partner at the same station, and they stay coupled.</li>
-                    <li>If you terminate at the scheduled <strong>uncoupling station</strong>, they uncouple there as planned.</li>
-                    <li>While the rear train goes on in the same direction from there, <strong>you cannot terminate only the front train</strong>
-                        (the rear train waits until the front train has gone). Terminate the rear train short too, or terminate at a station further on.</li>
-                    <li>Likewise, when the front train turns back at that station, you cannot terminate only the rear train there.</li>
-                    <li>Even before coupling, to terminate short the train that will be in front at a station inside the coupled section (including an uncoupling station from which the rear train goes on), cancel the coupling first.</li>
-                    <li>Stations inside the coupled section (from the coupling station to the uncoupling station) cannot be given an extra stop or a skip stop
-                        (while coupled, uncouple first; before coupling, cancel the coupling first).</li>
-                    <li>If either trainset has a vehicle failure, both stop, and you cannot uncouple them while it lasts (you cannot run just one of them).</li>
-                </ul>
-                Two trains that stay coupled after being terminated short become one train (one trainset carried by the other),
-                and the info panel shows that trainset as <strong>"Carrying trainset"</strong>. If you separate it with "Uncouple (trainset X stays here)",
-                it shows as "Spare" on the map, and you can later give it a service with "Link" in Timetable Change, the same as a spare trainset.<br>
-                Coupling orders can be undone with <kbd>Ctrl</kbd>+<kbd>Z</kbd> too, but <strong>not after the train has moved</strong> or, for a booked coupling, <strong>after the trains have coupled</strong>.
-            </div>
         </section>
 
         <section id="incidents">
