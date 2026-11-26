@@ -172,74 +172,87 @@
         <section id="direction">
             <h2>🧭 向きの決まり — できる・できない</h2>
             <p>
-                併結は「後から来た列車が、止まっている列車の<strong>後ろにそっと付く</strong>」ものです。そのため、どんな 2 本でも併結できるわけではありません。
-                次の 2 つが決まりです。
+                併結は「後から来た列車が、ホームに止まっている列車の<strong>後ろにそっと付く</strong>」ものです。
+                後から来る列車は、先に着いた列車が<strong>入ってきたのと同じ側から</strong>ホームに入ります。
+                反対の側の端は、先に着いた列車の先頭がふさいでいるので入れません。
             </p>
-            <ol>
-                <li>後から着く列車は、先に着いた列車が<strong>入ってきたのと同じ側から</strong>入ります（反対の端は、先に着いた列車がふさいでいます）</li>
-                <li>併結したあとは 1 本で走るので、<strong>2 本の行き先の向きは同じ</strong>です</li>
-            </ol>
             <div class="fig-grid-cards">
                 <figure class="diagram">
-                    <svg viewBox="0 0 300 120" role="img" aria-label="できる: 同じ側から入って後ろに付く">
+                    <svg viewBox="0 0 300 130" role="img" aria-label="できる: 先に着いた列車と同じ側から入って後ろに付く">
                         <text class="fig-ok" x="10" y="20">○ できる</text>
-                        <path class="fig-thin" d="M50 46 H250"/>
-                        <path class="fig-track" d="M10 62 H290"/>
-                        <rect class="fig-b" x="60" y="55" width="50" height="14" rx="2"/>
-                        <rect class="fig-a" x="150" y="55" width="90" height="14" rx="2"/>
-                        <path class="fig-arrow" d="M140 62 l10 -6 v12 z" transform="rotate(180 145 62)"/>
-                        <text class="fig-small" x="85" y="90" text-anchor="middle">先に着いて待つ</text>
-                        <text class="fig-small" x="195" y="90" text-anchor="middle">同じ側から入る</text>
-                        <text class="fig-small" x="10" y="112">← 2 本とも新潟へ</text>
+                        <rect x="60" y="42" width="180" height="16" rx="2" fill="var(--surface2)" stroke="var(--border)"/>
+                        <text class="fig-small" x="150" y="54" text-anchor="middle">三条のホーム</text>
+                        <path class="fig-track" d="M10 70 H290"/>
+                        <rect class="fig-b" x="64" y="64" width="50" height="12" rx="2"/>
+                        <path class="fig-arrow" d="M54 70 l8 -6 v12 z"/>
+                        <rect class="fig-a" x="170" y="64" width="90" height="12" rx="2"/>
+                        <path class="fig-arrow" d="M160 70 l8 -6 v12 z"/>
+                        <text class="fig-small" x="89" y="94" text-anchor="middle">先に着いて待つ</text>
+                        <text class="fig-small" x="215" y="94" text-anchor="middle">同じ側から入る</text>
+                        <text class="fig-small" x="10" y="122">← 新潟の側</text>
+                        <text class="fig-small" x="290" y="122" text-anchor="end">長岡の側 →</text>
                     </svg>
-                    <figcaption>先に着いた列車と同じ側（長岡の側）から入って後ろに付き、そろって新潟へ向かいます。</figcaption>
+                    <figcaption>先に着いた列車は長岡の側から入ってきました。後から来る列車も<strong>長岡の側</strong>から入り、後ろに付いて、そろって新潟へ向かいます。</figcaption>
                 </figure>
                 <figure class="diagram">
-                    <svg viewBox="0 0 300 120" role="img" aria-label="できない: 反対の側から入る">
+                    <svg viewBox="0 0 300 130" role="img" aria-label="できない: 反対の側から入ろうとする">
                         <text class="fig-ng" x="10" y="20">✕ できない</text>
-                        <path class="fig-thin" d="M50 46 H250"/>
-                        <path class="fig-track" d="M10 62 H290"/>
-                        <rect class="fig-b" x="60" y="55" width="50" height="14" rx="2"/>
-                        <path class="fig-arrow" d="M110 62 l10 -6 v12 z" transform="rotate(180 115 62)"/>
-                        <rect class="fig-a" x="10" y="78" width="40" height="12" rx="2" opacity="0.8"/>
-                        <path d="M52 84 L60 70" stroke="#d33" stroke-width="2" fill="none"/>
-                        <text class="fig-ng" x="56" y="80">✕</text>
-                        <text class="fig-small" x="85" y="40" text-anchor="middle">長岡の側から入った</text>
-                        <text class="fig-small" x="160" y="104">新潟の側の端はふさがっている</text>
+                        <rect x="60" y="42" width="180" height="16" rx="2" fill="var(--surface2)" stroke="var(--border)"/>
+                        <text class="fig-small" x="150" y="54" text-anchor="middle">三条のホーム</text>
+                        <path class="fig-track" d="M10 70 H290"/>
+                        <rect class="fig-b" x="64" y="64" width="50" height="12" rx="2"/>
+                        <path class="fig-arrow" d="M54 70 l8 -6 v12 z"/>
+                        <rect class="fig-a" x="-40" y="64" width="80" height="12" rx="2"/>
+                        <path class="fig-arrow" d="M50 70 l-8 -6 v12 z"/>
+                        <text class="fig-ng" x="44" y="58">✕</text>
+                        <text class="fig-small" x="89" y="94" text-anchor="middle">先に着いて待つ</text>
+                        <text class="fig-small" x="12" y="94">反対の側から</text>
+                        <text class="fig-small" x="10" y="122">← 新潟の側</text>
+                        <text class="fig-small" x="290" y="122" text-anchor="end">長岡の側 →</text>
                     </svg>
-                    <figcaption>先に着いた列車が入ってきたのと<strong>反対の側</strong>（新潟の側）からは入れません。</figcaption>
-                </figure>
-                <figure class="diagram">
-                    <svg viewBox="0 0 300 120" role="img" aria-label="できる（例外）: 解結で残った編成へ、切り離した側から入る">
-                        <text class="fig-ok" x="10" y="20">○ できる（例外）</text>
-                        <path class="fig-thin" d="M50 46 H250"/>
-                        <path class="fig-track" d="M10 62 H290"/>
-                        <rect class="fig-a" x="150" y="55" width="90" height="14" rx="2"/>
-                        <rect class="fig-b" x="8" y="30" width="34" height="10" rx="2" opacity="0.35"/>
-                        <text class="fig-small" x="46" y="38">先に出ていった 2 両</text>
-                        <rect class="fig-b" x="80" y="55" width="50" height="14" rx="2"/>
-                        <path class="fig-arrow" d="M130 62 l10 -6 v12 z"/>
-                        <text class="fig-small" x="195" y="90" text-anchor="middle">解結で残った 4 両</text>
-                        <text class="fig-small" x="105" y="90" text-anchor="middle">空いた端から入る</text>
-                        <text class="fig-small" x="10" y="112">← そろって、2 両が来た方へ折り返す</text>
-                    </svg>
-                    <figcaption>先に着いた列車が<strong>その番線で解結して残った編成</strong>なら、切り離した方が出ていった端から入れます。</figcaption>
-                </figure>
-                <figure class="diagram">
-                    <svg viewBox="0 0 300 120" role="img" aria-label="できない: 行き先の向きが違う">
-                        <text class="fig-ng" x="10" y="20">✕ できない</text>
-                        <path class="fig-thin" d="M50 46 H250"/>
-                        <path class="fig-track" d="M10 62 H290"/>
-                        <rect class="fig-b" x="80" y="55" width="50" height="14" rx="2"/>
-                        <rect class="fig-a" x="134" y="55" width="90" height="14" rx="2"/>
-                        <path class="fig-arrow" d="M60 62 l10 -6 v12 z" transform="rotate(180 65 62)"/>
-                        <path class="fig-arrow" d="M235 62 l10 -6 v12 z"/>
-                        <text class="fig-small" x="65" y="90" text-anchor="middle">新潟へ</text>
-                        <text class="fig-small" x="240" y="90" text-anchor="middle">長岡へ</text>
-                    </svg>
-                    <figcaption>併結したあとは 1 本で走るので、<strong>反対の向きへ行く 2 本</strong>は併結できません（その駅で別々に発車させます）。</figcaption>
+                    <figcaption>新潟の側の端は、先に着いた列車の先頭がふさいでいます。<strong>反対の側（新潟の側）</strong>から来た列車は入れません。</figcaption>
                 </figure>
             </div>
+            <figure class="diagram">
+                <svg viewBox="0 0 640 170" role="img" aria-label="できる（例外）: 解結して残った編成へ、切り離した側から入る（3 コマ）">
+                    <text class="fig-ok" x="10" y="20">○ できる（例外）— その番線で解結して残った編成なら</text>
+                    <g transform="translate(0 30)">
+                        <text class="fig-bold" x="10" y="16">① 6 両で着く</text>
+                        <rect x="40" y="26" width="140" height="14" rx="2" fill="var(--surface2)" stroke="var(--border)"/>
+                        <path class="fig-track" d="M10 52 H210"/>
+                        <rect class="fig-b" x="44" y="46" width="44" height="12" rx="2"/>
+                        <rect class="fig-a" x="90" y="46" width="86" height="12" rx="2"/>
+                        <path class="fig-arrow" d="M34 52 l8 -6 v12 z"/>
+                        <text class="fig-small" x="110" y="78" text-anchor="middle">長岡の側から入ってきた</text>
+                    </g>
+                    <g transform="translate(215 30)">
+                        <text class="fig-bold" x="10" y="16">② 前の 2 両が先に出る</text>
+                        <rect x="40" y="26" width="140" height="14" rx="2" fill="var(--surface2)" stroke="var(--border)"/>
+                        <path class="fig-track" d="M10 52 H210"/>
+                        <rect class="fig-b" x="-6" y="46" width="44" height="12" rx="2" opacity="0.45"/>
+                        <path class="fig-arrow" d="M-16 52 l8 -6 v12 z" opacity="0.45"/>
+                        <rect class="fig-a" x="90" y="46" width="86" height="12" rx="2"/>
+                        <text class="fig-small" x="65" y="78" text-anchor="middle">新潟の側の端が空く</text>
+                        <text class="fig-small" x="133" y="96" text-anchor="middle">4 両が残る</text>
+                    </g>
+                    <g transform="translate(430 30)">
+                        <text class="fig-bold" x="10" y="16">③ 空いた端から入って付く</text>
+                        <rect x="40" y="26" width="140" height="14" rx="2" fill="var(--surface2)" stroke="var(--border)"/>
+                        <path class="fig-track" d="M10 52 H210"/>
+                        <rect class="fig-b" x="44" y="46" width="44" height="12" rx="2"/>
+                        <path class="fig-arrow" d="M40 52 l-8 -6 v12 z"/>
+                        <rect class="fig-a" x="90" y="46" width="86" height="12" rx="2"/>
+                        <text class="fig-small" x="66" y="78" text-anchor="middle">新潟の側から来た 2 両</text>
+                        <text class="fig-small" x="10" y="122">← 6 両で、2 両が来た方へ折り返す</text>
+                    </g>
+                    <text class="fig-small" x="10" y="166">← 新潟の側</text>
+                    <text class="fig-small" x="630" y="166" text-anchor="end">長岡の側 →</text>
+                </svg>
+                <figcaption>
+                    先に着いた列車が<strong>その番線で解結して残った編成</strong>で、切り離した方が先に出ていったときだけは、空いた端（反対の側）から入れます。
+                    後から来る列車は、切り離した方が番線を出たあとに着くようにします。
+                </figcaption>
+            </figure>
             <p>
                 ダイヤ作成では、決まりに合わない並びを選ぶと理由を添えて断り、検証でも知らせます（「並びの指定が着く順と合いません」など）。
                 指令では、確認の帯に理由が出て指定できません。
