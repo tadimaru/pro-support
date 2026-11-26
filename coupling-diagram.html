@@ -47,8 +47,8 @@
             <li><a href="#direction">🧭 向きの決まり — できる・できない</a></li>
             <li><a href="#two-ways">🔀 作り方は 2 通り</a></li>
             <li><a href="#circle-ops">⭕ ダイヤグラムの ○ でつなぐ</a></li>
-            <li><a href="#way-a">🅰️ A. 全区間の筋で作る</a></li>
-            <li><a href="#way-b">🅱️ B. 区間ごとの筋で作る</a></li>
+            <li><a href="#way-a">🅰️ A. 区間ごとの筋で作る（ふつうはこちら）</a></li>
+            <li><a href="#way-b">🅱️ B. 全区間の筋で作る</a></li>
             <li><a href="#split">✂️ 解結 — 途中で切り離す</a></li>
             <li><a href="#fix">🔧 あとから直す</a></li>
             <li><a href="#vehicles">🚃 仕業配置（F3）</a></li>
@@ -225,26 +225,14 @@
 
         <section id="two-ways">
             <h2>🔀 作り方は 2 通り</h2>
+            <p>
+                ふつうは <strong>A. 区間ごとの筋</strong>で作ります。駅で筋が分かれているので、着く側と出る側を別々に直せて、組み替えにも強いためです。
+                時刻が固まった単純な直通列車なら、<strong>B. 全区間の筋</strong>でも作れます。
+            </p>
             <div class="ui-mock-pair">
                 <figure class="diagram">
-                    <svg viewBox="0 0 300 230" role="img" aria-label="A 全区間の筋で作ったダイヤグラム">
-                        <text class="fig-bold" x="150" y="16" text-anchor="middle">A. 全区間の筋で作る</text>
-                        <path class="fig-grid" d="M50 40 H290 M50 130 H290"/>
-                        <text class="fig-text" x="44" y="44" text-anchor="end">新潟</text>
-                        <text class="fig-text" x="44" y="134" text-anchor="end">三条</text>
-                        <text class="fig-small" x="70" y="222" text-anchor="middle">燕から</text>
-                        <text class="fig-small" x="140" y="222" text-anchor="middle">長岡から</text>
-                        <path class="fig-band" d="M190 130 L260 40"/>
-                        <path class="fig-line-b" d="M70 205 L110 130 H190 L260 40"/>
-                        <path class="fig-line-a" d="M140 205 L165 130 H190 L260 40" stroke-dasharray="6 4"/>
-                        <text class="fig-small" x="232" y="100">2+4</text>
-                        <text class="fig-small" x="232" y="112">新潟寄り2</text>
-                    </svg>
-                    <figcaption>燕→新潟・長岡→新潟の 2 本を引き、三条で併結を指定。三条から先は 1 本の太い筋にまとまります。</figcaption>
-                </figure>
-                <figure class="diagram">
-                    <svg viewBox="0 0 300 230" role="img" aria-label="B 区間ごとの筋で作ったダイヤグラム">
-                        <text class="fig-bold" x="150" y="16" text-anchor="middle">B. 区間ごとの筋で作る</text>
+                    <svg viewBox="0 0 300 230" role="img" aria-label="A 区間ごとの筋で作ったダイヤグラム">
+                        <text class="fig-bold" x="150" y="16" text-anchor="middle">A. 区間ごとの筋で作る</text>
                         <path class="fig-grid" d="M50 40 H290 M50 130 H290"/>
                         <text class="fig-text" x="44" y="44" text-anchor="end">新潟</text>
                         <text class="fig-text" x="44" y="134" text-anchor="end">三条</text>
@@ -265,19 +253,41 @@
                     </svg>
                     <figcaption>燕→三条・長岡→三条・三条→新潟（始発から併結した 2 本）を引き、筋の端の ○ でつなぎます（<a href="#circle-ops">○ でつなぐ</a>）。</figcaption>
                 </figure>
+                <figure class="diagram">
+                    <svg viewBox="0 0 300 230" role="img" aria-label="B 全区間の筋で作ったダイヤグラム">
+                        <text class="fig-bold" x="150" y="16" text-anchor="middle">B. 全区間の筋で作る</text>
+                        <path class="fig-grid" d="M50 40 H290 M50 130 H290"/>
+                        <text class="fig-text" x="44" y="44" text-anchor="end">新潟</text>
+                        <text class="fig-text" x="44" y="134" text-anchor="end">三条</text>
+                        <text class="fig-small" x="70" y="222" text-anchor="middle">燕から</text>
+                        <text class="fig-small" x="140" y="222" text-anchor="middle">長岡から</text>
+                        <path class="fig-band" d="M190 130 L260 40"/>
+                        <path class="fig-line-b" d="M70 205 L110 130 H190 L260 40"/>
+                        <path class="fig-line-a" d="M140 205 L165 130 H190 L260 40" stroke-dasharray="6 4"/>
+                        <text class="fig-small" x="232" y="100">2+4</text>
+                        <text class="fig-small" x="232" y="112">新潟寄り2</text>
+                    </svg>
+                    <figcaption>燕→新潟・長岡→新潟の 2 本を引き、三条で併結を指定。三条から先は 1 本の太い筋にまとまります。</figcaption>
+                </figure>
             </div>
             <table>
-                <tr><th style="width:18%;"></th><th style="width:41%;">A. 全区間の筋で作る</th><th>B. 区間ごとの筋で作る</th></tr>
-                <tr><td>引く筋</td><td>燕→新潟、長岡→新潟 の 2 本</td><td>燕→三条、長岡→三条、三条→新潟（2 本）</td></tr>
-                <tr><td>併結の操作</td><td>三条の行の「操作…」→<strong>「ここで併結する…」</strong>を 1 回</td>
-                    <td>三条→新潟の始発の行で<strong>「増結する…」</strong>、そのあと ○ で運用連結</td></tr>
-                <tr><td>よい点</td>
-                    <td>筋が少なく、操作も少ない。<strong>片方を直すと相手も付いてくる</strong>（停車秒・時刻のずらしなど）。1 本の列車の時刻を通しで見られる</td>
-                    <td>三条から先を<strong>1 本の列車</strong>として組める（増結で作った相手の筋は同じ列番）。どの編成を付けるかを、つなぎ替えるだけで差し替えられ、<strong>運用の組み替えに強い</strong></td></tr>
-                <tr><td>気になる点</td>
-                    <td>三条から先は<strong>列番が 2 つ</strong>（「806C＋827A」）並ぶ。区間ごとに相手を替えにくい</td>
-                    <td>筋と運用連結が増える。<strong>三条で時刻の連動が止まる</strong>（着く側を直しても三条発は動かない。120 秒が足りなくなると検証で知らせる）</td></tr>
-                <tr><td>向いている</td><td>直通する列車どうしを、ある区間だけまとめる</td><td>区間ごとに列車を組む路線（普通列車の運用など）</td></tr>
+                <tr><th style="width:18%;"></th><th style="width:41%;">A. 区間ごとの筋（ふつうはこちら）</th><th>B. 全区間の筋</th></tr>
+                <tr><td>引く筋</td><td>燕→三条、長岡→三条、三条→新潟（始発から併結した 2 本）</td><td>燕→新潟、長岡→新潟 の 2 本</td></tr>
+                <tr><td>併結の操作</td><td>三条→新潟の始発の行で<strong>「増結する…」</strong>、そのあと ○ でつなぐ</td>
+                    <td>三条の行の「操作…」→<strong>「ここで併結する…」</strong>を 1 回</td></tr>
+                <tr><td>直しやすさ</td>
+                    <td><strong>三条で時刻の連動が止まる</strong>ので、着く側と出る側を別々に直せる（直したあとの 120 秒は検証が知らせる）</td>
+                    <td>1 本の筋なので、<strong>併結の手前だけを直すのが難しい</strong>（筋全体が動き、併結している相手も付いてくる）</td></tr>
+                <tr><td>列番</td>
+                    <td>区間ごとに付けられる（同じ列番にもできる）。三条から先を<strong>1 本の列車</strong>として組める</td>
+                    <td>2 本の列番が通しで続き、併結の区間は「806A＋827A」と並ぶ</td></tr>
+                <tr><td>見え方</td>
+                    <td>「次の筋と同じ列車にする」を付ければ、行き先・情報パネルは通しで見える</td>
+                    <td>1 本の筋で通しに見える</td></tr>
+                <tr><td>相手の差し替え</td><td>○ のつなぎ替えでできる</td><td>しにくい</td></tr>
+                <tr><td>手間</td><td>筋と ○ のつなぎが増える</td><td>筋が少なく、操作も少ない</td></tr>
+                <tr><td>できない形</td><td>—</td>
+                    <td>併結・解結の駅で<strong>向きを変える</strong>形（<a href="#direction">向きの決まり</a>の例外の形など）。1 本の筋は向きが 1 つなので、向きが変わる駅では筋を分ける（A）しかありません</td></tr>
             </table>
             <p>どちらで作っても、データは同じ「併結の指定」と「運用連結」です。あとから「操作…」で直すこともできます。</p>
         </section>
@@ -286,7 +296,7 @@
             <h2>⭕ ダイヤグラムの ○ でつなぐ</h2>
             <p>
                 ダイヤグラムの筋の両端には ○ が付いています。○ を<strong>押してドラッグ</strong>し、別の ○ や列車の上で離すと、筋どうしをつなげます。
-                区間ごとの筋（<a href="#way-b">B のやり方</a>）では、ほとんどの操作をこの ○ で行えます。どれも <kbd>Ctrl</kbd>+<kbd>Z</kbd> 1 回で戻せます。
+                区間ごとの筋（<a href="#way-a">A のやり方</a>）では、ほとんどの操作をこの ○ で行えます。どれも <kbd>Ctrl</kbd>+<kbd>Z</kbd> 1 回で戻せます。
             </p>
             <div class="fig-grid-cards">
                 <figure class="diagram">
@@ -361,7 +371,55 @@
         </section>
 
         <section id="way-a">
-            <h2>🅰️ A. 全区間の筋で作る</h2>
+            <h2>🅰️ A. 区間ごとの筋で作る（ふつうはこちら）</h2>
+            <ol class="step-list coupling">
+                <li><div class="step-content"><strong>筋を 3 本引く</strong> — 燕→三条（2 両）、長岡→三条（4 両）、三条→新潟（4 両）を引きます。燕からの列車が先に着き、三条→新潟は 2 本が着いてから 120 秒以上あとに発車する時刻にします。</div></li>
+                <li><div class="step-content"><strong>長岡からの筋をつなぐ</strong> — 長岡→三条の<strong>終着の ○</strong> から、三条→新潟の<strong>始発の ○</strong> へドラッグして、ふつうに運用連結します。</div></li>
+                <li><div class="step-content"><strong>「増結する…」</strong> — 三条→新潟の筋を選び、経路欄の<strong>始発の行の「操作…」→「増結する…」</strong>で、形式（2 両）と「新潟寄りに付ける」を選びます。同じ時刻・経路の 2 両の筋ができ、始発から併結した 2 本になります。</div></li>
+                <li><div class="step-content"><strong>燕からの筋をつなぐ</strong> — 燕→三条の<strong>終着の ○</strong> から、できた 2 両の筋の<strong>始発の ○</strong> へつなぎます。</div></li>
+                <li><div class="step-content"><strong>同じ列車にする（お好みで）</strong> — 燕→三条の<strong>終着の行</strong>の「操作…」→<strong>「次の筋と同じ列車にする」</strong>を選ぶと、燕を出るときから「新潟行き」と出て、情報パネルにも続きが出ます。
+                    時刻は三条で止まるので、燕→三条を直しても三条→新潟は動きません。列番は同じでも別でもかまいません。長岡からの筋も同じです。</div></li>
+            </ol>
+            <div class="ui-mock">
+                <div class="ui-title">ダイヤ筋の編集 — 827A 普通 新潟行<span class="x">✕</span></div>
+                <div class="ui-body">
+                    <div class="ui-sec edit">経路</div>
+                    <div class="ui-row"><span class="st">三条　3番　8:43</span><span class="ui-btn">停車</span><span class="ui-btn hl">操作…</span></div>
+                    <div class="ui-menu">
+                        <div class="ui-btn">ここで併結する…</div>
+                        <div class="ui-btn hl">増結する…</div>
+                    </div>
+                    <div class="ui-menu">
+                        <div class="ui-menu-title">増結する形式</div>
+                        <div class="ui-btn hl">1000系 2両</div>
+                        <div class="ui-btn">1000系 4両</div>
+                    </div>
+                    <div class="ui-menu">
+                        <div class="ui-menu-title">どちら寄りに付けるか</div>
+                        <div class="ui-btn hl">新潟寄りに付ける</div>
+                        <div class="ui-btn off">長岡寄りに付ける（着く順と合いません）</div>
+                    </div>
+                </div>
+            </div>
+            <p class="ui-mock-caption">始発の行の「操作…」→「増結する…」（見本）。付けられない寄りは灰色で理由を添えます。</p>
+            <ul>
+                <li>前の運用から着いた筋に付けるときは、付ける編成が先に番線で待ち、着いた列車が後から入る形になります。
+                    そのため<strong>付けられる寄りは着く順で決まり</strong>ます（例では、先に着く燕からの 2 両が新潟寄り）</li>
+                <li>「増結する…」で付けた編成は、<strong>この筋から運用の最後まで</strong>付いたままになります（運用の続きの筋ごとに相手の筋を作ってつなぎます）。
+                    途中で外したいときは、<a href="#split">解結</a>の手順で外します</li>
+                <li>増結の代わりに、三条→新潟を 2 本（2 両と 4 両）引いて、片方の始発の行で「ここで併結する…」を指定しても同じです</li>
+                <li>区間ごとの筋では、<strong>併結の駅で時刻の連動が止まります</strong>。燕→三条の停車時間を直しても、三条→新潟は動きません。
+                    ずれたときは検証で知らせます（併結の時間が 120 秒に足りない／着く順が入れ替わって並びの指定と合わない／前の筋が次の筋の発車に間に合わない）</li>
+            </ul>
+            <div class="callout tip">
+                ○ のドラッグでも併結できます。燕→三条の終着の ○ を、<strong>三条の番線にいる長岡からの列車の上で離す</strong>と「（列番）に併結する」が出ます。
+                並びは着く順と入ってきた向きから自動で決まります（<a href="#circle-ops">○ でつなぐ</a>）。
+            </div>
+        </section>
+
+        <section id="way-b">
+            <h2>🅱️ B. 全区間の筋で作る</h2>
+            <p>時刻が固まった単純な直通列車向けです。併結の手前だけを直すのは難しく、併結の駅で向きを変える形は作れません（<a href="#two-ways">比べると</a>）。</p>
             <ol class="step-list coupling">
                 <li><div class="step-content"><strong>筋を 2 本引く</strong> — 燕→新潟（2 両）と、長岡→新潟（4 両）を、ふつうに引きます。三条で 2 本とも<strong>同じ番線</strong>に停まり、燕からの列車が先に着くようにしておきます。</div></li>
                 <li><div class="step-content"><strong>「ここで併結する…」</strong> — どちらかの筋を選び、経路欄の<strong>三条の行の「操作…」</strong>を押して「ここで併結する…」を選びます。</div></li>
@@ -425,65 +483,13 @@
             </div>
         </section>
 
-        <section id="way-b">
-            <h2>🅱️ B. 区間ごとの筋で作る</h2>
-            <ol class="step-list coupling">
-                <li><div class="step-content"><strong>筋を 3 本引く</strong> — 燕→三条（2 両）、長岡→三条（4 両）、三条→新潟（4 両）を引きます。燕からの列車が先に着き、三条→新潟は 2 本が着いてから 120 秒以上あとに発車する時刻にします。</div></li>
-                <li><div class="step-content"><strong>長岡からの筋をつなぐ</strong> — 長岡→三条の<strong>終着の ○</strong> から、三条→新潟の<strong>始発の ○</strong> へドラッグして、ふつうに運用連結します。</div></li>
-                <li><div class="step-content"><strong>「増結する…」</strong> — 三条→新潟の筋を選び、経路欄の<strong>始発の行の「操作…」→「増結する…」</strong>で、形式（2 両）と「新潟寄りに付ける」を選びます。同じ時刻・経路の 2 両の筋ができ、始発から併結した 2 本になります。</div></li>
-                <li><div class="step-content"><strong>燕からの筋をつなぐ</strong> — 燕→三条の<strong>終着の ○</strong> から、できた 2 両の筋の<strong>始発の ○</strong> へつなぎます。</div></li>
-            </ol>
-            <div class="ui-mock">
-                <div class="ui-title">ダイヤ筋の編集 — 827A 普通 新潟行<span class="x">✕</span></div>
-                <div class="ui-body">
-                    <div class="ui-sec edit">経路</div>
-                    <div class="ui-row"><span class="st">三条　3番　8:43</span><span class="ui-btn">停車</span><span class="ui-btn hl">操作…</span></div>
-                    <div class="ui-menu">
-                        <div class="ui-btn">ここで併結する…</div>
-                        <div class="ui-btn hl">増結する…</div>
-                    </div>
-                    <div class="ui-menu">
-                        <div class="ui-menu-title">増結する形式</div>
-                        <div class="ui-btn hl">1000系 2両</div>
-                        <div class="ui-btn">1000系 4両</div>
-                    </div>
-                    <div class="ui-menu">
-                        <div class="ui-menu-title">どちら寄りに付けるか</div>
-                        <div class="ui-btn hl">新潟寄りに付ける</div>
-                        <div class="ui-btn off">長岡寄りに付ける（着く順と合いません）</div>
-                    </div>
-                </div>
-            </div>
-            <p class="ui-mock-caption">始発の行の「操作…」→「増結する…」（見本）。付けられない寄りは灰色で理由を添えます。</p>
-            <ul>
-                <li>前の運用から着いた筋に付けるときは、付ける編成が先に番線で待ち、着いた列車が後から入る形になります。
-                    そのため<strong>付けられる寄りは着く順で決まり</strong>ます（例では、先に着く燕からの 2 両が新潟寄り）</li>
-                <li>「増結する…」で付けた編成は、<strong>この筋から運用の最後まで</strong>付いたままになります（運用の続きの筋ごとに相手の筋を作ってつなぎます）。
-                    途中で外したいときは、<a href="#split">解結</a>の手順で外します</li>
-                <li>増結の代わりに、三条→新潟を 2 本（2 両と 4 両）引いて、片方の始発の行で「ここで併結する…」を指定しても同じです</li>
-                <li>区間ごとの筋では、<strong>併結の駅で時刻の連動が止まります</strong>。燕→三条の停車時間を直しても、三条→新潟は動きません。
-                    ずれたときは検証で知らせます（併結の時間が 120 秒に足りない／着く順が入れ替わって並びの指定と合わない／前の筋が次の筋の発車に間に合わない）</li>
-            </ul>
-            <div class="callout tip">
-                ○ のドラッグでも併結できます。燕→三条の終着の ○ を、<strong>三条の番線にいる長岡からの列車の上で離す</strong>と「（列番）に併結する」が出ます。
-                並びは着く順と入ってきた向きから自動で決まります（<a href="#circle-ops">○ でつなぐ</a>）。
-            </div>
-        </section>
-
         <section id="split">
             <h2>✂️ 解結 — 途中で切り離す</h2>
             <p>
                 逆向きの例です。新潟を 6 両で出て、三条で<strong>燕行きの 2 両</strong>と<strong>長岡行きの 4 両</strong>に分かれます。
                 三条から先は、<strong>先に出ていく編成が、出ていく側の寄り</strong>にいる必要があります（番線に残る編成が出口をふさぐ形は作れません）。
             </p>
-            <h3 id="split-a">A. 全区間の筋なら —「ここで解結する…」</h3>
-            <ol>
-                <li>新潟→燕（2 両）と新潟→長岡（4 両）を引きます</li>
-                <li>片方の筋の<strong>始発（新潟）の行</strong>の「操作…」→「ここで併結する…」で、相手と並びを選びます</li>
-                <li>解結する駅で<strong>三条</strong>を選びます。三条からは、それぞれ自分の筋のとおりに走ります</li>
-            </ol>
-            <p>あとから解結の駅を変えるときは、併結の途中の駅の行の「操作…」→<strong>「ここで解結する…」</strong>です。</p>
-            <h3 id="split-b">B. 区間ごとの筋なら —「Shift ＋ ○」でつなぐ</h3>
+            <h3 id="split-a">A. 区間ごとの筋なら —「Shift ＋ ○」でつなぐ</h3>
             <ol>
                 <li>新潟→三条（始発から併結した 2 本）、三条→燕（2 両）、三条→長岡（4 両）を引きます</li>
                 <li>新潟→三条の<strong>終着の ○</strong> から、三条→燕の<strong>始発の ○</strong> へ、<kbd>Shift</kbd> を押しながらつなぎます</li>
@@ -499,6 +505,13 @@
                 </div>
             </div>
             <p class="ui-mock-caption"><kbd>Shift</kbd>＋○ でつないだときの選択肢（見本）。「6 両のままつなぐ」は、次の筋が始発から併結している 2 本のときに出ます。</p>
+            <h3 id="split-b">B. 全区間の筋なら —「ここで解結する…」</h3>
+            <ol>
+                <li>新潟→燕（2 両）と新潟→長岡（4 両）を引きます</li>
+                <li>片方の筋の<strong>始発（新潟）の行</strong>の「操作…」→「ここで併結する…」で、相手と並びを選びます</li>
+                <li>解結する駅で<strong>三条</strong>を選びます。三条からは、それぞれ自分の筋のとおりに走ります</li>
+            </ol>
+            <p>あとから解結の駅を変えるときは、併結の途中の駅の行の「操作…」→<strong>「ここで解結する…」</strong>です。</p>
             <p>
                 解結は着いてから発車まで <strong>60 秒以上</strong>要ります。同じ向きに出る<strong>後ろの列車は、前の列車の発車から 90 秒以上あと</strong>に発車します（自動で直します）。
             </p>
