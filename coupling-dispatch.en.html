@@ -468,12 +468,15 @@
                 A spare kept at a depot <strong>can't be chosen as a coupling partner as it is</strong> (because it has no service). Add it as follows.
             </p>
             <ol>
-                <li>In Timetable Change, give the spare <strong>a new service starting from that station</strong> (<strong>Create New Service</strong>). In the example, create an out-of-service run taking the 2-car spare to a track at Niigata. Make it leave within 30 minutes of the arriving train's arrival</li>
-                <li>Select the arriving train (or the service you created), and with <strong>"Set a coupling…"</strong> choose that station and the partner</li>
+                <li>In Timetable Change, give the spare <strong>a new service</strong> (<strong>Create New Service</strong>). In the example, create an out-of-service run that takes the 2-car spare from the Benten depot to the track at Niigata where the departing train stands, arriving after that train</li>
+                <li>Select the run you created, and with <strong>"Set a coupling…"</strong> choose its final stop (Niigata) and the partner</li>
+                <li>The run ends at Niigata and faces the other way from the partner, so choose <strong>"(run) follows (partner) (reverses at Niigata and follows (partner))"</strong>. As the run's next service, a path is created that leaves Niigata on the partner's route, stops and times</li>
                 <li>Choose the uncoupling station. For example, choose "Nagaoka" to detach it at Nagaoka</li>
             </ol>
             <p>
-                The one already on the track waits in front, and the later one enters behind it on a guide signal.
+                The run enters the track on a guide signal and couples <strong>in front of the partner (on the side the partner leaves from)</strong>.
+                So if they uncouple at an intermediate station, the 2 cars left in front would block the partner; they <strong>automatically go on into a depot or siding beyond that station</strong> (if there is none, you are told that the train can't uncouple there; choose to stay coupled to the final stop instead).
+                If the run is already linked to a next service, unlink it first in Timetable Change.
                 Also, a spare that was placed <strong>as two coupled trainsets</strong> in Duty Assignment (4 cars + 2 cars, etc.) goes into service as
                 <strong>one service with both trainsets</strong> (a 6-car train) when you give it a service with <strong>"Link"</strong> in Timetable Change. On the map it appears as the front trainset's icon with a "41＋11 Spare" tag.
             </p>
