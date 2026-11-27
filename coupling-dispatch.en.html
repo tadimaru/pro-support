@@ -257,7 +257,7 @@
                 </figcaption>
             </figure>
             <p>
-                The other exception is when <strong>a terminating train for which you set a coupling in advance</strong> by an order (such as a run out of a depot) arrives first.
+                The other exception is when <strong>a terminating train for which a coupling is set in advance</strong> (by an order, or in the Timetable Builder) (such as a run out of a depot) arrives first.
                 It stops at <strong>the end of the track it entered from</strong> and waits, so the far side stays free and the partner can enter <strong>from the opposite side</strong> on a guide signal and couple behind it
                 (<a href="#case-spare">coupling from opposite directions</a>). Once it has gone to the far end without such a coupling set, a train can't enter from the opposite side.
             </p>
@@ -452,7 +452,7 @@
             </ul>
             <p>
                 When <strong>the two paths split further on</strong>, you can extend it by making one train <strong>follow</strong> the other (only for two trains running coupled).
-                For example, if service between Sanjo and Tsubame is suspended and the 2 cars for Tsubame have nowhere to go, choose <strong>"1606C follows 1606A, stay coupled to the final stop Nagaoka"</strong>.
+                For example, if service between Sanjo and Tsubame is suspended and the 2 cars for Tsubame have nowhere to go, choose <strong>"1606C uses 1606A's route, stay coupled to the final stop Nagaoka"</strong>.
                 1606C then runs to Nagaoka on 1606A's route, stops and times, and arrives at Nagaoka still as 6 cars.
                 1606C's next service (such as the return working from Tsubame) is unlinked and its vehicle becomes unassigned. You can undo it with <kbd>Ctrl</kbd>+<kbd>Z</kbd> until the train passes Sanjo.
                 When the coupling <strong>ends at Sanjo</strong> and the trains continue as separate next services from there (as in the official Niigata Chiho Railway timetables),
@@ -533,7 +533,7 @@
             <p>
                 When the two trains differ in track, path or stops within the coupled section, you choose <strong>which train follows the other</strong>.
                 The following train has the rest of its timetable rewritten to run on <strong>the other train's path, stops and times</strong> (the track at the coupling station is also matched to the other train).
-                If they uncouple before their paths split, you can also choose <strong>"Neither follows"</strong>.
+                If they uncouple before their paths split, you can also choose <strong>"Don't match"</strong>.
             </p>
             <ul>
                 <li>If the uncoupling station is partway, the following train is <strong>rerouted to its original destination</strong> after uncoupling.

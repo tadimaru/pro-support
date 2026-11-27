@@ -221,6 +221,12 @@
                 </figcaption>
             </figure>
             <p>
+                The other exception is <strong>coupling from opposite directions</strong>. If the first train <strong>arrives on its own, ends there and reverses into its next path</strong>
+                (which leaves in the same direction as the later train), it stops at <strong>the end of the track it entered from</strong> and waits,
+                so the later train can enter <strong>from the opposite side</strong> and couple behind it (for example, put 2 cars from the depot in first and attach them in front of 4 cars coming from the other direction).
+                Set the coupling between the first train's next path (its first row) and the later train, and time the first train to arrive earlier.
+            </p>
+            <p>
                 In the Timetable Builder, choosing a formation order that breaks this rule is refused, with the reason, and the timetable check warns about it too (for example, "the formation order at … doesn't match the arrival order").
                 In the Orders window during play, the confirmation bar shows the reason and the coupling can't be set.
             </p>
@@ -588,13 +594,15 @@
 
             <details class="rule" id="rule-order">
                 <summary><span class="rule-title">How the order ("(station) end") is decided</span>
-                    <span class="rule-gist">The later train ends up at the end it came in from. The only exception is entering from the opposite side onto what was left after uncoupling.</span></summary>
+                    <span class="rule-gist">The later train ends up at the end it came in from. The exceptions are entering from the opposite side onto what was left after uncoupling, and coupling from opposite directions.</span></summary>
                 <ul>
                     <li>The later train enters behind the train already stopped there, from the same side.
                         In other words, <strong>the later train ends up at the end it came in from</strong> (if it came in from the Niigata side, it is at the Niigata end)</li>
                     <li>As an exception, if the first train is <strong>what was left on that track after uncoupling</strong>, the later train can also enter from <strong>the side the detached part left from</strong> (the opposite side).
                         For example, a 4+2-car train arrives, the 2 cars on the leading side go on ahead, and then 2 cars coming from the other direction are coupled to the remaining 4 cars, which head back the way they came.
                         Time the later train to arrive after the detached part has left the track</li>
+                    <li>The other exception is coupling from opposite directions: if the first train arrives on its own, ends there and reverses to leave in the same direction as the later train,
+                        it waits at the end it entered from, and the later train enters from the opposite side and couples behind it (the first train is at the front)</li>
                     <li>In "Couple here…", the order that follows from the arrival order is marked "(matches arrival order)". An order that doesn't match the arrival order is flagged by the timetable check</li>
                 </ul>
             </details>
