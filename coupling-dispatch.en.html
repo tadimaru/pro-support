@@ -257,6 +257,11 @@
                 </figcaption>
             </figure>
             <p>
+                The other exception is when <strong>a terminating train for which you set a coupling in advance</strong> by an order (such as a run out of a depot) arrives first.
+                It stops at <strong>the end of the track it entered from</strong> and waits, so the far side stays free and the partner can enter <strong>from the opposite side</strong> on a guide signal and couple behind it
+                (<a href="#case-spare">coupling from opposite directions</a>). Once it has gone to the far end without such a coupling set, a train can't enter from the opposite side.
+            </p>
+            <p>
                 In the Timetable Builder, choosing a formation order that breaks this rule is refused, with the reason, and the timetable check warns about it too (for example, "the formation order at … doesn't match the arrival order").
                 In the Orders window, the confirmation bar shows the reason and the coupling can't be set.
             </p>
@@ -333,7 +338,7 @@
             </table>
             <p>
                 When you select the rear train of a coupled pair (or, for a carried trainset, the train it originally belonged to), the section tells you which train to give orders to (the front train).
-                While choosing, <strong>"Back"</strong> returns to the previous step. Every order can be undone with <kbd>Ctrl</kbd>+<kbd>Z</kbd>,
+                While choosing, <strong>"← Back one step"</strong> returns to the previous step, and <strong>"✕ Stop setting the coupling"</strong> (or "✕ Stop without changing the uncoupling station" while changing the uncoupling station) stops choosing without changing anything. Every order can be undone with <kbd>Ctrl</kbd>+<kbd>Z</kbd>,
                 but <strong>not after the train has moved</strong> or, for a booked coupling, <strong>after the trains have coupled</strong>.
             </p>
         </section>
@@ -374,9 +379,9 @@
             </div>
             <ol class="step-list coupling">
                 <li><div class="step-content"><strong>"Set a coupling…"</strong> — Select the train and press it; the section changes into a series of steps to choose from.</div></li>
-                <li><div class="step-content"><strong>Coupling station</strong> — Of the stations where this train will stop, those with a track a later train can be guided into are listed (plus the station where it is stopped now). The others are left out, with a note "Stations with no track for coupling (…) are not listed". For a train that hasn't appeared yet, its origin is shown with its departure time, as in "Niigata (dep. 08:12:00)". To couple at a station it passes, give it an extra stop first.</div></li>
-                <li><div class="step-content"><strong>Partner</strong> — Trains that arrive at or are at that station within 30 minutes before or after are listed with their type, destination, track and arrival time. A train that ends at that station and turns back is listed as <strong>the train it turns back into</strong> (e.g. "838A Holiday Rapid for Ojiya (turnback of 738A, arr. track 1 at 08:04:50)").</div></li>
-                <li><div class="step-content"><strong>Which train follows</strong> (one train takes the other's track and route; see "follow" below) — Shown only when the two trains differ in track, path or stops (<a href="#yoseru">follow</a>).</div></li>
+                <li><div class="step-content"><strong>Coupling station</strong> — Of the stations where this train will stop, those with a track a later train can be guided into are listed (plus the station where it is stopped now). The others are left out, with a note "Stations with no track for coupling (…) are not listed". For a train that hasn't appeared yet, its origin is shown with its departure time, as in "Niigata (dep. 08:12:00)". The final stop is also listed, as in "Niigata (final stop, arr. 08:01:30)" (the train reverses there and follows a train leaving from there; it isn't listed while a next service is linked). To couple at a station it passes, give it an extra stop first.</div></li>
+                <li><div class="step-content"><strong>Partner</strong> — Trains that arrive at or are at that station within 30 minutes before or after are listed with their type, destination, track and arrival time. A train that ends at that station and turns back is listed as <strong>the train it turns back into</strong> (e.g. "838A Holiday Rapid for Ojiya (turnback of 738A, arr. track 1 at 08:04:50)"). A train that continues as its next path in the same direction is shown as "(continuation of …)". Trains that can't couple because of their direction or final stop are left out and only counted.</div></li>
+                <li><div class="step-content"><strong>Which train follows</strong> (one train takes the other's track and route; see "follow" below) — Shown only when the two trains differ in track, path or stops, asking whose route to use, as in "Use (partner)'s route, stops and times ((run) follows)" (<a href="#yoseru">follow</a>). When one of them ends at that station, only the choice where that train follows is shown.</div></li>
                 <li><div class="step-content"><strong>Uncoupling station</strong> — Choose a station where both trains stop, "Stay coupled to the final stop (station)", or "Stay together beyond the final stop (station)".</div></li>
                 <li><div class="step-content"><strong>Confirmation band</strong> — Read it, then press <strong>"Set"</strong> to apply.</div></li>
             </ol>
@@ -389,8 +394,8 @@
                             <div class="ui-note">Choose the train to couple with at Sanjo</div>
                             <div class="ui-btn">806C Local for Niigata (track 3, arr. 08:39:00)</div>
                             <div class="ui-btn hl">810C Local for Niigata (track 3, arr. 08:54:00)</div>
-                            <div class="ui-btn">Back</div>
-                            <div class="ui-btn">Cancel</div>
+                            <div class="ui-btn">← Back one step</div>
+                            <div class="ui-btn">✕ Stop setting the coupling</div>
                         </div>
                     </div>
                     <p class="ui-mock-caption">Choosing the partner (sample).</p>
@@ -403,8 +408,8 @@
                             <div class="ui-band">Set trains 827A and 810C to couple at Sanjo (Stay coupled to the final stop Niigata)<br>
                                 <span class="ui-dim">827A arrives first and waits; 810C enters behind it on a guide signal and couples<br>To replace it, the coupling of trains 827A and 806C planned at Sanjo will be cancelled</span></div>
                             <div class="ui-btn go">Set</div>
-                            <div class="ui-btn">Back</div>
-                            <div class="ui-btn">Cancel</div>
+                            <div class="ui-btn">← Back one step</div>
+                            <div class="ui-btn">✕ Stop setting the coupling</div>
                         </div>
                     </div>
                     <p class="ui-mock-caption">The confirmation bar (sample). It says which train waits in front and which is guided in, and which planned couplings will be cancelled.</p>
@@ -436,7 +441,7 @@
                     <div class="ui-sec">Coupling / Uncoupling</div>
                     <div class="ui-note">Choose the uncoupling station with 1606C</div>
                     <div class="ui-btn hl">Uncouple at Niitsu</div>
-                    <div class="ui-btn">Cancel</div>
+                    <div class="ui-btn">✕ Stop without changing the uncoupling station</div>
                 </div>
             </div>
             <p class="ui-mock-caption">Choosing the uncoupling station (sample). Items you can't choose are not shown (if none can be chosen, the reason is shown). However many intermediate stations there are, "Stay coupled to the final stop (station)" and "Stay together beyond the final stop (station)" are always shown when they can be chosen.</p>
@@ -470,7 +475,7 @@
             <ol>
                 <li>In Timetable Change, give the spare <strong>a new service</strong> (<strong>Create New Service</strong>). In the example, create an out-of-service run that takes the 2-car spare from the Benten depot to the track at Niigata where the departing train stands, arriving after that train</li>
                 <li>Select the run you created, and with <strong>"Set a coupling…"</strong> choose its final stop (Niigata) and the partner</li>
-                <li>The run ends at Niigata and faces the other way from the partner, so choose <strong>"(run) follows (partner) (reverses at Niigata and follows (partner))"</strong>. As the run's next service, a path is created that leaves Niigata on the partner's route, stops and times</li>
+                <li>The run ends at Niigata and faces the other way from the partner, so choose <strong>"Use (partner)'s route, stops and times ((run) reverses at Niigata and follows (partner))"</strong>. As the run's next service, a path is created that leaves Niigata on the partner's route, stops and times</li>
                 <li>Choose the uncoupling station. For example, choose "Nagaoka" to detach it at Nagaoka</li>
             </ol>
             <p>
@@ -479,6 +484,7 @@
                 If the run is already linked to a next service, unlink it first in Timetable Change.
                 Conversely, when <strong>the run arrives first</strong>, it stops at <strong>the end of the track it entered from</strong> and waits,
                 and the partner later enters from the opposite side on a guide signal and couples behind it (coupling from opposite directions; for example, put 2 cars from the depot in first and attach them in front of the 4 cars coming from Nagaoka).
+                This can be set <strong>only when the run arrives first</strong>. If the partner arrives first, or the run has already gone to the far end of the track, the order is refused with the reason.
                 Also, a spare that was placed <strong>as two coupled trainsets</strong> in Duty Assignment (4 cars + 2 cars, etc.) goes into service as
                 <strong>one service with both trainsets</strong> (a 6-car train) when you give it a service with <strong>"Link"</strong> in Timetable Change. On the map it appears as the front trainset's icon with a "41＋11 Spare" tag.
             </p>
