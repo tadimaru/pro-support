@@ -367,7 +367,7 @@
                         <rect class="fig-pop-hl" x="174" y="64" width="110" height="20" rx="3"/>
                         <text class="fig-pop-text" x="178" y="78">Couple to 827A</text>
                     </svg>
-                    <figcaption>Drag a train path's ○ and release it <strong>over the line of a train standing on a track at the same station</strong>, and "Couple to (train number)" appears. The order (which end) is decided automatically from the arrival order and the direction each came in, and the times and track are matched to the partner on the track.</figcaption>
+                    <figcaption>Drag a train path's ○ and release it <strong>over the line of a train standing on a track at the same station</strong>, and "Couple to (train number) (at Sanjo, (this train) at the Niigata end)" appears, showing the order. The order (which end) is decided automatically from the arrival order and the direction each came in, and the times and track are matched to the partner on the track.</figcaption>
                 </figure>
             </div>
             <div class="callout">
@@ -407,7 +407,7 @@
                     <div class="ui-menu">
                         <div class="ui-menu-title">End to add at</div>
                         <div class="ui-btn hl">Add at the Niigata end</div>
-                        <div class="ui-btn off">Add at the Nagaoka end (can't add: doesn't match the arrival order)</div>
+                        <div class="ui-btn off">Add at the Nagaoka end (can't add: Sanjo: the added trainset waits on the track first and (train number) enters later, so it can only be added at the Niigata end)</div>
                     </div>
                 </div>
             </div>
@@ -422,7 +422,7 @@
                     If they drift apart, the timetable check tells you (not enough time for coupling (120 seconds) / the arrival order has swapped and no longer matches the order setting / the earlier path doesn't arrive in time for the next path's departure)</li>
             </ul>
             <div class="callout tip">
-                You can also couple by dragging a ○. Release the final-stop ○ of Tsubame→Sanjo <strong>over the train from Nagaoka standing on the track at Sanjo</strong>, and "Couple to (train number)" appears.
+                You can also couple by dragging a ○. Release the final-stop ○ of Tsubame→Sanjo <strong>over the train from Nagaoka standing on the track at Sanjo</strong>, and "Couple to (train number) (at Sanjo, …)" appears.
                 The order is decided automatically from the arrival order and the direction each came in (<a href="#circle-ops">joining at the ○</a>).
             </div>
         </section>
@@ -564,6 +564,8 @@
                 <tr><td>the two stop on different tracks</td><td>"Actions…" → "Match tracks to (partner's train number)"</td></tr>
                 <tr><td>after uncoupling at …, the rear train … departs only … s after the front train …</td><td>Make the rear train leave at least 90 seconds after the front train</td></tr>
                 <tr><td>after uncoupling at …, … can't go on because … blocks the exit side</td><td>Put the trainset that leaves first at the end on its exit side, or change the uncoupling station</td></tr>
+                <tr><td>the later train enters the track from the opposite side to the earlier train</td><td>Bring the later train in from the side the earlier one entered. To couple from opposite directions instead, have the first train terminate on its own and set the coupling on its next path, which leaves in the later train's direction (<a href="#direction">coupling from opposite directions</a>)</td></tr>
+                <tr><td>the formation order at … doesn't match the arrival order</td><td>Choose the order marked "(matches arrival order)" again, or swap the arrival order</td></tr>
             </table>
         </section>
 
@@ -594,7 +596,7 @@
 
             <details class="rule" id="rule-order">
                 <summary><span class="rule-title">How the order ("(station) end") is decided</span>
-                    <span class="rule-gist">The later train ends up at the end it came in from. The exceptions are entering from the opposite side onto what was left after uncoupling, and coupling from opposite directions.</span></summary>
+                    <span class="rule-gist">The later train ends up at the end it came in from. Normally it can only enter from the same side as the first train; onto what was left after uncoupling, and in coupling from opposite directions, it can enter from the other side.</span></summary>
                 <ul>
                     <li>The later train enters behind the train already stopped there, from the same side.
                         In other words, <strong>the later train ends up at the end it came in from</strong> (if it came in from the Niigata side, it is at the Niigata end)</li>

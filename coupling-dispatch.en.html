@@ -139,7 +139,7 @@
                 <tr><td>"Niigata end" / "Nagaoka end"</td>
                     <td>The order of coupled trainsets is not given as "front/rear" but by the station at that end of the line, such as "2 cars at the Niigata end + 4 cars at the Nagaoka end". Front and rear swap with the direction of travel, but the end names stay the same even after a turnback.</td></tr>
                 <tr><td>Front train / rear train</td>
-                    <td>While coupled, <strong>the front train is the one in control</strong> (for a scheduled coupling, the one that was on the track first). Give orders such as holds and departure delays to the front train.</td></tr>
+                    <td>While coupled, <strong>the front train is the one in control</strong> (the one at the head in the direction of travel). Give orders such as holds and departure delays to the front train.</td></tr>
                 <tr><td>Guide signal</td>
                     <td>An indication that lets a later train onto a track where a train is already stopped. The signal stays red, <strong>a pale orange light comes on at its upper right</strong>, and the train creeps in at <strong>15 km/h or less</strong> and stops right behind the first train.</td></tr>
                 <tr><td>120 s for coupling, 60 s for uncoupling</td>
@@ -257,7 +257,7 @@
                 </figcaption>
             </figure>
             <p>
-                The other exception is when <strong>a terminating train for which a coupling is set in advance</strong> (by an order, or in the Timetable Builder) (such as a run out of a depot) arrives first.
+                The other exception is when <strong>a terminating train for which a coupling is set in advance</strong> (by an order, or in the Timetable Builder; for example, a run out of a depot) arrives first.
                 It stops at <strong>the end of the track it entered from</strong> and waits, so the far side stays free and the partner can enter <strong>from the opposite side</strong> on a guide signal and couple behind it
                 (<a href="#case-spare">coupling from opposite directions</a>). Once it has gone to the far end without such a coupling set, a train can't enter from the opposite side.
             </p>
@@ -314,21 +314,21 @@
                 <div class="ui-title">Orders — 827A Local for Niigata<span class="x">✕</span></div>
                 <div class="ui-body">
                     <div class="ui-sec">Coupling / Uncoupling</div>
-                    <div class="ui-plan">Planned: couple with 806C at Sanjo → Stay coupled to the final stop Niigata</div>
                     <div class="ui-btn">Change uncoupling station with 806C…</div>
+                    <div class="ui-plan">Planned: couple with 806C at Sanjo → Stay coupled to the final stop Niigata</div>
                     <div class="ui-btn">Cancel coupling with 806C at Sanjo</div>
                     <div class="ui-btn">Set a coupling…</div>
                 </div>
             </div>
-            <p class="ui-mock-caption">The "Coupling / Uncoupling" section of the Orders window (sample). A planned coupling appears above the buttons as a "Planned: …" line.</p>
+            <p class="ui-mock-caption">The "Coupling / Uncoupling" section of the Orders window (sample). A planned coupling appears as a "Planned: …" line above the button that cancels it (one set by an order is marked "(set by an order)").</p>
             <table>
                 <tr><th style="width:40%;">Button</th><th>When it appears / what it does</th></tr>
                 <tr><td><strong>Set a coupling…</strong></td>
-                    <td>Always shown for a running or stopped train (not shown on lines that have no guide routes at all). Creates a new coupling. You can book it before the trains arrive (<a href="#case-recouple">change the partner / couple again at a later station</a>).</td></tr>
+                    <td>Shown for a running or stopped train (not shown for a coupled train, a train carrying another set, or on lines that have no guide routes at all). Creates a new coupling. You can book it before the trains arrive (<a href="#case-recouple">change the partner / couple again at a later station</a>).</td></tr>
                 <tr><td><strong>Couple with (train number)…</strong></td>
                     <td>When the train is <strong>stopped right next to</strong> a train it isn't scheduled to couple with <strong>on the same track</strong>. Couples them on the spot.</td></tr>
                 <tr><td><strong>Change uncoupling station with (train number)…</strong></td>
-                    <td>Re-chooses where the train uncouples from a partner it is coupled with or will couple with: here, a later station, to the final stop, or together beyond the final stop.</td></tr>
+                    <td>Re-chooses where the train uncouples from a partner it is coupled with or will couple with: here, a later station, to the final stop, or together beyond the final stop. When both trains have following services, "Stay together into the next service after (station)" is offered instead of going beyond the final stop (<a href="#yoseru">below</a>).</td></tr>
                 <tr><td><strong>Cancel coupling with (train number) at (station)</strong></td>
                     <td>Drops the planned coupling, and each train departs alone on its own timetable. To avoid mistakes, you <strong>press it a second time to confirm</strong>.</td></tr>
                 <tr><td><strong>Couple with (train number) (scheduled coupling, in the swapped order)</strong></td>
@@ -363,7 +363,7 @@
                     <div class="ui-btn armed">Cancel coupling with 806C at Sanjo (press again to confirm)</div>
                 </div>
             </div>
-            <p class="ui-mock-caption">After the first press (sample). Pressing any other button resets it.</p>
+            <p class="ui-mock-caption">After the first press (sample). Press again within 4 seconds to confirm. Pressing any other button, or waiting 4 seconds, resets it.</p>
             <p>If the same two trains are scheduled to couple again after a turnback, that coupling is cancelled too.</p>
 
             <h3 id="case-recouple">Change the partner / couple again at a later station — Set a coupling…</h3>
@@ -416,7 +416,7 @@
                 </div>
             </div>
             <p>
-                <strong>You don't choose front and rear.</strong> The train already on the track (the one arriving first) waits in front, and the later train is guided in automatically behind it.
+                <strong>You don't choose front and rear.</strong> The train already on the track (the one arriving first) waits, and the later train is guided in automatically and couples. Usually the first train ends up in front, but when the pair turns back after coupling, or a terminating train reverses to follow, the later one is in front (the confirmation bar says so).
                 To change the order, let the train you want in front pass first at an earlier station, or hold the other one.
                 You can <strong>book</strong> a coupling even while the train is still far away or the partner hasn't appeared yet.
                 Any coupling either train had planned at the same station is cancelled as a <strong>replacement</strong> when you set the new one.
@@ -476,15 +476,15 @@
                 <li>In Timetable Change, give the spare <strong>a new service</strong> (<strong>Create New Service</strong>). In the example, create an out-of-service run that takes the 2-car spare from the Benten depot to the track at Niigata where the departing train stands, arriving after that train</li>
                 <li>Select the run you created, and with <strong>"Set a coupling…"</strong> choose its final stop (Niigata) and the partner</li>
                 <li>The run ends at Niigata and faces the other way from the partner, so choose <strong>"Use (partner)'s route, stops and times ((run) reverses at Niigata and follows (partner))"</strong>. As the run's next service, a path is created that leaves Niigata on the partner's route, stops and times</li>
-                <li>Choose the uncoupling station. For example, choose "Nagaoka" to detach it at Nagaoka</li>
+                <li>Choose the uncoupling station. For example, choose "Uncouple at Nagaoka" to detach it at Nagaoka</li>
             </ol>
             <p>
                 The run enters the track on a guide signal and couples <strong>in front of the partner (on the side the partner leaves from)</strong>.
                 So if they uncouple at an intermediate station, the 2 cars left in front would block the partner; they <strong>automatically go on into a depot or siding beyond that station</strong> (if there is none, you are told that the train can't uncouple there; choose to stay coupled to the final stop instead).
                 If the run is already linked to a next service, unlink it first in Timetable Change.
-                Conversely, when <strong>the run arrives first</strong>, it stops at <strong>the end of the track it entered from</strong> and waits,
+                Only when the partner <strong>passes through this station</strong> (or continues in the same direction as a section path) can you <strong>have the run arrive first</strong> instead. Then it stops at <strong>the end of the track it entered from</strong> and waits,
                 and the partner later enters from the opposite side on a guide signal and couples behind it (coupling from opposite directions; for example, put 2 cars from the depot in first and attach them in front of the 4 cars coming from Nagaoka).
-                This can be set <strong>only when the run arrives first</strong>. If the partner arrives first, or the run has already gone to the far end of the track, the order is refused with the reason.
+                This can be set <strong>only when the run arrives first</strong>. If the partner arrives first, or the run has already gone to the far end of the track, the order is refused with the reason. If the partner is a train that turns back at this station, like 838A above, have the run arrive after it as in the steps.
                 Also, a spare that was placed <strong>as two coupled trainsets</strong> in Duty Assignment (4 cars + 2 cars, etc.) goes into service as
                 <strong>one service with both trainsets</strong> (a 6-car train) when you give it a service with <strong>"Link"</strong> in Timetable Change. On the map it appears as the front trainset's icon with a "41＋11 Spare" tag.
             </p>
@@ -492,7 +492,7 @@
             <h3 id="case-leave">Detach just one and leave it stabled</h3>
             <p>
                 <strong>"Uncouple (<em>train number</em> stays here)"</strong> separates them at the station where they are stopped and leaves one of them stabled there (the rest of that train's timetable is treated as not run). The button turns red on the first press; press it again to confirm.
-                Only <strong>the train at the front in the direction of travel</strong> can run on (if the rear one ran on, the front one left standing would block it; you can still choose the rear one when it ends or turns back at this station).
+                Only <strong>the train at the front in the direction of travel</strong> can run on (if the rear one ran on, the front one left standing would block it; you can still choose the rear one when it ends or turns back at this station). If the front train turns back at this station, it can't be the one to run on either (the one left behind would block it).
                 To let both continue on their own timetables, don't leave one stabled; use <strong>"Change uncoupling station…" → "Uncouple here (<em>station</em>)"</strong> instead.
                 The stabled trainset shows as "Spare" on the map, and you can give it a service later with "Link" in Timetable Change.
             </p>
@@ -503,7 +503,7 @@
                 <tr><td>The partner is late and the train that arrived first keeps waiting</td>
                     <td><strong>Cancel</strong> the coupling (each leaves on its own) / use <strong>Set a coupling…</strong> to move it to a later station / change the partner to another train at the same station</td></tr>
                 <tr><td>The train that should be in front looks like it will be late</td>
-                    <td>Holding the other train at an earlier station to keep the order is the surest way. Front and rear are decided by the order of arrival, so to swap them, set the coupling again with <strong>Set a coupling…</strong> after they arrive</td></tr>
+                    <td>Holding the other train at an earlier station to keep the order is the surest way. Front and rear are decided by the order of arrival and the direction they leave in, so to swap them, set the coupling again with <strong>Set a coupling…</strong> after they arrive</td></tr>
                 <tr><td>They arrived in the reverse order and stopped next to each other</td>
                     <td>Couple <strong>in the swapped order</strong> / cancel and let each leave</td></tr>
                 <tr><td>You want them to run together from a later station</td>
@@ -541,7 +541,7 @@
                 <li>If they stay coupled to the final stop, the following train also ends there. If its final station changes, the following train's <strong>next services will have no vehicle assigned</strong>
                     (you can reassign them later with "Link" in Timetable Change). If the final station is the same and only the track changes, the next service is rerouted from the new track</li>
                 <li><strong>"Stay together beyond the final stop (station)"</strong> makes the two trains one at the final stop: <strong>the train that has a following service</strong> carries the other trainset on.
-                    If both have following services, the next services of the train that will be at the rear will have no vehicle assigned ("Change uncoupling station…" doesn't offer this for a pair where both have following services).
+                    If both have following services, the next services of the train that will be at the rear will have no vehicle assigned (for a pair where both have following services, "Change uncoupling station…" doesn't offer "Stay together beyond the final stop"; instead it offers "Stay together into the next service after (station) ((train) rides on (train))" for each choice of which next service to unlink, and the unlinked train's next services will have no vehicle assigned).
                     It can't be chosen when the partner continues beyond that final stop (choose to uncouple at that station instead)</li>
                 <li>The changed path <strong>is not undone by cancelling</strong> the coupling. To undo it, use <kbd>Ctrl</kbd>+<kbd>Z</kbd> on the order itself before the trains couple</li>
             </ul>
