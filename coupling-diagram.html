@@ -257,7 +257,7 @@
                         <circle class="fig-circle" cx="195" cy="130" r="5"/>
                         <text class="fig-small" x="236" y="100">2+4</text>
                         <text class="fig-small" x="236" y="112">新潟寄り2</text>
-                        <text class="fig-small" x="150" y="182" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round">○ でつなぐ（運用連結）</text>
+                        <text class="fig-small" x="150" y="182" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round">○ でつなぐ（運用のつなぎ）</text>
                     </svg>
                     <figcaption>燕→三条・長岡→三条・三条→新潟（始発から併結した 2 本）を引き、筋の端の ○ でつなぎます（<a href="#circle-ops">○ でつなぐ</a>）。</figcaption>
                 </figure>
@@ -297,7 +297,7 @@
                 <tr><td>できない形</td><td>—</td>
                     <td>併結・解結の駅で<strong>向きを変える</strong>形（<a href="#direction">向きの決まり</a>の例外の形など）。1 本の筋は向きが 1 つなので、向きが変わる駅では筋を分ける（A）しかありません</td></tr>
             </table>
-            <p>どちらで作っても、データは同じ「併結の指定」と「運用連結」です。あとから「操作…」で直すこともできます。</p>
+            <p>どちらで作っても、データは同じ「併結の指定」と「運用のつなぎ」です。あとから「操作…」で直すこともできます。</p>
         </section>
 
         <section id="circle-ops">
@@ -308,8 +308,8 @@
             </p>
             <div class="fig-grid-cards">
                 <figure class="diagram">
-                    <svg viewBox="0 0 300 170" role="img" aria-label="○ から ○ へドラッグして運用連結する">
-                        <text class="fig-bold" x="10" y="18">① ○ → ○：運用連結</text>
+                    <svg viewBox="0 0 300 170" role="img" aria-label="○ から ○ へドラッグして運用のつなぎする">
+                        <text class="fig-bold" x="10" y="18">① ○ → ○：運用のつなぎ</text>
                         <path class="fig-grid" d="M50 45 H290 M50 115 H290"/>
                         <text class="fig-text" x="44" y="49" text-anchor="end">新潟</text>
                         <text class="fig-text" x="44" y="119" text-anchor="end">三条</text>
@@ -322,7 +322,7 @@
                         <text class="fig-small" x="100" y="138" text-anchor="middle">終着の ○</text>
                         <text class="fig-small" x="205" y="152" text-anchor="middle">次の筋の始発の ○</text>
                     </svg>
-                    <figcaption>着いた筋の<strong>終着の ○</strong> を、次に出る筋の<strong>始発の ○</strong> までドラッグします。同じ車両が続けて走るつながり（運用連結）になります。</figcaption>
+                    <figcaption>着いた筋の<strong>終着の ○</strong> を、次に出る筋の<strong>始発の ○</strong> までドラッグします。同じ車両が続けて走るつながり（運用のつなぎ）になります。</figcaption>
                 </figure>
                 <figure class="diagram">
                     <svg viewBox="0 0 300 170" role="img" aria-label="Shift を押しながら ○ から ○ へつなぎ、片方の編成だけ続ける">
@@ -373,7 +373,7 @@
                 <ul>
                     <li>○ の上で押してドラッグしたときだけ ○ の操作になります。○ の外で筋の線を掴むと時刻ずらしです（端の時刻をずらすときは、○ から少し内側の線を掴みます）</li>
                     <li>選択肢は、外を押すか <kbd>Esc</kbd> で閉じます</li>
-                    <li><kbd>Shift</kbd> なしでつなぐと、今までどおりの運用連結です（①）</li>
+                    <li><kbd>Shift</kbd> なしでつなぐと、今までどおりの運用のつなぎです（①）</li>
                 </ul>
             </div>
         </section>
@@ -382,7 +382,7 @@
             <h2>🅰️ A. 区間ごとの筋で作る（ふつうはこちら）</h2>
             <ol class="step-list coupling">
                 <li><div class="step-content"><strong>筋を 3 本引く</strong> — 燕→三条（2 両）、長岡→三条（4 両）、三条→新潟（4 両）を引きます。燕からの列車が先に着き、三条→新潟は 2 本が着いてから 120 秒以上あとに発車する時刻にします。</div></li>
-                <li><div class="step-content"><strong>長岡からの筋をつなぐ</strong> — 長岡→三条の<strong>終着の ○</strong> から、三条→新潟の<strong>始発の ○</strong> へドラッグして、ふつうに運用連結します。</div></li>
+                <li><div class="step-content"><strong>長岡からの筋をつなぐ</strong> — 長岡→三条の<strong>終着の ○</strong> から、三条→新潟の<strong>始発の ○</strong> へドラッグして、ふつうに運用をつなぎます。</div></li>
                 <li><div class="step-content"><strong>「増結する…」</strong> — 三条→新潟の筋を選び、経路欄の<strong>始発の行の「操作…」→「増結する…」</strong>で、形式（2 両）と「新潟寄りに付ける」を選びます。同じ時刻・経路の 2 両の筋ができ、始発から併結した 2 本になります。</div></li>
                 <li><div class="step-content"><strong>燕からの筋をつなぐ</strong> — 燕→三条の<strong>終着の ○</strong> から、できた 2 両の筋の<strong>始発の ○</strong> へつなぎます。</div></li>
                 <li><div class="step-content"><strong>同じ列車にする（お好みで）</strong> — 燕→三条の<strong>終着の行</strong>の「操作…」→<strong>「次の筋と同じ列車にする」</strong>を選ぶと、燕を出るときから「新潟行き」と出て、情報パネルにも続きが出ます。
@@ -668,7 +668,7 @@
                 <ul>
                     <li>選んだ筋と<strong>同じ時刻・経路・停車駅・番線</strong>の相手の筋を、選んだ形式で作り、<strong>始発から併結</strong>した状態にします。
                         相手の筋の列番は元の筋と同じです（コピー＆ペーストと同じ）</li>
-                    <li>付けた編成は、<strong>この筋から運用の最後まで</strong>ずっと付いたままになります（どこまで付けるかは聞きません）。運用の続きの筋ごとに相手の筋を作って併結し、<strong>相手の筋どうしも運用連結でつなぎます</strong>。
+                    <li>付けた編成は、<strong>この筋から運用の最後まで</strong>ずっと付いたままになります（どこまで付けるかは聞きません）。運用の続きの筋ごとに相手の筋を作って併結し、<strong>相手の筋どうしも運用のつなぎでつなぎます</strong>。
                         折り返して向きが変わっても、<strong>同じ駅名の寄り</strong>に付いたままです（往路で前なら、復路では後ろ）</li>
                     <li>前の運用から着いた筋に付けるときは、付ける編成が先に番線で待ち、着いた列車が後から入る形になります。
                         そのため付けられる寄りは着く順で決まり、合わない寄りを選ぶと理由を出して断ります</li>
@@ -690,7 +690,7 @@
                         続ける編成が出ていく側を、番線に残る編成がふさぐ形（例：奥の編成だけを先へ出す）は選べません（灰色で理由を出します）。
                         「増結する…」で途中までにするときも、残る編成が続きの筋の出口の側をふさぐ本数は選べません</li>
                     <li><strong>併結（○ を列車の上で離す）</strong>: 併結を書くのは、その駅から<strong>出る筋どうし</strong>です（終着の ○ なら、つないである次の筋）。
-                        相手が番線で終着しているなら、相手のつないである次の筋と併結します。どちらも、先に運用連結でつないでおいてください。
+                        相手が番線で終着しているなら、相手のつないである次の筋と併結します。どちらも、先に運用をつないでおいてください。
                         同じ時刻に着く・着く順が決まらないときは、「ここで併結する…」で並びを選んでください。
                         持っていった側の筋の時刻と番線は、<strong>番線にいる相手に合わせます</strong>（併結の 120 秒もあけます）。併結したまま走る先と切り離す駅は、その後の ○ のつなぎで決めます</li>
                     <li>選んだ筋の線の上に他の筋の ○ が重なっている所では、押した点に近い方（選んだ筋の線なら時刻ずらし、他の筋なら ○ の操作）になります。○ から離れた所の <kbd>Shift</kbd>＋ドラッグは今までどおり範囲選択です</li>

@@ -257,7 +257,7 @@
                 <tr id="operation">
                     <td><span class="term">運用</span></td>
                     <td><strong>1 本の列車としての仕事</strong>。終点に着いたら、折り返して次の運用に就く。</td>
-                    <td>運用どうしを「連結」でつなぐと、同じ車両が続けて担当する。</td>
+                    <td>運用どうしをつなぐと、同じ車両が続けて担当する。</td>
                 </tr>
                 <tr id="trainset">
                     <td><span class="term">編成</span></td>
@@ -274,7 +274,7 @@
                     <td><span class="term">予備車</span></td>
                     <td>運用を持たずに<strong>待機している編成</strong>。</td>
                     <td>仕業配置で最初のダイヤを「（予備）」にした車両。マップには <code>1003 予備</code> のように出る。
-                        ダイヤ変更の「連結」で運用を割り当てて、代わりの列車を出せる（<a href="dispatch.html#diagram-change">運転指令編</a>）。</td>
+                        ダイヤ変更の「別運用につなぐ」で運用を割り当てて、代わりの列車を出せる（<a href="dispatch.html#diagram-change">運転指令編</a>）。</td>
                 </tr>
                 <tr id="deadhead-depot">
                     <td><span class="term">回送／出庫・入庫</span></td>
@@ -367,7 +367,7 @@
                 <tr id="leave-stabled">
                     <td><span class="term">留め置き</span></td>
                     <td>切り離した編成などを、<strong>運用を決めずにその場に置いておく</strong>こと。</td>
-                    <td>指令の解結で切り離した編成は、その駅の番線に留め置かれる。1 本にまとめて乗せていた編成（打ち切りで併結のまま留まった・終着の先も一緒に）を切り離すとマップに「予備」と出て、ダイヤ変更の「連結」で予備車と同じように運用を割り当てられる。</td>
+                    <td>指令の解結で切り離した編成は、その駅の番線に留め置かれる。1 本にまとめて乗せていた編成（打ち切りで併結のまま留まった・終着の先も一緒に）を切り離すとマップに「予備」と出て、ダイヤ変更の「別運用につなぐ」で予備車と同じように運用を割り当てられる。</td>
                 </tr>
                 <tr id="outside-stop">
                     <td><span class="term">機外停車</span></td>
