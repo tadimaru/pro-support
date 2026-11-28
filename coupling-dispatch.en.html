@@ -574,10 +574,10 @@
 
             <details class="rule" id="orders-while-coupled">
                 <summary><span class="rule-title">Orders while coupled</span>
-                    <span class="rule-gist">Give orders to the front train. Switching a junction changes both trains together. Extra stops and skip stops aren't possible until they uncouple.</span></summary>
+                    <span class="rule-gist">Give orders to the front train. Switching a junction, and extra stops or skip stops at stations inside the section, change both trains together.</span></summary>
             <p>
                 While coupled, give orders (holds, departure delays and so on) to <strong>the train in control</strong> (for a scheduled coupling, the front train).
-                <strong>Extra stops and skip stops in the coupled section aren't possible until the trains uncouple.</strong>
+                <strong>An extra stop or skip stop given to the front train at a station inside the coupled section also applies to the rear train</strong> (cancelling and undoing apply to both). The stops at the coupling and uncoupling stations can't be changed.
                 When you <strong>switch a junction</strong> in the front train's Timetable Change, the rear train takes the same route and track, and both run on coupled (for example, arriving on track 3 instead of track 4).
                 Switches that would change the stations in the coupled section, or change the track at the uncoupling station while the rear train continues beyond it, are refused with the reason.
                 Open the rear train's Timetable Change with "Timetable Change of rear (train number) (from the uncoupling station on)" in the front train's Orders window; only the part from the uncoupling station on can be changed.
@@ -603,8 +603,8 @@
                         (the rear train doesn't depart until the front train has left). Terminate the rear train short too, or terminate at a station further on</li>
                     <li>When the front train turns back at that station, you can't terminate only the rear train there either</li>
                     <li>Even before coupling, to terminate short the train that will be in front at a station inside the coupled section (including an uncoupling station from which the rear train goes on), cancel the coupling first</li>
-                    <li>Stations inside the coupled section (from the coupling station to the uncoupling station) can't be given an extra stop or a skip stop
-                        (while coupled, uncouple first; before coupling, cancel the coupling first)</li>
+                    <li>While coupled, an extra stop or skip stop at a station inside the section applies to both trains. The coupling and uncoupling stations can't be skipped.
+                        For stations in a coupling that hasn't happened yet, cancel the coupling first</li>
                     <li>If either trainset has a train failure, both stop, and you can't uncouple them while it lasts (you can't run just one of them)</li>
                 </ul>
                 Two trains that stay coupled after being terminated short become one train (one trainset carried by the other),
