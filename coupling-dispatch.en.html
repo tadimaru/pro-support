@@ -525,7 +525,6 @@
 
         <section id="details">
             <h2>📏 Detailed Rules</h2>
-            <p>You don't normally need to open these. When something doesn't work, look for it by the heading and the one-line summary.</p>
 
             <details class="rule" id="yoseru">
                 <summary><span class="rule-title">Trains with different paths or stops — "follow"</span>
@@ -575,10 +574,13 @@
 
             <details class="rule" id="orders-while-coupled">
                 <summary><span class="rule-title">Orders while coupled</span>
-                    <span class="rule-gist">Give orders to the front train. Route changes, extra stops and skip stops aren't possible until they uncouple.</span></summary>
+                    <span class="rule-gist">Give orders to the front train. Switching a junction changes both trains together. Extra stops and skip stops aren't possible until they uncouple.</span></summary>
             <p>
                 While coupled, give orders (holds, departure delays and so on) to <strong>the train in control</strong> (for a scheduled coupling, the front train).
-                <strong>Route changes, extra stops and skip stops in the coupled section aren't possible until the trains uncouple.</strong>
+                <strong>Extra stops and skip stops in the coupled section aren't possible until the trains uncouple.</strong>
+                When you <strong>switch a junction</strong> in the front train's Timetable Change, the rear train takes the same route and track, and both run on coupled (for example, arriving on track 3 instead of track 4).
+                Switches that would change the stations in the coupled section, or change the track at the uncoupling station while the rear train continues beyond it, are refused with the reason.
+                Open the rear train's Timetable Change with "Timetable Change of rear (train number) (from the uncoupling station on)" in the front train's Orders window; only the part from the uncoupling station on can be changed.
             </p>
             <ul>
                 <li><strong>Bulk holds and bulk line-clear departure</strong> aren't applied to the rear train of a coupled pair (once the front train has them, they work for both).
