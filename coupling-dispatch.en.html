@@ -139,7 +139,7 @@
                 <tr><td>"Niigata end" / "Nagaoka end"</td>
                     <td>The order of coupled trainsets is not given as "front/rear" but by the station at that end of the line, such as "2 cars at the Niigata end + 4 cars at the Nagaoka end". Front and rear swap with the direction of travel, but the end names stay the same even after a turnback.</td></tr>
                 <tr><td>Front train / rear train</td>
-                    <td>While coupled, <strong>the front train is the one in control</strong> (the one at the head in the direction of travel). Give orders such as holds and departure delays to the front train. The rear trainset can't be selected on the map, so open its Timetable Change from the front train's Orders window with <strong>"Timetable Change of rear (train number) (from the uncoupling station on)"</strong> (terminate short, send to a siding, change the destination and so on, from the uncoupling station on).</td></tr>
+                    <td>While coupled, <strong>the front train is the one in control</strong> (the one at the head in the direction of travel). The two are handled as one train: orders such as holds and departure delays <strong>apply to both, whichever of the two you give them to</strong>. The rear trainset can't be selected on the map, so open its Timetable Change from the front train's Orders window with <strong>"Timetable Change of rear (train number) (from the uncoupling station on)"</strong> (terminate short, send to a siding, change the destination and so on, from the uncoupling station on).</td></tr>
                 <tr><td>Guide signal</td>
                     <td>An indication that lets a later train onto a track where a train is already stopped. The signal stays red, <strong>a pale orange light comes on at its upper right</strong>, and the train creeps in at <strong>15 km/h or less</strong> and stops right behind the first train.</td></tr>
                 <tr><td>120 s for coupling, 60 s for uncoupling</td>
@@ -574,17 +574,23 @@
 
             <details class="rule" id="orders-while-coupled">
                 <summary><span class="rule-title">Orders while coupled</span>
-                    <span class="rule-gist">Give orders to the front train. Switching a junction, and extra stops or skip stops at stations inside the section, change both trains together.</span></summary>
+                    <span class="rule-gist">The two are one train. An order given to either applies to both, and one undo puts both back.</span></summary>
             <p>
-                While coupled, give orders (holds, departure delays and so on) to <strong>the train in control</strong> (for a scheduled coupling, the front train).
-                <strong>An extra stop or skip stop given to the front train at a station inside the coupled section also applies to the rear train</strong> (cancelling and undoing apply to both). The stops at the coupling and uncoupling stations can't be changed.
-                When you <strong>switch a junction</strong> in the front train's Timetable Change, the rear train takes the same route and track, and both run on coupled (for example, arriving on track 3 instead of track 4).
-                Switches that would change the stations in the coupled section, or change the track at the uncoupling station while the rear train continues beyond it, are refused with the reason.
-                Open the rear train's Timetable Change with "Timetable Change of rear (train number) (from the uncoupling station on)" in the front train's Orders window; only the part from the uncoupling station on can be changed.
+                While coupled, orders (holds, departure delays, line-clear departure, extra stops, skip stops, switching a junction, dwell time) given to either the front or the rear train
+                <strong>apply to both as orders to the front train, which is in control</strong>. However, an order (hold or departure delay) for a station or departure that only the rear train
+                passes after the uncoupling station stays with the rear train and takes effect after uncoupling.
             </p>
             <ul>
+                <li>When you <strong>switch a junction</strong> in the front train's Timetable Change, the rear train takes the same route and track (for example, arriving on track 3 instead of track 4).
+                    If the track at the uncoupling station changes and the rear train continues beyond it, the rear train's route after uncoupling is redrawn from the new track to its original destination.
+                    If the switch changes the stations in the coupled section, the rear train is matched to the front train's new route and <strong>runs coupled to the new terminal, where they stay coupled</strong></li>
+                <li><strong>Changing the destination and sending to a siding</strong> work the same way: both go to the new destination and stay coupled at the terminal (the rear train's next service is left with no vehicle assigned)</li>
+                <li><strong>Extra stops and skip stops</strong> at stations inside the section apply to both trains (releasing them does too). If you <strong>skip the uncoupling station</strong>,
+                    the uncoupling station is first moved to the next station where both trains stop (refused if the two routes split before that). The coupling station can't be skipped</li>
+                <li>Even for a scheduled coupling that hasn't happened yet, an extra stop or skip stop at a station inside the section also applies to the partner train (skipping the coupling or uncoupling station is refused)</li>
+                <li>An order that changed both trains is <strong>put back for both with one undo</strong></li>
                 <li><strong>Bulk holds and bulk line-clear departure</strong> aren't applied to the rear train of a coupled pair (once the front train has them, they work for both).
-                    When the trains uncouple, the rear train starts running on its own timetable without a hold (except a hold at a specified station) or line-clear departure</li>
+                    A hold or line-clear departure given to the train that becomes the rear before coupling moves to the front train when they couple. When they uncouple, line-clear departure and a bulk hold on the pair stay on the rear train too</li>
                 <li>If you gave the train that will become the rear one a <strong>departure delay</strong> before coupling (at the coupling station, or a station after it before the uncoupling station),
                     the delay is <strong>carried over to the front train</strong> when they couple, and they leave at the later of the two departure times (this is also shown in the log).
                     After that, release it as the front train's delay. A delay at the uncoupling station stays with each train</li>
@@ -592,19 +598,20 @@
             </details>
 
             <details class="rule" id="truncate">
-                <summary><span class="rule-title">Terminating short, extra stops and failures for coupled trains</span>
-                    <span class="rule-gist">The two are handled as one train. Terminating one keeps the partner there too, and they can't uncouple during a failure.</span></summary>
+                <summary><span class="rule-title">Terminating short, linking and failures for coupled trains</span>
+                    <span class="rule-gist">The two are handled as one train. Terminating one keeps the partner there too, linking moves both trainsets, and they can't uncouple during a failure.</span></summary>
             <div class="callout">
                 <strong>A coupled train is handled as one train.</strong>
                 <ul>
-                    <li>Terminating it short also terminates its partner at the same station, and they stay there coupled</li>
-                    <li>If you terminate at the scheduled <strong>uncoupling station</strong>, they uncouple there as planned</li>
-                    <li>While the rear train goes on in the same direction from that station, <strong>you can't terminate only the front train</strong>
-                        (the rear train doesn't depart until the front train has left). Terminate the rear train short too, or terminate at a station further on</li>
-                    <li>When the front train turns back at that station, you can't terminate only the rear train there either</li>
-                    <li>Even before coupling, to terminate short the train that will be in front at a station inside the coupled section (including an uncoupling station from which the rear train goes on), cancel the coupling first</li>
-                    <li>While coupled, an extra stop or skip stop at a station inside the section applies to both trains. The coupling and uncoupling stations can't be skipped.
-                        For stations in a coupling that hasn't happened yet, cancel the coupling first</li>
+                    <li>Terminating it short also terminates its partner at the same station, and they stay there coupled. This also applies at the uncoupling station when the partner would go on beyond it
+                        or the front train would turn back there: both stay there (the partner's remaining section or the turnback service is left with no vehicle assigned)</li>
+                    <li>If terminating at the uncoupling station doesn't block the partner (for example, the partner turns back and leaves from there), they uncouple there as planned</li>
+                    <li>For a coupling that hasn't happened yet, terminating the train that will be in front inside the coupled section <strong>cancels that coupling first</strong> and then terminates it (undo puts both back)</li>
+                    <li>Creating a <strong>new service in the opposite direction</strong> from the front train's terminal also carries the rear train that would otherwise stay there, so the new service takes both trainsets</li>
+                    <li><strong>Linking</strong> the front train of a "stay coupled beyond the terminal" pair to another service detaches the rear train's next service (no vehicle assigned) and moves both trainsets to the new service</li>
+                    <li>A carried trainset, or the rear train of a pair that stays coupled, takes no service of its own. Use "Open (train number)" in its window to open the front train's Timetable Change and add it there
+                        (a "Link" given from the rear train is added as the front train's next service)</li>
+                    <li>After they have already uncoupled, while the rear train is waiting for the front train to leave, you can't terminate only the front train there (the rear train couldn't leave)</li>
                     <li>If either trainset has a train failure, both stop, and you can't uncouple them while it lasts (you can't run just one of them)</li>
                 </ul>
                 Two trains that stay coupled after being terminated short become one train (one trainset carried by the other),
