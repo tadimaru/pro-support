@@ -611,7 +611,8 @@
                     <li><strong>Linking</strong> the front train of a "stay coupled beyond the terminal" pair to another service detaches the rear train's next service (no vehicle assigned) and moves both trainsets to the new service</li>
                     <li>A carried trainset, or the rear train of a pair that stays coupled, takes no service of its own. Use "Open (train number)" in its window to open the front train's Timetable Change and add it there
                         (a "Link" given from the rear train is added as the front train's next service)</li>
-                    <li>After they have already uncoupled, while the rear train is waiting for the front train to leave, you can't terminate only the front train there (the rear train couldn't leave)</li>
+                    <li>Once uncoupled, the two are separate trains. Terminating one short or changing its destination is not refused even if the other can then no longer leave that station.
+                        The log shows "⚠ As things stand, train … can't leave this station", so move it with Link, Terminate short and so on</li>
                     <li>If either trainset has a train failure, both stop, and you can't uncouple them while it lasts (you can't run just one of them)</li>
                 </ul>
                 Two trains that stay coupled after being terminated short become one train (one trainset carried by the other),
