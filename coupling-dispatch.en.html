@@ -95,7 +95,7 @@
                 How to build a timetable with coupling and uncoupling is covered in <a href="coupling-diagram.en.html">Coupling — Timetable Builder</a>.
             </p>
             <div class="callout tip">
-                The examples on this page use the line from the DLC "Niigata Chiho Railway". Right now it is the only official line where you can couple and uncouple trains.
+                The examples on this page use the line from the DLC "Niigata Chiho Railway". Right now it is the only official line where a later train can be brought onto an occupied track on a guide signal to couple (on other lines you can only couple two trains that both start at the same station, from their origin).
                 To couple, the line needs to be set up so that the later train can be brought onto the track on a <strong><a href="glossary.en.html#guide-signal">guide signal</a></strong> (on your own maps, this can't be set up in the current version yet; an update <strong>in or after January 2027</strong> is planned to let you set it up in the Map Editor too, though this may change with development. Then, even without the DLC, you will be able to play coupling on your own maps and on Workshop maps).
             </div>
             <h3 id="example">The example on this page</h3>
@@ -584,7 +584,7 @@
                 <li>When you <strong>switch a junction</strong> in the front train's Timetable Change, the rear train takes the same route and track (for example, arriving on track 3 instead of track 4).
                     If the track at the uncoupling station changes and the rear train continues beyond it, the rear train's route after uncoupling is redrawn from the new track to its original destination.
                     If the switch changes the stations in the coupled section, the rear train is matched to the front train's new route and <strong>runs coupled to the new terminal, where they stay coupled</strong></li>
-                <li><strong>Changing the destination and sending to a siding</strong> work the same way: both go to the new destination and stay coupled at the terminal (the rear train's next service is left with no vehicle assigned). For a pair that arrives coupled at its terminal and goes on together, extending the destination from the terminal row takes both trains to the new destination (the same applies when you give it from the rear train's terminal row). However, if the pair <strong>hasn't coupled yet</strong>, extending from the terminal extends only that train, and the two uncouple at the original terminal (shown in the log). To extend both, undo that change and change the destination again after they have coupled</li>
+                <li><strong>Changing the destination and sending to a siding</strong> work the same way: both go to the new destination and stay coupled at the terminal (the rear train's next service is left with no vehicle assigned). For a pair that arrives coupled at its terminal and goes on together, extending the destination from the terminal row takes both trains to the new destination (the same applies when you give it from the rear train's terminal row). However, if the pair <strong>hasn't coupled yet</strong>, extending from the terminal extends only that train, and the two uncouple at the original terminal (shown in the log; this can't be done from the train that will be at the rear, so change it from the front train). To extend both, undo that change and change the destination again after they have coupled</li>
                 <li><strong>Extra stops and skip stops</strong> at stations inside the section apply to both trains (releasing them does too). If you <strong>skip the uncoupling station</strong>,
                     the uncoupling station is first moved to the next station where both trains stop (refused if the two routes split before that). The coupling station can't be skipped</li>
                 <li>Even for a scheduled coupling that hasn't happened yet, an extra stop or skip stop at a station inside the section also applies to the partner train (skipping the coupling or uncoupling station is refused)</li>
@@ -619,7 +619,7 @@
                     <li>If either trainset has a train failure, both stop, and you can't uncouple them while it lasts (you can't run just one of them)</li>
                 </ul>
                 Two trains that stay coupled after being terminated short become one train (one trainset carried by the other),
-                and the train info panel shows that trainset as <strong>"Carrying trainset"</strong>. If you separate it with "Uncouple: leave trainset <em>number</em> (originally train <em>number</em>) here",
+                and the train info panel shows that trainset as <strong>"Carrying trainset"</strong>. If you separate it with "Uncouple (trainset <em>number</em> (originally train <em>number</em>) stays here)",
                 it shows as "Spare" on the map, and you can later give it a service with "Link" in Timetable Change, the same as a spare.
             </div>
             </details>
