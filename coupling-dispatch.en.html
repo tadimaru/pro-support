@@ -614,9 +614,13 @@
                     <li>For a "stay coupled beyond the terminal" pair, <strong>linking either train</strong> to another service (whether before they couple or after they have become one train at the terminal) detaches the other train's next service (no vehicle assigned) and moves both trainsets to the new service</li>
                     <li>A carried trainset, or the rear train of a pair that stays coupled, takes no service of its own. Use "Open (train number)" in its window to open the front train's Timetable Change and add it there
                         (a "Link" given from the rear train is added as the front train's next service)</li>
-                    <li>If you link a pair that stays coupled after being terminated short <strong>before it arrives</strong> to two services that are planned to couple with each other (the list of services to link shows them as one row, such as "742A+704A"),
+                    <li>If you link a pair that stays coupled after being terminated short to two services that are planned to couple with each other (the list of services to link shows them as one row, such as "742A+704A"),
                         the trainsets are not combined into one train: <strong>each trainset takes its own service</strong>. Which trainset takes which service follows their order on the track (if they turn back, the trainset that arrived at the rear takes the front service),
-                        and the uncoupling further on happens as in the timetable. If you link after they have arrived and become one train, both trainsets are carried on one of the services</li>
+                        and the uncoupling further on happens as in the timetable. This is the same whether you link before they arrive, after they have arrived and become one train, or after unlinking and linking again</li>
+                    <li>When a train carrying another trainset reaches its terminal and its next service is <strong>planned to start coupled with a partner that has no trainset assigned yet</strong>,
+                        the carried trainset is uncoupled automatically on arrival, and the two trainsets are put into the next service and the partner's service according to their order on the track. They depart coupled as planned and uncouple further on as in the timetable.
+                        The log tells you when this happens (after that, the Link that made the carried form can no longer be undone).
+                        If the trainset cannot be linked to the partner's service, it is not uncoupled and moves on to the next service carried as before (the log tells you this too)</li>
                     <li>Once uncoupled, the two are separate trains. Terminating one short or changing its destination is not refused even if the other can then no longer leave that station.
                         The log shows "⚠ As things stand, train … can't leave this station", so move it with Link, Terminate short and so on</li>
                     <li>If either trainset has a train failure, both stop, and you can't uncouple them while it lasts (you can't run just one of them)</li>
