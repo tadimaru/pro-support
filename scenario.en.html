@@ -228,6 +228,9 @@
                 Trains running <a href="coupling-diagram.en.html">coupled</a> count as <strong>two trains</strong> for objectives.
                 Each train's delay is measured against its own timetable (if both are 5 minutes late, the maximum delay is 5 minutes and the total delay is 10 minutes),
                 and departures, arrivals, and stops outside station also count both trains.
+                The same applies when a dispatch command runs two trainsets as one train (one trainset carried by the other): departures, arrivals, and stops outside station count two.
+                Only the "depart coupled" objective counts <strong>one coupled pair as one</strong>.
+                For departure intervals, the two coupled trains leave together, so they count as a single departure.
             </p>
             <p>
                 For objectives "rated at the end," <strong>the current value updates live</strong> while you play,
