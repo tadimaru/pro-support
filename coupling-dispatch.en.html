@@ -213,7 +213,7 @@
                         <text class="fig-small" x="10" y="122">← Niigata side</text>
                         <text class="fig-small" x="290" y="122" text-anchor="end">Nagaoka side →</text>
                     </svg>
-                    <figcaption>The Niigata-side end is blocked by the front of the first train. A train coming <strong>from the opposite side (the Niigata side)</strong> can't get in. (If you set it up before the first train arrives so that it turns around and couples, it waits at the end it came in from, so a train can enter from the opposite side. See <a href="#case-spare">coupling from opposite directions</a>.)</figcaption>
+                    <figcaption>The Niigata-side end is blocked by the front of the first train. A train coming <strong>from the opposite side (the Niigata side)</strong> can't get in. (If you set it up before the first train arrives so that it turns around and couples, it waits at the end it came in from, so a train can enter from the opposite side. See <a href="#case-reverse">coupling from opposite directions</a>.)</figcaption>
                 </figure>
             </div>
             <figure class="diagram">
@@ -259,7 +259,7 @@
             <p>
                 The other exception is when <strong>a terminating train for which a coupling is set in advance</strong> (by an order, or in the Timetable Builder; for example, a run out of a depot) arrives first.
                 It stops at <strong>the end of the track it entered from</strong> and waits, so the far side stays free and the partner can enter <strong>from the opposite side</strong> on a guide signal and couple behind it
-                (<a href="#case-spare">coupling from opposite directions</a>). Once it has gone to the far end without such a coupling set, a train can't enter from the opposite side.
+                (<a href="#case-reverse">coupling from opposite directions</a>). Once it has gone to the far end without such a coupling set, a train can't enter from the opposite side.
             </p>
             <p>
                 In the Timetable Builder, choosing a formation order that breaks this rule is refused, with the reason, and the timetable check warns about it too (for example, "the formation order at … doesn't match the arrival order").
@@ -482,7 +482,7 @@
                 The run enters the track on a guide signal and couples <strong>in front of the partner (on the side the partner leaves from)</strong>.
                 So if they uncouple at an intermediate station, the 2 cars left in front would block the partner; they <strong>automatically go on into a depot or siding beyond that station</strong> (if there is none, you are told that the train can't uncouple there; choose to stay coupled to the final stop instead).
                 If the run is already linked to a next service, unlink it first in Timetable Change.
-                Only when the partner <strong>passes through this station</strong> (or continues in the same direction as a section path) can you <strong>have the run arrive first</strong> instead. Then it stops at <strong>the end of the track it entered from</strong> and waits,
+                <span id="case-reverse"></span>Only when the partner <strong>passes through this station</strong> (or continues in the same direction as a section path) can you <strong>have the run arrive first</strong> instead. Then it stops at <strong>the end of the track it entered from</strong> and waits,
                 and the partner later enters from the opposite side on a guide signal and couples behind it (coupling from opposite directions; for example, put 2 cars from the depot in first and attach them in front of the 4 cars coming from Nagaoka).
                 This can be set <strong>only when the run arrives first</strong>. If the partner arrives first, or the run has already gone to the far end of the track, the order is refused with the reason. If the partner is a train that turns back at this station, like 838A above, have the run arrive after it as in the steps.
                 Also, a spare that was placed <strong>as two coupled trainsets</strong> in Duty Assignment (4 cars + 2 cars, etc.) goes into service as
