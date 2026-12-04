@@ -50,25 +50,39 @@
             <li><a href="#play">🚄 Playing Subscribed Maps</a></li>
             <li><a href="#author-update">⚠️ When an Author Updates a Map</a></li>
             <li><a href="#publish">📤 Publishing Your Map</a></li>
+            <li><a href="#guideline">📜 Publishing Guidelines</a></li>
             <li><a href="#tags">🏷️ Tags</a></li>
             <li><a href="#validation">✅ Pre-publish Check</a></li>
             <li><a href="#update">🔁 Updating or Removing an Item</a></li>
-            <li><a href="#report">⭐ Rating, Comments, and Reports</a></li>
-            <li><a href="#guideline">📜 Publishing Guidelines</a></li>
             <li><a href="#faq">❓ Troubleshooting</a></li>
             <li><a href="#related">📚 Related Guides</a></li>
         </ul>
         <div class="section-title">How to Play</div>
+        <div class="group-label">Start Here</div>
         <ul>
             <li><a href="help.en.html">Getting Started</a></li>
+            <li><a href="lines.en.html">Line Overview</a></li>
+            <li><a href="glossary.en.html">Glossary</a></li>
+        </ul>
+        <div class="group-label">Play</div>
+        <ul>
             <li><a href="dispatch.en.html">Dispatching</a></li>
             <li><a href="scenario.en.html">Scenario Mode</a></li>
+            <li><a href="coop.en.html">Co-op</a></li>
+        </ul>
+        <div class="group-label">Coupling &amp; Uncoupling</div>
+        <ul>
+            <li><a href="coupling-dispatch.en.html">Coupling — Dispatching</a></li>
+            <li><a href="coupling-diagram.en.html">Coupling — Timetable Builder</a></li>
+        </ul>
+        <div class="group-label">Create &amp; Share</div>
+        <ul>
             <li><a href="diagram-edit.en.html">Timetable Builder</a></li>
             <li><a href="map-editor.en.html">Map Editor</a></li>
-            <li><a href="map-editor-advanced.en.html">Map Editor: Advanced</a></li>
+            <li><a href="map-editor-advanced.en.html">Map Editor: Advanced 1 — Track Layout</a></li>
+            <li><a href="map-editor-interlocking.en.html">Map Editor: Advanced 2 — Levers, Routes &amp; Signals</a></li>
+            <li><a href="map-lint.en.html">To-Do List and Fixes</a></li>
             <li><a class="active" href="workshop.en.html">Workshop</a></li>
-            <li><a href="coop.en.html">Co-op</a></li>
-            <li><a href="glossary.en.html">Glossary</a></li>
         </ul>
         <div class="nav-home"><a href="index.en.html">🏠 Back to Help Center</a></div>
     </nav>
@@ -86,6 +100,7 @@
                 <li><strong>Find and subscribe</strong> — Find published maps from within the game; when you subscribe, they download automatically.</li>
                 <li><strong>Play</strong> — Subscribed maps appear in line selection, where you can play them in Sandbox or make your own timetables.</li>
                 <li><strong>Publish</strong> — Publish a map you made, together with the timetables made on it.</li>
+                <li><strong>Use in co-op play</strong> — Once published, your own map can also be used in co-op rooms (<a href="coop.en.html#maps">Co-op Play</a>).</li>
             </ul>
             <div class="callout">
                 <strong>Where do I start?</strong>
@@ -118,7 +133,7 @@
             <h3>Tabs and Sorting</h3>
             <ul>
                 <li><strong>All Items</strong> — Published maps. You can use search, tag filters, and sorting.</li>
-                <li><strong>My Items</strong> — Maps you have published.</li>
+                <li><strong>My Items</strong> — Maps you have published. Tag filters work here, but search terms and sorting don't.</li>
             </ul>
             <table>
                 <tr><th>Sort</th><th>Order</th></tr>
@@ -130,7 +145,7 @@
 
             <h3>Filtering by Tag</h3>
             <p>
-                Open <strong>"Tags ▼"</strong>, choose tags, and press <strong>"Search"</strong>.
+                Open <strong>"Tags: All ▼"</strong>, choose tags (the button then shows "Tags: n ▼"), and press <strong>"Search"</strong>.
                 Choosing several tags within the same category finds maps that <strong>match any of them</strong>;
                 choosing across different categories finds maps that <strong>match all of them</strong>.
                 The list of tags is in <a href="#tags">Tags</a>.
@@ -140,6 +155,17 @@
             <ul>
                 <li><strong>"Unsubscribe"</strong> — Cancels your subscription. The map also disappears from the line selection list.</li>
                 <li><strong>"Page"</strong> — Opens the map's Steam page. Rate, comment on, or report it there.</li>
+            </ul>
+            <p>When there are many results, use <strong>◀ ▶</strong> at the bottom to turn pages.</p>
+
+            <h3 id="report">⭐ Rating, Comments, and Reports</h3>
+            <p>
+                Rating, comments, and reports use Steam's system. Do them on the Steam page opened with a map's <strong>"Page"</strong>.
+            </p>
+            <ul>
+                <li><strong>Rating</strong> — Rating maps you liked is reflected in the "Popular" and "Trending" sort orders.</li>
+                <li><strong>Comments</strong> — Share your impressions and anything you noticed with the author.</li>
+                <li><strong>Reports</strong> — If you find content that violates the guidelines, you can report it.</li>
             </ul>
         </section>
 
@@ -201,7 +227,7 @@
                 <li>Write a <strong>description</strong>. The <strong>line name</strong> is used as the title as is (to change it, use "Line Settings...").</li>
                 <li>Under <strong>"Timetables to publish with it"</strong>, check the timetables you want to publish.</li>
                 <li>Choose <strong>tags</strong> (<a href="#tags">Tags</a>).</li>
-                <li>Read the <strong>publishing guidelines</strong> and check "I agree to the guidelines above" (<a href="#guideline">Publishing Guidelines</a>).</li>
+                <li>Read the publishing guidelines under <strong>"Publishing Rules"</strong> and check "I agree to the guidelines above" (<a href="#guideline">Publishing Guidelines</a>).</li>
                 <li>Press <strong>"Save and check → Publish"</strong>. The map is saved and the <a href="#validation">pre-publish check</a> runs.</li>
                 <li>When the upload finishes, <strong>"Published"</strong> appears. You can view the Steam page with "Open Workshop page".</li>
             </ol>
@@ -229,6 +255,20 @@
                 The <strong>thumbnail</strong> is captured automatically each time you save the map. You don't need to prepare one.
                 Like the official lines, it shows the whole line as it looks on the play screen (with station names, signals, and levers).
                 Maps saved in an earlier version are recaptured in this look the next time you save them (the Workshop thumbnail is updated when you publish again).
+            </div>
+        </section>
+
+        <section id="guideline">
+            <h2>📜 Publishing Guidelines</h2>
+            <p>When publishing, you must agree to the following.</p>
+            <ul>
+                <li>You may only publish <strong>maps and timetables you made yourself</strong>.</li>
+                <li>When publishing, take great care <strong>not to infringe the rights to others' copyrighted works (train icons, etc.)</strong>.</li>
+                <li>We accept no responsibility whatsoever for any damage arising from published content.</li>
+            </ul>
+            <div class="callout warn">
+                The developer does not review or support the content of published maps and timetables.
+                The developer accepts no responsibility for any trouble arising from maps you publish or subscribe to.
             </div>
         </section>
 
@@ -269,7 +309,7 @@
                 <tr>
                     <td><strong>Warning</strong></td>
                     <td>You can publish with <strong>"Publish anyway"</strong></td>
-                    <td>To-do items remain / a timetable points to stations or tracks not in the map ([Needs repair] on players' screens) / the description is empty</td>
+                    <td>To-do items remain / a timetable points to stations or tracks not in the map ([Needs repair] on players' screens) / a timetable passes switches in a direction with no route / a previously published timetable was unchecked / the description is empty</td>
                 </tr>
             </table>
             <div class="callout tip">
@@ -294,35 +334,14 @@
             <h3>Removing</h3>
             <p>
                 To remove an item, delete it from its Steam page.
-                You can open the page with "Open Workshop page" on the publishing screen, or with "Page" in the Workshop browser.
+                You can open the page with "Open Workshop page" on the publishing screen, or with "Page" on the "Browse Maps on Steam Workshop" screen.
             </p>
-        </section>
-
-        <section id="report">
-            <h2>⭐ Rating, Comments, and Reports</h2>
             <p>
-                Rating, comments, and reports use Steam's system.
-                Press a map's <strong>"Page"</strong> in the Workshop browser to open that map's Steam page.
+                To publish a removed map again, just run "Publish to Workshop..." again.
+                If "The Workshop item to update was not found" appears, press <strong>"Publish again as a new item"</strong>.
+                It is published as a separate, new item (players who subscribed before won't receive it).
+                The same applies when publishing a map that was published from another Steam account.
             </p>
-            <ul>
-                <li><strong>Rating</strong> — Rating maps you liked is reflected in the "Popular" and "Trending" sort orders.</li>
-                <li><strong>Comments</strong> — Share your impressions and anything you noticed with the author.</li>
-                <li><strong>Reports</strong> — If you find content that violates the guidelines, you can report it.</li>
-            </ul>
-        </section>
-
-        <section id="guideline">
-            <h2>📜 Publishing Guidelines</h2>
-            <p>When publishing, you must agree to the following.</p>
-            <ul>
-                <li>You may only publish <strong>maps and timetables you made yourself</strong>.</li>
-                <li>When publishing, take great care <strong>not to infringe the rights to others' copyrighted works (train icons, etc.)</strong>.</li>
-                <li>We accept no responsibility whatsoever for any damage arising from published content.</li>
-            </ul>
-            <div class="callout warn">
-                The developer does not review or support the content of published maps and timetables.
-                The developer accepts no responsibility for any trouble arising from maps you publish or subscribe to.
-            </div>
         </section>
 
         <section id="faq">
@@ -340,7 +359,7 @@
                 </tr>
                 <tr>
                     <td>A subscribed map doesn't appear in line selection</td>
-                    <td>Check in the Workshop browser that it shows "Subscribed (downloaded)", then close the browser and reopen line selection.
+                    <td>Check on the "Browse Maps on Steam Workshop" screen that it shows "Subscribed (downloaded)", then close that screen and reopen line selection.
                         Maps you published yourself don't appear as [Workshop] even if you subscribe (use your own map instead).</td>
                 </tr>
                 <tr>

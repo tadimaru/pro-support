@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Glossary | Railway Dispatcher Pro</title>
-    <meta name="description" content="Railway terms used in the game: track circuits, levers, locking, holds, duties and more.">
+    <meta name="description" content="Railway terms used in the game: track circuits, blocks, levers, locking, holds, duties, coupling and more.">
     <link rel="alternate" hreflang="ja" href="https://tadimaru.github.io/pro-support/glossary.html">
     <link rel="alternate" hreflang="en" href="https://tadimaru.github.io/pro-support/glossary.en.html">
     <link rel="alternate" hreflang="x-default" href="https://tadimaru.github.io/pro-support/glossary.en.html">
@@ -52,16 +52,31 @@
             <li><a href="#operation-terms">📣 Orders and Rescheduling</a></li>
         </ul>
         <div class="section-title">How to Play</div>
+        <div class="group-label">Start Here</div>
         <ul>
             <li><a href="help.en.html">Getting Started</a></li>
+            <li><a href="lines.en.html">Line Overview</a></li>
+            <li><a class="active" href="glossary.en.html">Glossary</a></li>
+        </ul>
+        <div class="group-label">Play</div>
+        <ul>
             <li><a href="dispatch.en.html">Dispatching</a></li>
             <li><a href="scenario.en.html">Scenario Mode</a></li>
+            <li><a href="coop.en.html">Co-op</a></li>
+        </ul>
+        <div class="group-label">Coupling &amp; Uncoupling</div>
+        <ul>
+            <li><a href="coupling-dispatch.en.html">Coupling — Dispatching</a></li>
+            <li><a href="coupling-diagram.en.html">Coupling — Timetable Builder</a></li>
+        </ul>
+        <div class="group-label">Create &amp; Share</div>
+        <ul>
             <li><a href="diagram-edit.en.html">Timetable Builder</a></li>
             <li><a href="map-editor.en.html">Map Editor</a></li>
-            <li><a href="map-editor-advanced.en.html">Map Editor: Advanced</a></li>
+            <li><a href="map-editor-advanced.en.html">Map Editor: Advanced 1 — Track Layout</a></li>
+            <li><a href="map-editor-interlocking.en.html">Map Editor: Advanced 2 — Levers, Routes &amp; Signals</a></li>
+            <li><a href="map-lint.en.html">To-Do List and Fixes</a></li>
             <li><a href="workshop.en.html">Workshop</a></li>
-            <li><a href="coop.en.html">Co-op</a></li>
-            <li><a class="active" href="glossary.en.html">Glossary</a></li>
         </ul>
         <div class="nav-home"><a href="index.en.html">🏠 Back to Help Center</a></div>
     </nav>
@@ -110,6 +125,43 @@
                         <strong>Red = stop / orange = restricted / yellow = caution / yellow-green = reduced speed / light blue = proceed</strong>.
                         On ATC (cab signal) lines there are only two: <strong>red = stop / green = proceed</strong>.</td>
                 </tr>
+                <tr id="aspect">
+                    <td><span class="term">Aspect</span></td>
+                    <td><strong>The color a signal is showing, and what it means</strong>.</td>
+                    <td>Stop (R), restricted (YY), caution (Y), reduced speed (YG), proceed (G). For the colors, see <a href="help.en.html#screen">Getting Started</a>.</td>
+                </tr>
+                <tr id="block">
+                    <td><span class="term">Block / Block signal</span></td>
+                    <td>A system that divides the line into sections and <strong>lets only one train into each section</strong>. A block signal stands at the entrance to each section.</td>
+                    <td>Block signals between stations have no levers and change automatically depending on whether the section ahead is clear.
+                        You can hide them with the "Block signals" setting. They are not shown on ATC lines.</td>
+                </tr>
+                <tr id="track-number">
+                    <td><span class="term">Track number / Direction</span></td>
+                    <td>The number of a track at a station (Track 1, Track 2…), and <strong>where a train is heading, named after a station</strong> ("toward …").</td>
+                    <td>The game uses <strong>directions</strong> rather than "up/down". Which track serves which direction is set for each line
+                        (<a href="lines.en.html#track-direction">Line Overview</a>).</td>
+                </tr>
+                <tr id="single-track">
+                    <td><span class="term">Single track / Passing</span></td>
+                    <td>A section where <strong>trains in both directions share one track</strong>. Opposing trains pass each other at stations with two tracks.</td>
+                    <td>Because a train waits for the opposing train at the passing station, a delay to one easily spreads to the other.</td>
+                </tr>
+                <tr id="home-starting-signal">
+                    <td><span class="term">Home signal / Starting signal</span></td>
+                    <td>A <strong>home</strong> signal stands just before a station; a <strong>starting</strong> signal stands where trains leave it.</td>
+                    <td>Signals belonging to the routes you set with levers. Unlike block signals, they cannot be hidden in Settings and are always shown. Where signals for different routes are stacked at one spot, the aspect of the route that is set comes to the front (<a href="help.en.html#screen">Getting Started</a>).</td>
+                </tr>
+                <tr id="crossover">
+                    <td><span class="term">Crossover</span></td>
+                    <td>A <strong>short track joining two parallel tracks at an angle</strong>.</td>
+                    <td>The two switches at either end of a single crossover <strong>move together</strong> (<a href="dispatch.en.html#station-control">Dispatching</a>).</td>
+                </tr>
+                <tr id="headshunt">
+                    <td><span class="term">Headshunt</span></td>
+                    <td>A <strong>dead-end track a train pulls into for a while</strong> to turn back or shunt.</td>
+                    <td>In the Timetable Change window, the "└Headshunt" button makes it the destination; once in, the train can be sent out the other way as a new service (<a href="dispatch.en.html#diagram-change">Dispatching</a>).</td>
+                </tr>
                 <tr id="shunting-signal">
                     <td><span class="term">Shunting signal</span></td>
                     <td>A signal used <strong>only for shunting (moves that aren't revenue service)</strong> in depots and headshunts.</td>
@@ -119,6 +171,11 @@
                     <td><span class="term">CTC</span></td>
                     <td>Centralized Traffic Control. <strong>A system for watching and running a whole line from one place</strong>.</td>
                     <td>The game's main screen itself. You look down on the whole line from the dispatch center.</td>
+                </tr>
+                <tr id="atc">
+                    <td><span class="term">ATC</span></td>
+                    <td>Automatic train control that <strong>gives speeds through cab signals</strong>.</td>
+                    <td>Used on the Japan Sea Shinkansen. Signals on the map show only <strong>red = stop / green = proceed</strong>, and block signals between stations are not shown (<a href="lines.en.html#japan-sea">Line Overview</a>).</td>
                 </tr>
             </table>
         </section>
@@ -163,18 +220,21 @@
                     <td><span class="term">Sequence control</span></td>
                     <td>Settling contention for conflicting routes by <strong>the order in the planned timetable</strong>,
                         instead of first come, first served (= <strong>first-come control</strong>).</td>
-                    <td>On the Sendai Regional Railway: <strong>6 routes, the starting routes at Fukushidai-mae (12H, 13H, 15I, 16I) and
-                        the home routes that conflict with them (11F, 11G)</strong>.
-                        On the Uchibo Electric Railway: <strong>the starting routes from the turnback and passing platforms at Dentetsu-Kamatori, Ichihara, Dentetsu-Anegasaki and Dentetsu-Kisarazu,
-                        plus their conflicting routes, 18 in total</strong>
-                        (details in the <a href="dispatch.en.html">Dispatching</a>).
-                        Not used on the Yokohama New Urban Railway. The planned order is kept even when trains are late.
+                    <td>Applied only to selected routes at stations with overtaking, passing or merging
+                        (which stations on which line: see <a href="dispatch.en.html#auto-manual">Dispatching</a>).
+                        The planned order is kept even when trains are late.
                         <strong>Trains that are held, terminated short, cancelled or stopped by a train failure or similar incident, and trains that can no longer reach the route because of an obstruction, are taken out of the order</strong>.</td>
                 </tr>
                 <tr id="overrun">
                     <td><span class="term">Overlap</span></td>
                     <td><strong>Space kept clear beyond the stopping point in case a train overruns it</strong>.</td>
                     <td>If another train is in it, the route can't be set.</td>
+                </tr>
+                <tr id="guide-signal">
+                    <td><span class="term">Guide signal</span></td>
+                    <td>An indication that lets <strong>a second train creep onto a track where a train is already stopped</strong>.</td>
+                    <td>Only on routes that have it set up. The signal stays red with a pale orange light at its upper right (on a shunting signal, its inner circle lights orange instead); the train enters at 15 km/h or less
+                        and stops right behind the first train. Used for coupling (<a href="coupling-dispatch.en.html">Dispatching</a>).</td>
                 </tr>
             </table>
         </section>
@@ -191,7 +251,7 @@
                 <tr id="planned-actual">
                     <td><span class="term">Planned / actual timetable</span></td>
                     <td><strong>Planned = the original schedule</strong>, <strong>actual = how the trains really ran</strong>.</td>
-                    <td>On the diagram, the planned timetable is a <strong>thin gray line</strong> and the actual one a <strong>thick line in the train type's color</strong>.
+                    <td>On the diagram, the planned timetable is a <strong>thin pale line</strong> (a faded version of the train type's color; gray only for the selected train) and the actual one a <strong>thick line in the train type's color</strong>.
                         The gap between the two is the size of the delay.</td>
                 </tr>
                 <tr id="operation">
@@ -199,11 +259,27 @@
                     <td><strong>The job of running as one train</strong>. When it reaches the end of its run, the vehicle turns back and takes on its next service.</td>
                     <td>Joining services with "link" means the same vehicle runs them one after another.</td>
                 </tr>
+                <tr id="trainset">
+                    <td><span class="term">Trainset</span></td>
+                    <td><strong>A set of cars coupled together</strong>.</td>
+                    <td>The unit you place at stations in Duty Assignment. The <strong>trainset number</strong> is its name, and Bulk Train Numbering also uses it (<a href="diagram-edit.en.html#vehicles">Timetable Builder</a>).</td>
+                </tr>
                 <tr id="vehicle-duty">
                     <td><span class="term">Rolling stock duty</span></td>
                     <td><strong>The set of jobs one trainset does in a day</strong>.</td>
                     <td>In "Duty Assignment (<kbd>F3</kbd>)", you place vehicles at stations and decide the first service each one runs.
                         <strong>Only vehicles you have placed will run</strong>.</td>
+                </tr>
+                <tr id="spare-vehicle">
+                    <td><span class="term">Spare trainset</span></td>
+                    <td>A trainset <strong>waiting with no service assigned</strong>.</td>
+                    <td>A vehicle whose first timetable is set to "(Spare)" in Duty Assignment. On the map it shows like <code>1003 Spare</code>.
+                        You can give it a service with "Link" in Timetable Change to run a replacement train (<a href="dispatch.en.html#diagram-change">Dispatching</a>).</td>
+                </tr>
+                <tr id="deadhead-depot">
+                    <td><span class="term">Out of service / Leaving and entering the depot</span></td>
+                    <td><strong>Out of service</strong>: a train running without passengers. <strong>Leaving / entering the depot</strong>: moving from the depot onto the main line, and back.</td>
+                    <td>The planned timetable includes depot runs and out-of-service trains too. In the diagram, the "Depot/Headshunt" button also shows depots and headshunts (<a href="dispatch.en.html#diagram-view">Dispatching</a>).</td>
                 </tr>
                 <tr id="train-class">
                     <td><span class="term">Train type</span></td>
@@ -219,6 +295,22 @@
                     <td><span class="term">Continue</span></td>
                     <td><strong>Carrying on in the same direction</strong> without turning back.</td>
                     <td>Since the direction doesn't change, the vehicle can take on its next service from the same time it arrives.</td>
+                </tr>
+                <tr id="coupling-term">
+                    <td><span class="term">Coupling</span></td>
+                    <td><strong>Joining two trains at a station and running them as one</strong>.</td>
+                    <td>Set it with "Actions…" → "Couple here…" in the Timetable Builder (up to two trainsets). During play you can book one before the trains arrive with "Set a coupling…" in the Orders window. The map label shows both train numbers, such as "1001M＋1201M"
+                        (<a href="coupling-diagram.en.html">Timetable Builder</a>, <a href="coupling-dispatch.en.html">Dispatching</a>).</td>
+                </tr>
+                <tr id="uncoupling-term">
+                    <td><span class="term">Uncoupling</span></td>
+                    <td><strong>Splitting a coupled train at a station so each part runs on its own</strong>.</td>
+                    <td>Done automatically at the station in the timetable. When things are disrupted, you can uncouple at the station where the train is stopped from "Coupling / Uncoupling" in the Orders window, or use "Change uncoupling station…" to move it earlier, later, to the final stop, or together beyond the final stop.</td>
+                </tr>
+                <tr id="follow-term">
+                    <td><span class="term">Follow</span></td>
+                    <td><strong>Rewriting the rest of one train's timetable to the other train's path, stops and times</strong>, so that two trains with different paths or stops can be coupled.</td>
+                    <td>Choose which train follows in "Set a coupling…" in the Orders window (or, for two trains already running coupled, in "Change uncoupling station…"). If they uncouple partway, the following train returns to its original destination after uncoupling and may no longer stop at some stations in between; if they stay coupled to the final stop, it ends there too (<a href="coupling-dispatch.en.html">Dispatching</a>).</td>
                 </tr>
             </table>
         </section>
@@ -257,6 +349,26 @@
                     <td><strong>Ending a run at an earlier station</strong> instead of going all the way to the terminus.</td>
                     <td>The basic pattern is to terminate short before the blocked section and set up a turnback from there.</td>
                 </tr>
+                <tr id="cancel">
+                    <td><span class="term">Cancelled</span></td>
+                    <td><strong>Not running</strong> a train at all.</td>
+                    <td>The train's status shows "Cancelled", and its path in the diagram gets an × mark (<a href="dispatch.en.html#diagram-view">Dispatching</a>). Cancelled trains drop out of the ordered-control sequence.</td>
+                </tr>
+                <tr id="suspension">
+                    <td><span class="term">Service suspended / Blocked</span></td>
+                    <td>Stopping service on a section because of an accident or disaster / a section <strong>trains cannot get through</strong>.</td>
+                    <td>"Section service suspended" is one type of incident (<a href="dispatch.en.html#incidents">Dispatching</a>). The basic response is to terminate trains short of the blocked section and set up turnbacks to keep services running.</td>
+                </tr>
+                <tr id="draft">
+                    <td><span class="term">Draft</span></td>
+                    <td>The <strong>provisional content of a timetable change before you confirm it</strong>.</td>
+                    <td>Shown in the diagram as an <strong>orange dotted line</strong>. The part left over when a train is terminated short also stays as a draft and can later be taken over by another vehicle (<a href="dispatch.en.html#diagram-change">Dispatching</a>).</td>
+                </tr>
+                <tr id="leave-stabled">
+                    <td><span class="term">Leave stabled</span></td>
+                    <td><strong>Leaving a trainset where it is without giving it a service yet</strong>, such as one just uncoupled.</td>
+                    <td>A trainset uncoupled by a dispatch order is left stabled on that track. A trainset carried by another train (two trains that stayed coupled after being terminated short, or "Stay together beyond the final stop") shows as "Spare" on the map once separated, and you can give it a service with "Link" in Timetable Change, the same as a spare trainset.</td>
+                </tr>
                 <tr id="outside-stop">
                     <td><span class="term">Stopped outside station</span></td>
                     <td><strong>A train coming to a stop somewhere that isn't a station</strong>. Passengers can't get off, so it's the situation to avoid above all.</td>
@@ -265,7 +377,8 @@
                 <tr id="incident">
                     <td><span class="term">Incident</span></td>
                     <td>An <strong>event that disrupts the timetable</strong>, such as a train failure or an obstruction on the track.</td>
-                    <td>In scenarios, incidents occur at set times. You can also trigger them yourself to practice.</td>
+                    <td>In scenarios, incidents occur at set times. You can also trigger them yourself to practice.
+                        In Sandbox, the "Random incidents" setting can also make them happen unexpectedly (<a href="help.en.html#settings">Getting Started</a>).</td>
                 </tr>
             </table>
         </section>

@@ -62,16 +62,31 @@
             <li><a href="#faq">❓ よくあるつまずき</a></li>
         </ul>
         <div class="section-title">遊びかた</div>
+        <div class="group-label">はじめる</div>
         <ul>
             <li><a href="help.html">はじめに</a></li>
+            <li><a href="lines.html">路線ガイド</a></li>
+            <li><a href="glossary.html">用語集</a></li>
+        </ul>
+        <div class="group-label">遊ぶ</div>
+        <ul>
             <li><a href="dispatch.html">運転指令編</a></li>
             <li><a href="scenario.html">シナリオモード</a></li>
+            <li><a href="coop.html">協力プレイ編</a></li>
+        </ul>
+        <div class="group-label">併結・解結</div>
+        <ul>
+            <li><a href="coupling-dispatch.html">併結・解結 — 指令編</a></li>
+            <li><a href="coupling-diagram.html">併結・解結 — ダイヤ作成編</a></li>
+        </ul>
+        <div class="group-label">作る・共有する</div>
+        <ul>
             <li><a href="diagram-edit.html">ダイヤ作成編</a></li>
             <li><a class="active" href="map-editor.html">マップ作成編</a></li>
-            <li><a href="map-editor-advanced.html">マップ作成・くわしい編</a></li>
+            <li><a href="map-editor-advanced.html">マップ作成・くわしい編①：配線</a></li>
+            <li><a href="map-editor-interlocking.html">マップ作成・くわしい編②：てこ・進路・信号</a></li>
+            <li><a href="map-lint.html">残作業の一覧と直し方</a></li>
             <li><a href="workshop.html">Workshop 編</a></li>
-            <li><a href="coop.html">協力プレイ編</a></li>
-            <li><a href="glossary.html">用語集</a></li>
         </ul>
         <div class="nav-home"><a href="index.html">🏠 ヘルプトップへ戻る</a></div>
     </nav>
@@ -96,10 +111,8 @@
                 マップ一覧に並びます。ダイヤを組んで、自分の路線の指令に就くところまでが一続きです。
             </p>
             <div class="callout tip">
-                <strong>いちばん大事なことを先に。</strong>
-                この画面は <strong>「かんたん」</strong> と <strong>「くわしい」</strong> の 2 つの顔を持っています。
-                右上のボタンでいつでも切り替えられ、<strong>できあがるデータはどちらでも同じ</strong>です。
-                まずは「かんたん」だけで 1 本の路線を完成させられます。
+                画面は右上の <strong>「かんたん」「くわしい」</strong> で切り替えられます。まずは「かんたん」で始めてください
+                （<a href="#modes">かんたん と くわしい</a>）。
             </div>
         </section>
 
@@ -111,11 +124,13 @@
                     信号・てこ・進路は、駅や線路を置いたときに<strong>まとめて自動で作られます</strong>。</li>
                 <li><strong>くわしい</strong> — 軌道回路・分岐器・てこ・進路・信号を 1 つずつ置いたり直したりできます。
                     かんたんモードで作ったものを、あとから細かく調整する使い方が自然です。
-                    道具の一覧と手順は<a href="map-editor-advanced.html">マップ作成・くわしい編</a>にあります。</li>
+                    道具の一覧と手順は<a href="map-editor-advanced.html">マップ作成・くわしい編①：配線</a>と
+                    <a href="map-editor-interlocking.html">②：てこ・進路・信号</a>にあります。</li>
             </ul>
             <div class="callout">
                 かんたんモードは<strong>機能を減らしているのではなく、選択肢を隠している</strong>だけです。
-                切り替えても作りかけの内容はそのまま残ります。
+                <strong>できあがるデータはどちらでも同じ</strong>で、いつでも切り替えられ、作りかけの内容もそのまま残ります。
+                まずは「かんたん」だけで 1 本の路線を完成させられます。
             </div>
         </section>
 
@@ -129,9 +144,8 @@
                 <li><strong>駅を作る</strong> — 配線を選んでマップに置いていきます。</li>
                 <li><strong>駅と駅をつなぐ</strong> — 駅間の線路・閉塞・信号を一括で敷きます。</li>
                 <li><strong>起点駅を決める</strong> — ダイヤグラムの並びを決める手がかりになる駅です（ふつうは路線の左端の駅）。
-                    「全線」のいちばん上には、列車が地図の右へ出ていく端の駅が来ます。そういう端が 2 つ以上あるときは、起点にいちばん近い端が上になります。
-                    <strong>最初の駅を置いたときにその場で聞かれる</strong>ので、たいていここは済んでいます。
-                    あとから変えたいときは「くわしい」モードの路線設定で選び直します。</li>
+                    <strong>最初の駅を置いたときにその場で聞かれる</strong>ので、たいていここは済んでいます
+                    （くわしくは<a href="#origin">路線設定の「起点駅」</a>）。</li>
                 <li><strong>保存</strong> — <kbd>F5</kbd>。残作業が残っていれば一覧で教えてくれます。</li>
             </ol>
         </section>
@@ -143,8 +157,11 @@
                 <li><strong>新規…</strong> — <strong>路線名</strong>を入れて「作成」。保存先の ID は自動で決まります。</li>
                 <li><strong>開く…</strong> — 自分で作った路線の一覧から選びます。</li>
                 <li><strong>保存 (<kbd>F5</kbd>) / 読込 (<kbd>F9</kbd>)</strong></li>
+                <li><strong>別名で保存…</strong> — いまの内容を新しいマップとして保存します（<a href="#duplicate-map">マップを複製する</a>）。</li>
                 <li><strong>元に戻す (<kbd>Ctrl</kbd>+<kbd>Z</kbd>) / やり直す (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>)</strong></li>
-                <li><strong>路線設定… / 残作業… / 使い方（説明書）… / 全消去… / タイトルへ…</strong></li>
+                <li><strong>路線設定… / 残作業… / 使い方（説明書）… / タイトルへ…</strong></li>
+                <li><strong>マップのフォルダを開く…</strong> — このマップの保存先のフォルダを開きます。</li>
+                <li><strong>全消去…</strong> — 画面の上の内容をすべて消します。保存するまではファイルは消えません。</li>
                 <li><strong>Workshop に投稿…</strong> — 作ったマップを Steam Workshop で公開します
                     （<a href="workshop.html#publish">Workshop 編</a>）。</li>
             </ul>
@@ -196,7 +213,7 @@
             <ul>
                 <li><strong>編成両数・1 両の長さ</strong> — 地下鉄 18m / 在来線 20m / 新幹線 25m が目安（上限 25m）。
                     ここから<strong>ホームの長さが自動で決まります</strong>。</li>
-                <li><strong>最高速度</strong> — 路線設定の路線最高速度を超える車両は作れません。</li>
+                <li><strong>最高速度</strong> — 路線設定の路線最高速度を超える値は、路線最高速度に丸められます（上げたいときは路線設定で）。</li>
                 <li><strong>アイコン</strong> — 公式バンク（通勤型・近郊型・特急型・新幹線 × 色）から選ぶか、
                     自分で用意した画像を使います。</li>
             </ul>
@@ -233,7 +250,7 @@
             </ul>
             <p>
                 絵の一覧には、2 駅目以降なら先頭に <strong>「直前の駅と同じ配線」</strong>、
-                末尾に <strong>「細かく決める」</strong>（渡り線の左右別・車庫の本数・ホーム長まで 1 問ずつ答える）
+                末尾に <strong>「細かく決める」</strong>（ホームの形〔対向式・島式〕・3 線駅の並べ方〔標準・国鉄型〕・引上線・車庫の本数・渡り線・ホーム長まで 1 問ずつ答える）
                 が並びます。同じ配線が続く路線は前者、ギャラリーに無い形は後者です。
             </p>
             <h3>置くときの操作</h3>
@@ -246,7 +263,7 @@
                 2 駅目からは<strong>置くたびに駅名</strong>を聞かれます（続けて置くときのため）。
                 空のままなら「新駅n」が残ります。
                 1 駅目は、質問の中で名前を入れていればそれを使うので聞かれません。
-                最初の駅を置いたときは、続けて<strong>起点にするか</strong>も聞かれます。
+                最初の駅を置いたときは、続けて<strong>起点にするか</strong>も聞かれます（<a href="#origin">起点駅</a>）。
             </p>
             <div class="callout">
                 <strong>1 面 1 線は必ず「折り返し・追い抜きができる駅」になります。</strong>
@@ -263,6 +280,15 @@
                 <li><strong>曲げたい所をクリック</strong>（まっすぐでよければ飛ばします）</li>
                 <li><strong>もう片方の駅の線路の先端をクリック</strong></li>
             </ol>
+            <p>
+                ②の点は<strong>真上・真下には置けません</strong>（少し斜めにしてください）。
+                置いた点は <kbd>Delete</kbd> で 1 つずつ取り消せ、<kbd>Esc</kbd> で引くのをやめられます。
+            </p>
+            <div class="callout warn">
+                <strong>複線は 1 回で片側の 1 本だけ</strong>を敷きます。列車は<strong>①でクリックした駅 → ③の駅</strong>の向きに走ります。
+                反対向きの線は、<strong>③の駅のもう一方の線路の先端から</strong>、①の駅のもう一方の先端へ、同じ手順でもう一度引いてください。
+                単線は 1 回で上下両方向に使えます。
+            </div>
             <h3>単線か複線かを選びます</h3>
             <p>
                 サイドバーの<strong>「自動」「複線」「単線」</strong>から選びます。はじめは<strong>「自動」</strong>で、
@@ -332,7 +358,7 @@
             <div class="callout warn">
                 <strong>単線区間には「単線指定」が要ります。</strong>
                 「駅と駅をつなぐ」で単線として敷けば自動で付きます。くわしいモードで手作業で引いた場合は、
-                <a href="map-editor-advanced.html#bulk">軌道一括 → 単線区間に指定</a> で付けてください。
+                <a href="map-editor-interlocking.html#single-line">くわしい編②「単線区間を作る」</a>の手順で付けてください。
                 この指定はデッドロック防止と駅てこの割り当てに使われます。
             </div>
             <h3 id="single-line-example">お手本: 単線の 3 駅を作る</h3>
@@ -361,7 +387,7 @@
             <p>
                 <strong>同じ向きの列車も、閉塞信号の無い単線区間には 1 列車ずつしか入りません。</strong>
                 先の列車が次の駅に入りきるまで、後の列車は手前の駅で待ちます。
-                同じ向きに続けて走らせたい区間は、くわしいモードで区間の途中に<a href="map-editor-advanced.html#block-signal">閉塞信号</a>を置き、
+                同じ向きに続けて走らせたい区間は、くわしいモードで区間の途中に<a href="map-editor-interlocking.html#block-signal">閉塞信号</a>を置き、
                 出発進路をその閉塞信号の手前までにすると、閉塞ごとに続行できます。
             </p>
         </section>
@@ -370,51 +396,64 @@
             <h2>⚙️ 路線設定</h2>
             <p>
                 <strong>ファイル → 路線設定…</strong>。この路線ぜんたいの決めごとです。
-                <strong>新しい路線を作った直後は自動で開きます</strong>し、あとから何度でも開き直せます。
+                あとから何度でも開き直せます。
                 かんたんモードでは<strong>一問一答</strong>で、順に次を聞かれます。
+                かんたんモードでは<strong>新しい路線を作った直後に自動で開き</strong>、車両がまだ無ければ、
+                終わるとそのまま「車両をつくる」へ進みます（あとにしたいときは <kbd>Esc</kbd> で閉じられます）。
             </p>
             <ul>
                 <li><strong>路線の名前</strong> — マップ選択とダイヤに出ます。</li>
-                <li><strong>説明</strong> — マップ選択の一言説明（空でも構いません）。</li>
+                <li><strong>説明</strong> — マップ選択の一言説明（空でも構いません。空なら Workshop に投稿したときの説明が出ます）。</li>
                 <li><strong>信号のしくみ</strong> — <strong>地上に信号機を立てる（色灯式）</strong> か
                     <strong>車内信号（ATC）</strong>。ATC では閉塞信号機が要りません（置いても表示されません）。
                     ATC を選ぶと、続けて<strong>ブレーキの効き方</strong>（一段ブレーキ／段階制御）と、
                     段階制御なら<strong>速度の刻み</strong>を聞かれます。</li>
                 <li><strong>路線の最高速度</strong> — 車両の上限であり、駅間の制限速度の既定値にもなります。</li>
                 <li><strong>難易度</strong> — マップ選択に★で出ます。</li>
+                <li><strong>起点の駅はどれですか？</strong> — 駅を置いたあとに路線設定を開き直したときだけ聞かれます
+                    （新しい路線を作った直後は駅が無いので聞かれません。くわしくは<a href="#origin">起点駅</a>）。</li>
             </ul>
-            <div class="callout">
-                <strong>起点駅はここでは聞かれません。</strong>
-                起点は<strong>ダイヤグラムの並びを決める手がかり</strong>で、これが無いとダイヤグラムを
-                正しく作れませんが、路線設定を開く時点では駅が 1 つも無いためです。
-                <strong>最初の駅を置いたときにその場で聞かれます</strong>。
-                あとから選び直すときは「くわしい」モードの路線設定を開いてください。
-            </div>
             <p>
                 「くわしい」モードでは、同じ内容が<strong>一覧の窓</strong>で出ます（起点駅の選択もここにあります）。
-                そちらには <strong>ダイヤ上の路線名</strong>（マップ選択に出る名前と別に持てます）と
-                <strong>制作中</strong>のチェックも並びます。窓の内容は
+                そちらには <strong>ダイヤ上の路線名</strong>（マップ選択に出る名前と別に持てます）も並びます。窓の内容は
                 <strong>「保存して閉じる」</strong> で書き込まれます。
             </p>
+            <p>
+                作りかけの自作マップも、マップ選択にそのまま並び、試しに遊べます（作りかけかどうかの印は付きません）。
+            </p>
+            <h3 id="origin">起点駅</h3>
+            <p>
+                起点は<strong>ダイヤグラムの並びを決める手がかり</strong>になる駅で（ふつうは路線の左端の駅）、これが無いとダイヤグラムを正しく作れません。
+                「全線」のいちばん上には、列車が地図の右へ出ていく端の駅が来ます。そういう端が 2 つ以上あるときは、起点にいちばん近い端が上になります。
+            </p>
+            <ul>
+                <li><strong>新しい路線を作った直後の路線設定では聞かれません</strong>（駅が 1 つも無いため）。
+                    <strong>最初の駅を置いたときにその場で聞かれます</strong>。</li>
+                <li>あとから変えるときは <strong>ファイル → 路線設定…</strong> を開きます。かんたんモードでは、駅を置いたあとに開き直すと
+                    一問一答に<strong>「起点の駅はどれですか？」</strong>が出ます。くわしいモードでは一覧の窓で起点駅を選びます。</li>
+                <li>残作業に<strong>起点駅</strong>の行が出たときは、かんたんモードでは行の<strong>「起点を選ぶ」</strong>で起点だけを聞く窓が開き、
+                    くわしいモードでは行の <strong>→</strong> で路線設定が開きます（<a href="map-lint.html#list">残作業の一覧と直し方</a>）。</li>
+            </ul>
         </section>
 
         <section id="lint">
             <h2>🧾 残作業（保存前の点検）</h2>
             <p>
                 <strong>ファイル → 残作業…</strong> で、いま足りていないものが一覧できます。
-                保存したときにも同じ検査が走ります。項目の <strong>→</strong> を押すと、その場所へカメラが飛び、
-                名指しされている線路が<strong>赤く点滅</strong>します。
-                エラーがあって保存できなかったときは、画面の下の帯にもそう出ます（エラーは一覧の先頭に並びます）。
+                保存したときにも同じ検査が走ります。
+                かんたんモードでは、行の左の<strong>「くわしいモードで直す」</strong>を押すと、くわしいモードに切り替わり、
+                その場所へカメラが飛んで、直す道具が選ばれた状態になります。
             </p>
             <ul>
-                <li><strong>エラー（赤）</strong> — <strong>保存できません</strong>。放置すると壊れる・データが失われるものだけがここに出ます
-                    （読み込み時に捨てた CSV の行、存在しない駅を起点に指しているなど）。</li>
-                <li><strong>警告（残作業）</strong> — 保存はできます。作りかけとしてあり得るものです
-                    （起点駅が未設定、信号と進路の食い違い、単線指定の漏れ・付けすぎ、ホーム長が編成より短い、など）。</li>
+                <li><strong>エラー（赤）</strong> — <strong>保存できません</strong>。放置すると壊れるものだけです。</li>
+                <li><strong>注意（残作業）</strong> — 保存はできます。作りかけとしてあり得るものです。</li>
             </ul>
+            <p>
+                行の分類ごとの原因と直し方は、<a href="map-lint.html">残作業の一覧と直し方</a>にまとめています。
+            </p>
             <div class="callout tip">
                 <strong>一覧が空になったら完成</strong>、という使い方を想定しています。
-                作業中は警告が出ていて構いません。遊ぶ前に空にしておくと、走らせてから慌てずに済みます。
+                作業中は注意が出ていて構いません。遊ぶ前に空にしておくと、走らせてから慌てずに済みます。
             </div>
         </section>
 
@@ -433,6 +472,10 @@
                 <strong>シナリオモードとチュートリアルには自作マップは出ません。</strong>
                 これらは同梱の路線に合わせて作られたものだからです。
             </div>
+            <p>
+                <strong>協力プレイ</strong>で自作マップを使うには、先に Workshop に投稿してください
+                （<a href="workshop.html#publish">Workshop 編</a>・<a href="coop.html#maps">協力プレイ編</a>）。
+            </p>
             <h3>自作マップを削除する</h3>
             <p>
                 サンドボックスかダイヤ作成のマップ一覧で自作マップを選び、右下の<strong>「このマップを削除…」</strong>
@@ -459,15 +502,14 @@
             <h3>ファイル</h3>
             <ul>
                 <li><kbd>F5</kbd> 保存 ／ <kbd>F9</kbd> 読込</li>
-                <li><kbd>Ctrl</kbd>+<kbd>Z</kbd> 元に戻す ／ <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> やり直す</li>
+                <li><kbd>Ctrl</kbd>+<kbd>Z</kbd> 元に戻す ／ <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>（<kbd>Ctrl</kbd>+<kbd>Y</kbd>）やり直す</li>
             </ul>
             <h3>編集中</h3>
             <ul>
                 <li><kbd>R</kbd> — 駅の向きを 180° 変える</li>
-                <li><kbd>Delete</kbd> — 選んだものを消す ／ <kbd>Esc</kbd> — 作業の中止・窓を閉じる</li>
-                <li>ほかから使われているものは消せません。
-                    「削除できません」と出たら、先にそれを使っている側を外してください</li>
-                <li><kbd>Ctrl</kbd>+<kbd>A</kbd> — 一括編集モードで全選択</li>
+                <li><kbd>Delete</kbd> — 選んだものを消す（「駅と駅をつなぐ」の途中では、最後に置いた曲げる点を取り消す）</li>
+                <li><kbd>Esc</kbd> — 作業の中止・窓を閉じる</li>
+                <li>くわしいモードの道具のキーは<a href="map-editor-advanced.html#keys">くわしい編</a>にあります</li>
             </ul>
         </section>
 
@@ -476,8 +518,15 @@
             <h3>駅を置いたあと <kbd>R</kbd> が効かない</h3>
             <p>
                 駅名などを日本語で入力した直後は、日本語入力が有効なままキーが変換に吸われることがあります。
-                最新版では窓を閉じた時点で自動的に解除されます。古い版では、
+                窓を閉じた時点で自動的に解除されますが、それでも効かないときは、
                 左のパネルの何もない所をクリックしてから押してください。
+            </p>
+            <h3>置いた駅や、敷いた駅間をあとで消したい</h3>
+            <p>
+                置いた直後なら <kbd>Ctrl</kbd>+<kbd>Z</kbd> で丸ごと取り消せます。
+                時間がたってからは、右上で「くわしい」に切り替え、<strong>「移動 ▾」→「座標を範囲で動かす」</strong>で駅を囲って <kbd>Delete</kbd>、
+                駅間の線路は<strong>「配線 ▾」→「軌道一括」</strong>で囲って <kbd>Delete</kbd> します。
+                一緒に消えるもの（進路・信号機など）は確認の窓に並びます（<a href="map-editor-advanced.html#keys">くわしい編</a>）。
             </p>
             <h3>「つなげられる先端」が光らない</h3>
             <p>

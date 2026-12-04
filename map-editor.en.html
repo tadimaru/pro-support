@@ -62,16 +62,31 @@
             <li><a href="#faq">❓ Common Stumbling Blocks</a></li>
         </ul>
         <div class="section-title">How to Play</div>
+        <div class="group-label">Start Here</div>
         <ul>
             <li><a href="help.en.html">Getting Started</a></li>
+            <li><a href="lines.en.html">Line Overview</a></li>
+            <li><a href="glossary.en.html">Glossary</a></li>
+        </ul>
+        <div class="group-label">Play</div>
+        <ul>
             <li><a href="dispatch.en.html">Dispatching</a></li>
             <li><a href="scenario.en.html">Scenario Mode</a></li>
+            <li><a href="coop.en.html">Co-op</a></li>
+        </ul>
+        <div class="group-label">Coupling &amp; Uncoupling</div>
+        <ul>
+            <li><a href="coupling-dispatch.en.html">Coupling — Dispatching</a></li>
+            <li><a href="coupling-diagram.en.html">Coupling — Timetable Builder</a></li>
+        </ul>
+        <div class="group-label">Create &amp; Share</div>
+        <ul>
             <li><a href="diagram-edit.en.html">Timetable Builder</a></li>
             <li><a class="active" href="map-editor.en.html">Map Editor</a></li>
-            <li><a href="map-editor-advanced.en.html">Map Editor: Advanced</a></li>
+            <li><a href="map-editor-advanced.en.html">Map Editor: Advanced 1 — Track Layout</a></li>
+            <li><a href="map-editor-interlocking.en.html">Map Editor: Advanced 2 — Levers, Routes &amp; Signals</a></li>
+            <li><a href="map-lint.en.html">To-Do List and Fixes</a></li>
             <li><a href="workshop.en.html">Workshop</a></li>
-            <li><a href="coop.en.html">Co-op</a></li>
-            <li><a href="glossary.en.html">Glossary</a></li>
         </ul>
         <div class="nav-home"><a href="index.en.html">🏠 Back to Help Center</a></div>
     </nav>
@@ -96,10 +111,8 @@
                 Building a timetable and taking charge as the dispatcher of your own line all follow on in one continuous flow.
             </p>
             <div class="callout tip">
-                <strong>The most important point first.</strong>
-                This screen has two faces: <strong>"Easy"</strong> and <strong>"Advanced"</strong>.
-                You can switch between them at any time with the buttons at the top right, and <strong>the resulting data is the same either way</strong>.
-                You can complete a whole line using "Easy" alone.
+                Switch the screen with <strong>"Easy" / "Advanced"</strong> at the top right. Start with "Easy"
+                (see <a href="#modes">Easy and Advanced</a>).
             </div>
         </section>
 
@@ -111,11 +124,13 @@
                     Signals, levers, and routes are <strong>created automatically all at once</strong> when you place stations and tracks.</li>
                 <li><strong>Advanced</strong> — Lets you place and fix track circuits, switches, levers, routes, and signals one at a time.
                     The natural way to use it is to fine-tune what you made in Easy mode afterward.
-                    The list of tools and the procedures are in <a href="map-editor-advanced.en.html">Map Editor: Advanced</a>.</li>
+                    The list of tools and the procedures are in <a href="map-editor-advanced.en.html">Map Editor: Advanced 1 — Track Layout</a> and
+                    <a href="map-editor-interlocking.en.html">Advanced 2 — Levers, Routes &amp; Signals</a>.</li>
             </ul>
             <div class="callout">
                 Easy mode <strong>doesn't remove features; it only hides options</strong>.
-                Your work in progress stays as it is when you switch.
+                <strong>The resulting data is the same either way</strong>: you can switch at any time, and your work in progress stays as it is.
+                You can complete a whole line using "Easy" alone.
             </div>
         </section>
 
@@ -129,9 +144,8 @@
                 <li><strong>Build stations</strong> — Choose layouts and place them on the map.</li>
                 <li><strong>Connect stations</strong> — Lay the track, blocks, and signals between stations in one go.</li>
                 <li><strong>Choose the starting point station</strong> — The station that helps decide the station order on the diagram (usually the station at the left end of the line).
-                    The top of the "Whole line" view is an end station from which trains leave toward the right on the map. If there are two or more such ends, the one nearest the starting point goes at the top.
-                    <strong>You are asked on the spot when you place the first station</strong>, so this is usually already done.
-                    To change it later, choose again in Line Settings in "Advanced" mode.</li>
+                    <strong>You are asked on the spot when you place the first station</strong>, so this is usually already done
+                    (for details, see <a href="#origin">Starting Point Station</a> in Line Settings).</li>
                 <li><strong>Save</strong> — <kbd>F5</kbd>. If any to-do items remain, they are shown in a list.</li>
             </ol>
         </section>
@@ -143,8 +157,11 @@
                 <li><strong>New...</strong> — Enter a <strong>line name</strong> and click "Create". The ID used for the save location is assigned automatically.</li>
                 <li><strong>Open...</strong> — Choose from a list of lines you made yourself.</li>
                 <li><strong>Save (<kbd>F5</kbd>) / Load (<kbd>F9</kbd>)</strong></li>
+                <li><strong>Save as...</strong> — Saves the current content as a new map (<a href="#duplicate-map">Duplicating a Map</a>).</li>
                 <li><strong>Undo (<kbd>Ctrl</kbd>+<kbd>Z</kbd>) / Redo (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>)</strong></li>
-                <li><strong>Line Settings... / To-do... / How to use (manual)... / Clear map... / Back to title...</strong></li>
+                <li><strong>Line Settings... / To-do... / How to use (manual)... / Back to title...</strong></li>
+                <li><strong>Open map folder...</strong> — Opens the folder where this map is saved.</li>
+                <li><strong>Clear map...</strong> — Erases everything on the screen. Files aren't erased until you save.</li>
                 <li><strong>Publish to Workshop...</strong> — Publishes your map on the Steam Workshop
                     (<a href="workshop.en.html#publish">Workshop</a>).</li>
             </ul>
@@ -196,7 +213,7 @@
             <ul>
                 <li><strong>Number of cars and car length</strong> — As a guide: subway 18 m / conventional line 20 m / Shinkansen 25 m (max 25 m).
                     <strong>Platform lengths are determined automatically</strong> from this.</li>
-                <li><strong>Maximum speed</strong> — You can't create a vehicle faster than the line's maximum speed in Line Settings.</li>
+                <li><strong>Maximum speed</strong> — A value above the line's maximum speed in Line Settings is rounded down to the line's maximum speed (raise it in Line Settings if needed).</li>
                 <li><strong>Icon</strong> — Choose from the official bank (commuter, suburban, limited express, Shinkansen × colors),
                     or use an image you prepared yourself.</li>
             </ul>
@@ -233,7 +250,7 @@
             </ul>
             <p>
                 From the second station on, the picture list starts with <strong>"Same layout as last station"</strong>,
-                and ends with <strong>"Customize"</strong> (answer one question at a time, down to crossovers on each side, the number of depot tracks, and platform length).
+                and ends with <strong>"Customize"</strong> (answer one question at a time, down to the platform style [side or island], the arrangement of 3-track stations [standard or JNR style], a turnback siding, the number of depot tracks, crossovers, and platform length).
                 Use the former for lines where the same layout repeats, and the latter for shapes not in the gallery.
             </p>
             <h3>Placing Controls</h3>
@@ -246,7 +263,7 @@
                 From the second station on, you are asked for the <strong>station name each time you place one</strong> (for placing stations one after another).
                 If you leave it blank, "New Station n" is used.
                 For the first station, you aren't asked if you already entered a name in the questions.
-                When you place the first station, you are also asked <strong>whether to make it the starting point</strong>.
+                When you place the first station, you are also asked <strong>whether to make it the starting point</strong> (see <a href="#origin">Starting Point Station</a>).
             </p>
             <div class="callout">
                 <strong>A station with 1 platform and 1 track is always a "station capable of turnbacks and overtaking".</strong>
@@ -263,6 +280,15 @@
                 <li><strong>Click where you want the track to bend</strong> (skip this if a straight line is fine)</li>
                 <li><strong>Click the track end of the other station</strong></li>
             </ol>
+            <p>
+                The bend points in step 2 <strong>can't be placed straight above or below</strong> each other (make the line slightly diagonal).
+                Press <kbd>Delete</kbd> to remove the bend points one at a time, and <kbd>Esc</kbd> to stop drawing.
+            </p>
+            <div class="callout warn">
+                <strong>Double track is laid one track at a time.</strong> Trains run <strong>from the station clicked in step 1 toward the station in step 3</strong>.
+                For the opposite direction, draw again the same way <strong>from the other track end of the step-3 station</strong> to the other track end of the step-1 station.
+                Single track is used in both directions with a single pass.
+            </div>
             <h3>Choosing Single or Double Track</h3>
             <p>
                 Choose from <strong>"Auto", "Double track", and "Single track"</strong> in the sidebar. It starts at <strong>"Auto"</strong>,
@@ -332,7 +358,7 @@
             <div class="callout warn">
                 <strong>Single-track sections need the "single-track flag".</strong>
                 It is added automatically if you lay the track as single track with "Connect Stations". If you drew the track by hand in Advanced mode,
-                add it with <a href="map-editor-advanced.en.html#bulk">Track Bulk → Mark as Single-Track</a>.
+                add it by following <a href="map-editor-interlocking.en.html#single-line">Advanced 2: Building Single-Track Sections</a>.
                 This flag is used for deadlock prevention and for assigning station levers.
             </div>
             <h3 id="single-line-example">Example: Building Three Single-Track Stations</h3>
@@ -361,7 +387,7 @@
             <p>
                 <strong>Even trains in the same direction enter a single-track section without block signals only one at a time.</strong>
                 The following train waits at the previous station until the train ahead has fully entered the next station.
-                For sections where you want trains in the same direction to run one after another, place a <a href="map-editor-advanced.en.html#block-signal">block signal</a> partway along the section in Advanced mode,
+                For sections where you want trains in the same direction to run one after another, place a <a href="map-editor-interlocking.en.html#block-signal">block signal</a> partway along the section in Advanced mode,
                 and end the starting route just before that block signal; trains can then follow block by block.
             </p>
         </section>
@@ -370,48 +396,61 @@
             <h2>⚙️ Line Settings</h2>
             <p>
                 <strong>File → Line Settings...</strong> These are the rules for the whole line.
-                <strong>They open automatically right after you create a new line</strong>, and you can reopen them as often as you like.
+                You can reopen them as often as you like.
                 In Easy mode, you are asked the following in turn, <strong>one question at a time</strong>.
+                In Easy mode, they <strong>open automatically right after you create a new line</strong>, and if there are no vehicles yet,
+                you go straight on to "Create vehicle" when you finish (press <kbd>Esc</kbd> to do it later).
             </p>
             <ul>
                 <li><strong>Line name</strong> — Shown in map selection and on timetables.</li>
-                <li><strong>Description</strong> — A short description for map selection (may be left blank).</li>
+                <li><strong>Description</strong> — A short description for map selection (may be left blank; if blank, the description you gave when publishing to Workshop is shown).</li>
                 <li><strong>Signaling system</strong> — <strong>Wayside signals (color-light)</strong> or
                     <strong>Cab signals (ATC)</strong>. ATC doesn't need block signals (they aren't shown even if placed).
                     If you choose ATC, you are then asked <strong>how the brakes work</strong> (Single-step braking / Stepped control), and,
                     for stepped control, the <strong>speed steps</strong>.</li>
                 <li><strong>Line maximum speed</strong> — The upper limit for vehicles, and also the default speed limit between stations.</li>
                 <li><strong>Difficulty</strong> — Shown as ★ in map selection.</li>
+                <li><strong>Which station is the starting point?</strong> — Asked only when you reopen Line Settings after placing stations
+                    (right after you create a new line there are no stations, so it isn't asked; for details, see <a href="#origin">Starting Point Station</a>).</li>
             </ul>
-            <div class="callout">
-                <strong>The starting point station isn't asked for here.</strong>
-                It <strong>helps decide the station order on the diagram</strong>; without it, the diagram can't be laid out
-                correctly, but when Line Settings opens, there are no stations yet.
-                <strong>You are asked on the spot when you place the first station</strong>.
-                To choose again later, open Line Settings in "Advanced" mode.
-            </div>
             <p>
                 In "Advanced" mode, the same content appears in <strong>a single window listing everything</strong> (the starting point station is also chosen here).
-                It also has <strong>Line name on timetables</strong> (can differ from the name shown in map selection) and
-                an <strong>In progress</strong> checkbox. The window's content is written when you press
+                It also has <strong>Line name on timetables</strong> (can differ from the name shown in map selection). The window's content is written when you press
                 <strong>"Save and close"</strong>.
             </p>
+            <p>
+                Your own maps appear in map selection even while unfinished, so you can test-play them (no "in progress" mark is shown).
+            </p>
+            <h3 id="origin">Starting Point Station</h3>
+            <p>
+                The starting point is the station that <strong>helps decide the station order on the diagram</strong> (usually the station at the left end of the line); without it, the diagram can't be laid out correctly.
+                The top of the "Whole line" view is an end station from which trains leave toward the right on the map. If there are two or more such ends, the one nearest the starting point goes at the top.
+            </p>
+            <ul>
+                <li><strong>Line Settings right after creating a new line don't ask for it</strong> (there are no stations yet).
+                    <strong>You are asked on the spot when you place the first station</strong>.</li>
+                <li>To change it later, open <strong>File → Line Settings...</strong>. In Easy mode, reopening it after placing stations adds
+                    <strong>"Which station is the starting point?"</strong> to the questions. In Advanced mode, choose the starting point station in the list window.</li>
+                <li>If a <strong>starting point station</strong> row appears in the to-do list, in Easy mode press <strong>"Choose starting point"</strong> on the row to open a window that asks only for the starting point;
+                    in Advanced mode, press <strong>→</strong> on the row to open Line Settings (see <a href="map-lint.en.html#list">To-Do List and Fixes</a>).</li>
+            </ul>
         </section>
 
         <section id="lint">
             <h2>🧾 To-do (Pre-save Check)</h2>
             <p>
                 <strong>File → To-do...</strong> lists what is currently missing.
-                The same check also runs when you save. Press an item's <strong>→</strong> and the camera jumps to that spot,
-                and the named track <strong>flashes red</strong>.
-                If saving failed because of errors, the band at the bottom of the screen says so too (errors are listed first).
+                The same check also runs when you save.
+                In Easy mode, press <strong>"Fix in Advanced mode"</strong> at the left of a row: the editor switches to Advanced mode,
+                the camera jumps to that spot, and the tool for fixing it is selected.
             </p>
             <ul>
-                <li><strong>Errors (red)</strong> — <strong>You can't save</strong>. Only things that would break or lose data if left alone appear here
-                    (CSV rows discarded on load, a starting point pointing to a station that doesn't exist, and so on).</li>
-                <li><strong>Warnings (to-do)</strong> — You can save. These are things that can be expected in a work in progress
-                    (starting point station not set, mismatches between signals and routes, missing or extra single-track flags, platforms shorter than the trainset, and so on).</li>
+                <li><strong>Errors (red)</strong> — <strong>You can't save</strong>. Only things that would break if left alone.</li>
+                <li><strong>Warnings (to-do)</strong> — You can save. These are things that can be expected in a work in progress.</li>
             </ul>
+            <p>
+                The causes and fixes for each category of row are collected in <a href="map-lint.en.html">To-Do List and Fixes</a>.
+            </p>
             <div class="callout tip">
                 The idea is: <strong>when the list is empty, the line is finished</strong>.
                 It's fine to have warnings while you work. Clearing them before you play saves you from scrambling once trains are running.
@@ -433,6 +472,10 @@
                 <strong>Your own maps don't appear in Scenario mode or Tutorial.</strong>
                 These are designed for the bundled lines.
             </div>
+            <p>
+                To use your own map in <strong>co-op play</strong>, publish it to the Workshop first
+                (<a href="workshop.en.html#publish">Workshop</a>, <a href="coop.en.html#maps">Co-op Play</a>).
+            </p>
             <h3>Deleting Your Own Map</h3>
             <p>
                 Select your map in the Sandbox or Timetable Builder map list and press <strong>"Delete This Map..."</strong> at the bottom right
@@ -459,15 +502,14 @@
             <h3>File</h3>
             <ul>
                 <li><kbd>F5</kbd> Save / <kbd>F9</kbd> Load</li>
-                <li><kbd>Ctrl</kbd>+<kbd>Z</kbd> Undo / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> Redo</li>
+                <li><kbd>Ctrl</kbd>+<kbd>Z</kbd> Undo / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> (<kbd>Ctrl</kbd>+<kbd>Y</kbd>) Redo</li>
             </ul>
             <h3>While Editing</h3>
             <ul>
                 <li><kbd>R</kbd> — Rotate a station 180°</li>
-                <li><kbd>Delete</kbd> — Delete the selected item / <kbd>Esc</kbd> — Cancel the current operation, close a window</li>
-                <li>Items used by something else can't be deleted.
-                    If you see "Cannot Delete", first detach whatever is using it</li>
-                <li><kbd>Ctrl</kbd>+<kbd>A</kbd> — Select all in bulk edit mode</li>
+                <li><kbd>Delete</kbd> — Delete the selected item (while using "Connect Stations", remove the last bend point)</li>
+                <li><kbd>Esc</kbd> — Cancel the current operation, close a window</li>
+                <li>Keys for the Advanced mode tools are in <a href="map-editor-advanced.en.html#keys">Map Editor: Advanced</a></li>
             </ul>
         </section>
 
@@ -476,8 +518,15 @@
             <h3><kbd>R</kbd> doesn't work after placing a station</h3>
             <p>
                 Right after typing a station name or similar with an input method (IME) such as for Japanese, Chinese or Korean, the IME may still be active and swallow keys for conversion.
-                In the latest version, it is turned off automatically when the window closes. In older versions,
+                It is turned off automatically when the window closes; if the key still doesn't work,
                 click an empty spot in the left panel before pressing the key.
+            </p>
+            <h3>I want to remove a station or a connection I placed earlier</h3>
+            <p>
+                Right after placing it, <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes it entirely.
+                Later on, switch to "Advanced" at the top right and enclose the station with <strong>"Move ▾" → "Move Coordinates in Area"</strong>, then press <kbd>Delete</kbd>;
+                for track between stations, enclose it with <strong>"Wiring ▾" → "Track Bulk"</strong> and press <kbd>Delete</kbd>.
+                Everything removed along with it (routes, signals and so on) is listed in a confirmation window (<a href="map-editor-advanced.en.html#keys">Map Editor: Advanced</a>).
             </p>
             <h3>"Ends that can be connected" don't light up</h3>
             <p>
