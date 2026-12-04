@@ -467,7 +467,7 @@
                 <strong>"Couple with (train number) (scheduled coupling, in the swapped order)"</strong> couples them as scheduled with front and rear swapped, and they uncouple at the scheduled station.
                 If the swapped order is a problem, cancel the coupling and let each one leave.
                 This button does not appear when the swapped order would leave the two blocking each other at the uncoupling station (for example, the train now in front ends or turns back there while the rear one goes on).
-                If you specify the coupling again in the current order with "Couple with (train number)...", the confirmation area warns you that a train will be blocked (a shape where the front train turns back cannot be specified).
+                If you specify the coupling again in the current order with "Couple with (train number)...", the confirmation bar warns you that a train will be blocked (a shape where the front train turns back cannot be specified).
             </p>
 
             <h3 id="case-spare">Add a spare to make 6 cars</h3>
@@ -554,7 +554,7 @@
             <ul>
                 <li>Any coupling either train had planned at the same station is cancelled as a <strong>replacement</strong> when you set the new one (changing the partner or the coupling station works the same way)</li>
                 <li>The confirmation bar also lists stations that will no longer be served, services that will have no vehicle assigned, couplings cancelled by the replacement, extra stops, skip stops and departure delays cancelled because the path changes, later departures, and so on</li>
-                <li>A track with no route the later train can enter on a guide signal, a pair whose combined length doesn't fit on the track, and a layout where one train would be blocked from leaving at the uncoupling station can't be set (the confirmation bar shows the reason)</li>
+                <li>A track with no route the later train can enter on a guide signal, a pair whose combined length doesn't fit on the track, and a layout where the front train turns back at the uncoupling station and blocks the rear one can't be set (the confirmation bar shows the reason). A layout where the front train stays at the uncoupling station and the rear one continues can be set, but the confirmation bar warns you (after uncoupling, the rear train won't depart until you send the front train out as a new service or link it to another service)</li>
             </ul>
             </details>
 
