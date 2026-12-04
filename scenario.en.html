@@ -223,6 +223,14 @@
                         <strong>Trains that pass through are not counted</strong>.
                         If the count falls short when the time window ends, <strong>the failure is settled at that moment</strong>.</td>
                 </tr>
+                <tr>
+                    <td><strong>Depart coupled</strong></td>
+                    <td>When the time window ends (fails if short)</td>
+                    <td>You clear it if, during the set time window, at least the required number of pairs depart the target station <strong>still coupled</strong> (if a train is specified, only pairs that include it count).
+                        Trains departing alone are not counted. <strong>Each coupled pair counts as one</strong>.
+                        The right end of the row shows the coupled departures so far against the number required.
+                        If the count falls short when the time window ends, <strong>the failure is settled at that moment</strong>.</td>
+                </tr>
             </table>
             <p>
                 Trains running <a href="coupling-diagram.en.html">coupled</a> count as <strong>two trains</strong> for objectives.
