@@ -95,7 +95,7 @@
                 How to build a timetable with coupling and uncoupling is covered in <a href="coupling-diagram.en.html">Coupling — Timetable Builder</a>.
             </p>
             <div class="callout tip">
-                The examples on this page use the line from the DLC "Niigata Chiho Railway". Right now it is the only official line where a later train can be brought onto an occupied track on a guide signal to couple (on other lines you can only couple two trains that both start at the same station, from their origin).
+                The examples on this page use the line from the DLC "Niigata Chiho Railway". Right now it is the only official line where a later train can be brought onto an occupied track on a guide signal to couple. On lines without guide settings, the coupling operations are not shown.
                 To couple, the line needs to be set up so that the later train can be brought onto the track on a <strong><a href="glossary.en.html#guide-signal">guide signal</a></strong> (on your own maps, this can't be set up in the current version yet; an update <strong>in or after January 2027</strong> is planned to let you set it up in the Map Editor too, though this may change with development. Then, even without the DLC, you will be able to play coupling on your own maps and on Workshop maps).
             </div>
             <h3 id="example">The example on this page</h3>
@@ -480,7 +480,7 @@
             </ol>
             <p>
                 The run enters the track on a guide signal and couples <strong>in front of the partner (on the side the partner leaves from)</strong>.
-                So if they uncouple at an intermediate station, the 2 cars left in front would block the partner; they <strong>automatically go on into a depot or siding beyond that station</strong> (if there is none, you are told that the train can't uncouple there; choose to stay coupled to the final stop instead).
+                So if they uncouple at an intermediate station, the 2 cars left in front would block the partner; they <strong>stay on that station's track</strong> (they don't go into a depot by themselves). When you set the coupling you're warned that the partner "can't leave as it is", so before the uncoupling, press <strong>"Into headshunt"</strong> on that station's row in the run's Timetable Change, or use <strong>"Link to Service"</strong> to put them on a next service (for example, uncouple at Sanjo and put them on a Tsubame Line service). If you do nothing, the partner waits until the 2 cars move.
                 If the run is already linked to a next service, unlink it first in Timetable Change.
                 <span id="case-reverse"></span>Only when the partner <strong>passes through this station</strong> (or continues in the same direction as a section path) can you <strong>have the run arrive first</strong> instead. Then it stops at <strong>the end of the track it entered from</strong> and waits,
                 and the partner later enters from the opposite side on a guide signal and couples behind it (coupling from opposite directions; for example, put 2 cars from the depot in first and attach them in front of the 4 cars coming from Nagaoka).
