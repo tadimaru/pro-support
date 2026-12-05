@@ -690,6 +690,32 @@ figure.shot img:hover { opacity: 0.85; }
 }
 .contact-banner a { color: var(--accent); font-weight: bold; }
 
+/* トップページのお知らせの帯（build.py の INDEX_NOTICES） */
+.notice-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    background: var(--surface);
+    border: 1px solid #d14343;
+    border-left-width: 5px;
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    font-size: 14px;
+}
+.notice-badge {
+    background: #d14343;
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 999px;
+    padding: 2px 10px;
+    white-space: nowrap;
+}
+.notice-banner a { color: var(--accent); font-weight: bold; }
+.notice-date { color: var(--text-dim); font-size: 12px; margin-left: auto; }
+
 /* お問い合わせフォーム */
 .form-container { background: #fff; padding: 10px; border-radius: var(--radius); margin-top: 20px; }
 .form-container iframe { width: 100%; border: none; }
