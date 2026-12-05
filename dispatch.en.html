@@ -514,7 +514,9 @@
                 <li><strong>Create New Service</strong>: choose the direction, train type and departure time to build a path,
                     and set up a <strong>turnback</strong> or <strong>continuing</strong> service.</li>
                 <li><strong>Unlink</strong>: breaks the link to the following service
-                    (you can't unlink once the following service has started running).</li>
+                    (you can't unlink once the following service has started running).
+                    The following service is left with no vehicle assigned (a dotted line). A service you made with "Create New Service" (an extra train that is not in the plan) is not left as a dotted line but removed from the diagram (<kbd>Ctrl</kbd>+<kbd>Z</kbd> brings it back).
+                    Dropping the extra train does <strong>not undo the short termination</strong> of the train you made it from (the rest of that run stays with no vehicle assigned).</li>
                 <li><strong>Renumber a train</strong>: type into the <strong>"Train no."</strong> field at the top right of the window and press <strong>"Change"</strong>
                     (or <kbd>Enter</kbd>). Works for running trains, trains waiting to depart, and drafts left over after terminating short.
                     Only <strong>that service</strong> changes; the number of the service after the turnback stays as it is.
