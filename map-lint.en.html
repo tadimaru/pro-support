@@ -129,7 +129,7 @@
                 <tr><td><strong>Switch</strong></td><td>Switch</td><td>A crossover track is in a straight slot of a double crossover</td></tr>
                 <tr><td><strong>Route's first TC</strong></td><td>Route</td><td>The first track circuit was left out by one section</td></tr>
                 <tr><td><strong>Route's end TC</strong></td><td>Route</td><td>The path includes track circuits beyond an end lever on a platform track</td></tr>
-                <tr><td><strong>Route composition</strong></td><td>Route</td><td>The path's track circuits are not connected / a switch instruction is missing or doesn't match the path ("Redraw path" → "Replace with this path") / two routes cover exactly the same track circuits</td></tr>
+                <tr><td><strong>Route composition</strong></td><td>Route</td><td>The path's track circuits are not connected / a switch instruction is missing or doesn't match the path ("Redraw path" → "Replace with this path") / two routes cover exactly the same track circuits / two routes have the same start lever and end point and differ only in path (delete one of them)</td></tr>
                 <tr><td><strong>Route order</strong></td><td>Route</td><td>A route listed from the end side was reordered on load (disappears when you save)</td></tr>
                 <tr><td><strong>Diamond crossing</strong></td><td>Route</td><td>No route crosses on one of the diamond crossing's lines (place levers on both sides of the crossing and make a route)</td></tr>
                 <tr><td><strong>Route After Stop</strong></td><td>Station</td><td>A route starts partway along the platform of a Route After Stop station, so it opens before the train arrives (<a href="map-editor-advanced.en.html#stop-hold">Route After Stop</a>)</td></tr>
@@ -139,6 +139,7 @@
                 <tr><td><strong>Platform length</strong></td><td>Car type</td><td>The longest trainset plus 20 m at each end doesn't fit on any platform track (shorten the vehicles or rebuild the station)</td></tr>
                 <tr><td><strong>Car type</strong></td><td>Car type</td><td>There are no car types at all (trains can't run, and platform length is not checked)</td></tr>
                 <tr><td><strong>Platform</strong></td><td>Platform</td><td>The corners of a notched platform are out of order (delete it and place the corners again in order around the outline)</td></tr>
+                <tr><td><strong>Overlapping end levers</strong></td><td>Lever</td><td>Two end levers sit at the same position (this lets routes that differ only in path be created; delete the extra end lever)</td></tr>
                 <tr><td><strong>Unused lever</strong></td><td>Lever</td><td>A lever not used by any route (pressing it does nothing; delete it if not needed)</td></tr>
                 <tr><td><strong>Signal without a governing route</strong></td><td>Signal</td><td>The route was deleted but its signal was left behind (maps made before v0.4.5; it can only show red)</td></tr>
                 <tr><td><strong>Station Levers</strong></td><td>Station Levers</td><td>A lever is not assigned to a station (manual/auto station control doesn't work)</td></tr>
