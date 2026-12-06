@@ -220,13 +220,14 @@
                 <tr><td>一時停止 (Space)</td><td>プレイ（開始したあと）</td><td><a href="#time">時間の操作</a></td></tr>
                 <tr><td>協力プレイ: 部屋の窓</td><td>協力プレイ中</td><td><a href="coop.html#host">協力プレイ編</a></td></tr>
                 <tr><td>協力プレイ: やめる…</td><td>協力プレイ中</td><td><a href="coop.html#leave">協力プレイ編</a></td></tr>
-                <tr><td rowspan="7"><strong>ウィンドウ</strong></td>
+                <tr><td rowspan="8"><strong>ウィンドウ</strong></td>
                     <td>ダイヤグラム表示</td><td>いつでも</td><td><a href="dispatch.html#diagram-view">運転指令編</a></td></tr>
                 <tr><td>ダイヤグラム窓を追加</td><td>プレイ</td><td><a href="dispatch.html#diagram-view">運転指令編</a></td></tr>
                 <tr><td>ログ表示</td><td>いつでも</td><td><a href="#log">通知ログについて</a></td></tr>
                 <tr><td>列車情報</td><td>列車を選んでいるとき</td><td><a href="dispatch.html#train-info">運転指令編</a></td></tr>
                 <tr><td>指令</td><td>プレイ（列車を選んでいるとき）</td><td><a href="dispatch.html#commands">運転指令編</a></td></tr>
                 <tr><td>路線の案内 (F7)</td><td>いつでも</td><td><a href="dispatch.html#line-guide">運転指令編</a></td></tr>
+                <tr><td>駅を探す (Ctrl+F)</td><td>いつでも</td><td><a href="#find-station">マップの操作</a></td></tr>
                 <tr><td>窓の位置をリセット</td><td>いつでも</td><td>ずれた窓を元の位置へ戻します</td></tr>
             </table>
 
@@ -268,6 +269,8 @@
                 <li>てこ … <code>てこ 1（球場前駅・発点/本線）</code></li>
                 <li>信号機 … <code>進路 1C の信号機（球場前駅 てこ 1 → C）</code>。その信号機が担当する進路と、発点・着点のてこが出ます（閉塞信号機は出ません）。同じ場所に重ねた信号機は、<code>進路 1A・1B・1C の信号機（球場前駅 てこ 1 → A・B・C）</code>のようにまとめて出ます</li>
                 <li>列車 … <code>712B 普通 仙台行（国分町 停車中）</code></li>
+                <li>線路のつなぎ目 … 離れた所に描かれた線路へ続く端です。カーソルを合わせると、<strong>つながる先が光り、両端が線で結ばれます</strong>
+                    （<a href="lines.html#track-jump">路線ガイド</a>）</li>
             </ul>
         </section>
 
@@ -293,6 +296,9 @@
                     よく使う指令の小さなメニューが出ます（<a href="dispatch.html#commands">運転指令編</a>）。</li>
                 <li><strong>追尾</strong> — 列車を選んで <kbd>F</kbd> を押すと、カメラがその列車を追いかけます。
                     自分でパンすると自動的に解除されます。</li>
+                <li id="find-station"><strong>駅を探す</strong> — <kbd>Ctrl</kbd>+<kbd>F</kbd>（または<strong>「ウィンドウ」→「駅を探す (Ctrl+F)」</strong>）で窓が開きます。
+                    駅名を打つと一覧が絞り込まれ、選ぶと<strong>マップがその駅へ移り、駅が数秒光ります</strong>。
+                    ログや指令ヘルプに出てきた駅がマップのどこか分からないときに使います。もう一度 <kbd>Ctrl</kbd>+<kbd>F</kbd> で閉じます。</li>
             </ul>
         </section>
 
@@ -424,6 +430,11 @@
                 <strong>「▼ 新着 N 件 — ここをクリックか End キーで最新へ」</strong>が出ます。
                 これをクリックするか <kbd>End</kbd> キーで最新に戻ります（表示するカテゴリを切り替えたときも最新に戻ります）。
             </p>
+            <p>
+                「駅の外で止まったまま」「列車が出発できない」「次の運用なしで番線をふさぐ」「併結・解結で相手を待つ」の警告は、
+                状況が解消すると行が<strong>灰色</strong>になり、<strong>「✓ …（解消済み 時刻）」</strong>と出ます。もう対応しなくてよい印です。
+                同じ警告を <strong>×N</strong> にまとめた行は、全部が解消したときに解消済みになります。
+            </p>
             <div class="callout">
                 <strong>「進路・連動」カテゴリは既定で非表示</strong>です。
                 自動進路が開かなかった理由まで追いかけたいときは、設定でオンにしてください。
@@ -448,6 +459,7 @@
                 <li><kbd>Shift</kbd>+<kbd>Esc</kbd> — ゲームを終了する（保存するかを確かめる窓が出ます）</li>
                 <li><kbd>F12</kbd> — スクリーンショット撮影</li>
                 <li><kbd>F7</kbd> — 路線の案内（時刻表・駅間の所要時間・停車駅）を開く / 閉じる</li>
+                <li><kbd>Ctrl</kbd>+<kbd>F</kbd> — 駅を探す窓を開く / 閉じる</li>
             </ul>
             <h3>プレイ中</h3>
             <ul>

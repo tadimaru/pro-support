@@ -490,7 +490,10 @@
                     Tracks with a train on them, or that another train is due to use, are dimmed with the reason.
                     The switch directions are found automatically, so you don't need to terminate the train and set up a separate deadhead.
                     Once in the headshunt, send it out in the opposite direction with <strong>Create new service</strong>.
-                    If the train would no longer connect to its next service, a confirmation bar appears. <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes it.</li>
+                    If the train would no longer connect to its next service, a confirmation bar appears. <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes it.<br>
+                    <strong>A train you terminated short, or one that has reached its final stop,</strong> can also be sent into a headshunt from its current track right away:
+                    press <strong>"Into headshunt"</strong> in the "└Headshunt" row under the final stop. This creates a new service (it departs at the earliest possible time,
+                    with the train type currently chosen in the new-service fields). For a coupled pair left standing together, do this from the front train's window and both go in together.</li>
                 <li><strong>Adjust dwell times</strong>: changes the dwell seconds at each upcoming stop (later times shift accordingly).
                     Instead of seconds, you can also <strong>enter the departure time directly</strong> (the difference from the arrival time becomes the dwell).
                     If the time you enter departs in an earlier minute than scheduled, it is shown in red as a warning (the setting is still accepted. Against a scheduled 18:10:50, 18:10:00 in the same minute shows no warning, but 18:09:55 does).
@@ -537,7 +540,7 @@
                 <li>Press <strong>"Create / Recalculate Path"</strong> and a path is drawn automatically to the end of the line.
                     If several departure routes leave the track, they are tried in turn.
                     If none works, <strong>the reason and how to fix it</strong> are shown in the path area (for example, that another track of the same station or the opposite direction would work).</li>
-                <li>Looking at the resulting draft path, adjust <strong>"Terminate Here"</strong>, dwell seconds, extra stops and skip stops,
+                <li>Looking at the resulting draft path, adjust <strong>"Terminate Here"</strong>, dwell seconds (the <strong>"+30 s"</strong> and <strong>"+1 min"</strong> buttons add to them, or to the value you have typed in the field), extra stops and skip stops,
                     and switch directions. <strong>"Change…"</strong> on the <strong>"Destination"</strong> row at the top of the path list lets you pick a station and then a track, and extends the path there,
                     finding the switch directions automatically (the same as in timetable editing).</li>
                 <li>Confirm with <strong>"Confirm (link the vehicle)"</strong>. To give up, use "Discard Draft".</li>
@@ -665,6 +668,7 @@
                 <li><a href="#line-guide">The Line Guide window</a>: station schedules, running times between stations, and calling points by train type.</li>
                 <li><a href="#train-info">The Train Info window and the labels on the map</a>: the selected train's delay, orders and turnback.</li>
                 <li><a href="#diagram-view">The diagram</a>: the flow of the whole line, shown as planned, actual and predicted lines.</li>
+                <li><a href="help.en.html#find-station">Find Station</a> (<kbd>Ctrl</kbd>+<kbd>F</kbd>): find a station on the map by its name.</li>
             </ul>
         </section>
 
@@ -814,7 +818,7 @@
                     Once a view has been saved (including by toggling station or depot/headshunt display, expanding tracks, or saving with "Edit"), it isn't recreated automatically, even after a game update.
                     See <a href="diagram-edit.en.html#views-after-map">Timetable Builder</a> for how to recreate it.
                     With <strong>"Edit"</strong>, choose a view name and stations to create, modify or delete views
-                    ("Whole line" can't be deleted).</li>
+                    ("Whole line" can't be deleted. You can also rename the automatically created views, such as the main line or a branch direction).</li>
                 <li id="flip-vertical"><strong>Flip vertically</strong>: Open "Edit" and press <strong>"Flip vertically (current view: ...)"</strong>
                     to swap the top and bottom of the vertical axis of the view currently shown (press again to restore). You can choose whether the origin or the terminus is at the top.
                     The order of stations itself doesn't change, and the order of expanded track rows (track 1 at the top) stays the same.

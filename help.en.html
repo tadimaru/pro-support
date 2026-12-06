@@ -220,13 +220,14 @@
                 <tr><td>Pause (Space)</td><td>Play (after starting)</td><td><a href="#time">Time Controls</a></td></tr>
                 <tr><td>Co-op: Room Window</td><td>During co-op</td><td><a href="coop.en.html#host">Co-op</a></td></tr>
                 <tr><td>Co-op: Quit...</td><td>During co-op</td><td><a href="coop.en.html#leave">Co-op</a></td></tr>
-                <tr><td rowspan="7"><strong>Window</strong></td>
+                <tr><td rowspan="8"><strong>Window</strong></td>
                     <td>Show Diagram</td><td>Always</td><td><a href="dispatch.en.html#diagram-view">Dispatching</a></td></tr>
                 <tr><td>Add Diagram Window</td><td>Play</td><td><a href="dispatch.en.html#diagram-view">Dispatching</a></td></tr>
                 <tr><td>Show Log</td><td>Always</td><td><a href="#log">About the Notification Log</a></td></tr>
                 <tr><td>Train Info</td><td>While a train is selected</td><td><a href="dispatch.en.html#train-info">Dispatching</a></td></tr>
                 <tr><td>Orders</td><td>Play (while a train is selected)</td><td><a href="dispatch.en.html#commands">Dispatching</a></td></tr>
                 <tr><td>Line Guide (F7)</td><td>Always</td><td><a href="dispatch.en.html#line-guide">Dispatching</a></td></tr>
+                <tr><td>Find Station (Ctrl+F)</td><td>Always</td><td><a href="#find-station">Map Controls</a></td></tr>
                 <tr><td>Reset Window Positions</td><td>Always</td><td>Puts windows back in their original positions</td></tr>
             </table>
 
@@ -268,6 +269,8 @@
                 <li>Lever … <code>Lever 1 (Kyujo-mae, Start/main)</code></li>
                 <li>Signal … <code>Signal for route 1C (Kyujo-mae Lever 1 → C)</code>. Shows the route the signal governs and its start and end levers (not shown for block signals). Signals stacked at the same spot are listed together, like <code>Signal for route 1A, 1B, 1C (Kyujo-mae Lever 1 → A, B, C)</code></li>
                 <li>Train … <code>712B Local for Sendai (Stopped at Kokubuncho)</code></li>
+                <li>Track jump … an end that continues on a track drawn elsewhere on the map. Hovering over it <strong>highlights the connecting end and joins the two ends with a line</strong>
+                    (<a href="lines.en.html#track-jump">Line Guide</a>)</li>
             </ul>
         </section>
 
@@ -293,6 +296,9 @@
                     of frequently used orders (<a href="dispatch.en.html#commands">Dispatching</a>).</li>
                 <li><strong>Follow</strong> — Select a train and press <kbd>F</kbd>, and the camera follows that train.
                     Panning yourself cancels it automatically.</li>
+                <li id="find-station"><strong>Find a station</strong> — Press <kbd>Ctrl</kbd>+<kbd>F</kbd> (or <strong>"Window" → "Find Station (Ctrl+F)"</strong>) to open the window.
+                    Type a station name to narrow the list; choose one and <strong>the map moves to that station and highlights it for a few seconds</strong>.
+                    Use it when you can't tell where on the map a station mentioned in the log or the dispatch help is. Press <kbd>Ctrl</kbd>+<kbd>F</kbd> again to close it.</li>
             </ul>
         </section>
 
@@ -425,6 +431,11 @@
                 <strong>"▼ N new — click here or press End to jump to the latest"</strong> appears at the bottom.
                 Click it or press <kbd>End</kbd> to return to the latest (switching the displayed categories also returns to the latest).
             </p>
+            <p>
+                Warnings for "Stopped outside station", "Train cannot depart", "Blocking a track with no next service" and "Waiting on coupling / uncoupling"
+                turn <strong>gray</strong> once the situation clears, and show <strong>"✓ … (resolved time)"</strong>, so you know you no longer need to act on them.
+                A row that combines the same warning as <strong>×N</strong> becomes resolved when all of them have cleared.
+            </p>
             <div class="callout">
                 <strong>The "Routes &amp; interlocking" category is hidden by default</strong>.
                 If you want to track down why an automatic route didn't set, turn it on in Settings.
@@ -449,6 +460,7 @@
                 <li><kbd>Shift</kbd>+<kbd>Esc</kbd> — Quit the game (a window asks whether to save)</li>
                 <li><kbd>F12</kbd> — Take a screenshot</li>
                 <li><kbd>F7</kbd> — Open / close the line guide (schedules, running times between stations, calling points)</li>
+                <li><kbd>Ctrl</kbd>+<kbd>F</kbd> — Open / close the Find Station window</li>
             </ul>
             <h3>During Play</h3>
             <ul>

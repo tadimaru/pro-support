@@ -448,7 +448,14 @@
                     Track circuits given the same track number (the same track with its platform split) all get the same setting.
                     Only <strong>tracks with a track number</strong> can be set per track, and the choice appears when you edit the station after registering it.
                     The per-track choice applies immediately; the station's checkbox applies when you press "Update Station".</li>
+                <li id="label-offset"><strong>Station name position</strong> — Appears while you are editing a registered station.
+                    When the station name on the map overlaps other tracks or track number labels, shift it <strong>one grid square at a time</strong> with <strong>↑ ↓ ← →</strong>.
+                    <strong>"Default position"</strong> puts it back. It moves right away without waiting for "Update Station", and <strong>the station name on the play screen appears in the same place</strong>
+                    (at a station with several platforms, all of its names move together).</li>
             </ul>
+            <p>
+                "Register Station" and "Update Station" can also be pressed with <kbd>Enter</kbd> (<kbd>Enter</kbd> pressed in a track number field only confirms that track number).
+            </p>
             <p>
                 How to build a tandem-stabling depot, a track with a signal partway along the platform, and a turnback on the main line
                 is collected in <a href="#recipes">Wiring Recipes</a>.
@@ -742,7 +749,10 @@
                 <li><kbd>Ctrl</kbd>+<kbd>Z</kbd> undo / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> (<kbd>Ctrl</kbd>+<kbd>Y</kbd>) redo</li>
                 <li><kbd>Ctrl</kbd>+<kbd>A</kbd> — select all in the bulk tools</li>
                 <li><kbd>F5</kbd> save / <kbd>F9</kbd> load / <kbd>H</kbd> show all / right-drag to pan (in <strong>Move Coordinate</strong> and <strong>Map notes</strong>, right-dragging on a point or note grabs it instead), <kbd>Ctrl</kbd>+wheel to zoom</li>
-                <li><kbd>Enter</kbd> — register a lever, route or signal</li>
+                <li><kbd>Enter</kbd> — works like pressing the confirm button, such as register or apply.
+                    It registers levers, routes, signals, stations, platforms, track jumps and map notes, presses "Assign to this station" in Station Levers, and confirms [Move Coordinate].
+                    On screens with two confirm buttons or that move points ("Update" and "Register car type" in [Car Type], "Apply" and "Save Individual" in [Track Bulk], "Apply" in [Move Coordinates in Area]),
+                    it works <strong>only while you are typing in the field above that button</strong>. Confirmation windows, such as for deleting, don't go ahead with <kbd>Enter</kbd></li>
             </ul>
         </section>
 
