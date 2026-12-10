@@ -143,10 +143,20 @@
                     <strong>You need vehicles to make a timetable</strong>, and platform lengths are also determined from the trainset length here.</li>
                 <li><strong>Build stations</strong> — Choose layouts and place them on the map.</li>
                 <li><strong>Connect stations</strong> — Lay the track, blocks, and signals between stations in one go.</li>
+                <li><strong>(If needed) touch up in Advanced mode</strong> — Layouts that the station shapes don't have (sidings, depots, junctions, etc.) and track drawn by hand between stations
+                    are finished in Advanced mode in this order: <strong>track → levers → routes → signals → single-track flag → station levers</strong>
+                    (<a href="map-editor-advanced.en.html#order">Advanced 1, "The Order for Building by Hand"</a>;
+                    for a single-track walkthrough, see <a href="map-editor-interlocking.en.html#single-line-manual">Advanced 2, "Example: Building a Single-Track Section by Hand"</a>).
+                    Skip this step if you build only in Easy mode.</li>
                 <li><strong>Choose the starting point station</strong> — The station that helps decide the station order on the diagram (usually the station at the left end of the line).
                     <strong>You are asked on the spot when you place the first station</strong>, so this is usually already done
                     (for details, see <a href="#origin">Starting Point Station</a> in Line Settings).</li>
-                <li><strong>Save</strong> — <kbd>F5</kbd>. If any to-do items remain, they are shown in a list.</li>
+                <li><strong>Save</strong> — <kbd>F5</kbd>. If any to-do items remain, they are shown in a list.
+                    <strong>Keep fixing until the list is empty</strong> (causes and fixes for each row are in the <a href="map-lint.en.html">to-do list guide</a>).</li>
+                <li id="flow-check"><strong>Run trains to check</strong> — Open your line in <strong>Timetable Builder</strong> from the title screen (<a href="#play">Playing on Your Own Line</a>),
+                    draw one train, and run it in the <kbd>F5</kbd> <a href="diagram-edit.en.html#preview">Preview (Test Run)</a>.
+                    If a train stops somewhere and won't move on, check the levers, routes, and signals there
+                    (<a href="map-editor-interlocking.en.html#faq">Advanced 2, "Common Stumbling Blocks"</a>). For single track, run trains in both directions and check that they pass each other.</li>
             </ol>
         </section>
 
@@ -364,6 +374,8 @@
                 It is added automatically if you lay the track as single track with "Connect Stations". If you drew the track by hand in Advanced mode,
                 add it by following <a href="map-editor-interlocking.en.html#single-line">Advanced 2: Building Single-Track Sections</a>.
                 This flag is used for deadlock prevention and for assigning station levers.
+                If you want to add signals or routes by hand to single track that was laid automatically,
+                see <a href="map-editor-interlocking.en.html#single-line-manual">Advanced 2, "Example: Building a Single-Track Section by Hand"</a> for how the levers and routes are shaped (the automatic ones have the same shape).
             </div>
             <h3 id="single-line-example">Example: Building Three Single-Track Stations</h3>
             <p>

@@ -427,7 +427,8 @@
             <h3 id="single-line-flag">Setting the Flag and How It Looks</h3>
             <ul>
                 <li><strong>Single-track section flag</strong> — Set it on <strong>main line between stations</strong> shared by trains in opposite directions.
-                    It becomes an exclusive unit that prevents deadlocks. Flagged track gets <strong>a thin amber line beside it</strong> in every mode
+                    It becomes an exclusive unit that prevents deadlocks. While a train in one direction is using the section, routes in the opposite direction will not open
+                    (think of it as a one-way sign that switches to follow the trains). Flagged track gets <strong>a thin amber line beside it</strong> in every mode
                     (both stay visible even where it overlaps the purple inside stations).
                     <strong>"Select all single-track tracks"</strong> reselects only flagged track.
                     It also shows how many of the selected tracks are flagged as single track.</li>
@@ -461,6 +462,71 @@
                 <tr><td><strong>Wrong single-track flag</strong></td>
                     <td>A platform track of a station with 2 or more tracks is flagged. Trains can no longer meet at that station, so remove the flag from the platform track.</td></tr>
             </table>
+
+            <h3 id="single-line-manual">Example: Building a Single-Track Section by Hand</h3>
+            <p>
+                If you lay single track with "Connect Stations" in Easy mode or with <strong>Lay Track</strong>, everything described here is done automatically (the automatic result has the same shape).
+                Here we finish a section drawn by hand with <strong>Track Circuit</strong>, using the <strong>station A → station B direction</strong> as the example. The opposite direction (B → A) is built the same way, mirrored.
+            </p>
+            <figure class="diagram">
+                <svg viewBox="0 0 640 220" role="img" aria-label="Example of building a single-track section by hand: single track TC1 to TC4 between station A and station B, with 4 levers and 2 routes">
+                    <path class="fig-band" d="M150 80 L190 110 H450"/>
+                    <path class="fig-track" d="M30 80 H150 L190 110"/>
+                    <path class="fig-track" d="M30 140 H150 L190 110"/>
+                    <path class="fig-track" d="M190 110 H450"/>
+                    <path class="fig-track" d="M450 110 L490 80 H610"/>
+                    <path class="fig-track" d="M450 110 L490 140 H610"/>
+                    <path class="fig-line-b" d="M190 124 H450"/>
+                    <path class="fig-link" d="M450 110 L490 80 H560" style="stroke-width:3"/>
+                    <path class="fig-thin" d="M190 102 V118 M255 102 V118 M320 102 V118 M385 102 V118 M450 102 V118"/>
+                    <text class="fig-small" x="222" y="98" text-anchor="middle">TC1</text>
+                    <text class="fig-small" x="287" y="98" text-anchor="middle">TC2</text>
+                    <text class="fig-small" x="352" y="98" text-anchor="middle">TC3</text>
+                    <text class="fig-small" x="417" y="98" text-anchor="middle">TC4</text>
+                    <text class="fig-small" x="320" y="142" text-anchor="middle">Single-track flag (TC1-TC4)</text>
+                    <text class="fig-bold" x="80" y="40" text-anchor="middle">Station A</text>
+                    <text class="fig-bold" x="560" y="40" text-anchor="middle">Station B</text>
+                    <text class="fig-small" x="60" y="72" text-anchor="middle">Track 1</text>
+                    <text class="fig-small" x="60" y="158" text-anchor="middle">Track 2</text>
+                    <text class="fig-small" x="598" y="72" text-anchor="middle">Track 1</text>
+                    <text class="fig-small" x="598" y="158" text-anchor="middle">Track 2</text>
+                    <polygon points="132,72 146,80 132,88" fill="#e3b341" stroke="#7a5c12" stroke-width="1"/>
+                    <circle class="fig-circle" cx="215" cy="110" r="6"/>
+                    <polygon points="418,102 432,110 418,118" fill="#e3b341" stroke="#7a5c12" stroke-width="1"/>
+                    <circle class="fig-circle" cx="560" cy="80" r="6"/>
+                    <text class="fig-text" x="139" y="64" text-anchor="middle">①</text>
+                    <text class="fig-text" x="215" y="84" text-anchor="middle">②</text>
+                    <text class="fig-text" x="425" y="84" text-anchor="middle">③</text>
+                    <text class="fig-text" x="560" y="64" text-anchor="middle">④</text>
+                    <path class="fig-arrow" d="M300 172 h40 v-5 l10 9 l-10 9 v-5 h-40 z"/>
+                    <text class="fig-small" x="320" y="205" text-anchor="middle">Direction: station A → station B</text>
+                </svg>
+                <figcaption>Triangle = start lever, circle = end lever. ① Start lever at the exit end of track 1 at station A　② End lever at the entrance of the single track (TC1)　③ Start lever just before station B's home signal (TC4)　④ End lever on track 1 at station B. Blue band = starting route (① → ②; the path runs to TC4, the end of the single track), green dotted line = home route (③ → ④), orange line = single-track flag. Track 2 is built the same way.</figcaption>
+            </figure>
+            <ol class="step-list">
+                <li><strong>Place the levers</strong> (<a href="#lever">Lever</a>) — the four levers ① to ④ in the figure.
+                    ① (the start lever on station A's platform track) and ④ (the end lever on station B's platform track) already exist if you placed the stations with Station Module.
+                    Put ② on the first track of the single-track section (TC1, just after leaving station A), and ③ on the last track of the section (TC4, just before station B's home signal).</li>
+                <li><strong>Create the starting route</strong> (<a href="#route">Route</a>) — ① → ②. Include the track circuits from station A's exit switch <strong>all the way to TC4, the end of the single track</strong>.
+                    End lever ② is on TC1, but the path continues beyond it (an end lever that is not on a platform track does not cause a warning).
+                    If the route stops partway along the single track, it cannot watch for trains coming the other way.</li>
+                <li><strong>Create the home route</strong> — ③ → ④. Include the track circuits from station B's entrance switch to the platform track.
+                    Do not include TC4 itself, where the lever sits (the rule in <a href="#route">Route</a>).</li>
+                <li><strong>Place the signals</strong> — "Place signals for routes without one" in <a href="#route-signal-place">Signal Bulk</a> places the signals for both routes at once
+                    (to place them by hand, see <a href="#signal">Signal</a>).</li>
+                <li><strong>Build the opposite direction too</strong> — In the same way, create a starting route from the start lever on station B's platform track to an end lever on TC4 (path up to TC1),
+                    and a home route from a start lever on TC1 to the end lever on station A's platform track. Don't forget the routes from and to track 2.</li>
+                <li><strong>Set the single-track flag</strong> (<a href="#bulk">Track Bulk</a>) — Select TC1 to TC4 and press "Mark as Single-Track".
+                    <kbd>Alt</kbd>+click TC1 and then TC4 to select everything between them (<a href="#path-select">select along a route</a>). Do not select the stations' platform tracks.</li>
+                <li><strong>Station levers</strong> (<a href="#station-lever">Station Levers</a>) — Do this after setting the single-track flag (<a href="#single-line-order">Before Station Levers</a>).</li>
+                <li><strong>Save and check the to-do list</strong> — If there is no "Single-track flag" row, you're done. Finally, <a href="map-editor.en.html#flow-check">run trains to check</a>.</li>
+            </ol>
+            <div class="callout tip">
+                <strong>It's normal to see "Check single-track flag" partway through.</strong>
+                If the routes for the opposite direction don't exist yet when you set the flag, "Check single-track flag" appears in the to-do list.
+                That just means you have built only one direction so far; it disappears once the routes for the other direction are done.
+                Only if it remains after both directions are built, check that you haven't set the flag on one side of double track.
+            </div>
             <h3 id="single-line-order">Before Station Levers</h3>
             <div class="callout warn">
                 <strong>Assign levers after connecting the single-track sections.</strong>

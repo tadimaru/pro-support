@@ -427,7 +427,8 @@
             <h3 id="single-line-flag">単線指定の付け方と見え方</h3>
             <ul>
                 <li><strong>単線区間の指定</strong> — 対向列車が共用する<strong>駅間の本線</strong>に付けます。
-                    デッドロック防止の排他単位になります。指定した線路には、どのモードでも<strong>脇に琥珀色の細い線</strong>が付きます
+                    デッドロック防止の排他単位になります。ある向きの列車がこの区間を使っている間は、反対の向きの進路が開きません
+                    （向きが列車に合わせて切り替わる一方通行、と考えると分かりやすいです）。指定した線路には、どのモードでも<strong>脇に琥珀色の細い線</strong>が付きます
                     （駅の中の紫と重なっても両方見えます）。
                     <strong>「単線指定の線路をまとめて選択」</strong>で指定済みの線路だけを選び直せます。
                     選んでいる本数のうち何本が単線指定かも表示されます。</li>
@@ -461,6 +462,71 @@
                 <tr><td><strong>単線指定の誤り</strong></td>
                     <td>2 線以上の駅の番線に指定が付いている。その駅で行き違いができなくなるので、番線の指定を解除します。</td></tr>
             </table>
+
+            <h3 id="single-line-manual">お手本: 単線区間を手で作る</h3>
+            <p>
+                かんたんモードの「駅と駅をつなぐ」や《駅間敷設》で単線を敷くと、ここに書くことは全部自動で済みます（自動で作られるものも同じ形です）。
+                ここでは、《軌道》で手で引いた駅間を、<strong>A 駅 → B 駅の向き</strong>を例に仕上げます。反対の向き（B → A）は、同じ形を左右逆にして作ります。
+            </p>
+            <figure class="diagram">
+                <svg viewBox="0 0 640 220" role="img" aria-label="単線区間を手で作るお手本: A 駅と B 駅のあいだの単線 TC1〜TC4、てこ 4 本と進路 2 本">
+                    <path class="fig-band" d="M150 80 L190 110 H450"/>
+                    <path class="fig-track" d="M30 80 H150 L190 110"/>
+                    <path class="fig-track" d="M30 140 H150 L190 110"/>
+                    <path class="fig-track" d="M190 110 H450"/>
+                    <path class="fig-track" d="M450 110 L490 80 H610"/>
+                    <path class="fig-track" d="M450 110 L490 140 H610"/>
+                    <path class="fig-line-b" d="M190 124 H450"/>
+                    <path class="fig-link" d="M450 110 L490 80 H560" style="stroke-width:3"/>
+                    <path class="fig-thin" d="M190 102 V118 M255 102 V118 M320 102 V118 M385 102 V118 M450 102 V118"/>
+                    <text class="fig-small" x="222" y="98" text-anchor="middle">TC1</text>
+                    <text class="fig-small" x="287" y="98" text-anchor="middle">TC2</text>
+                    <text class="fig-small" x="352" y="98" text-anchor="middle">TC3</text>
+                    <text class="fig-small" x="417" y="98" text-anchor="middle">TC4</text>
+                    <text class="fig-small" x="320" y="142" text-anchor="middle">単線指定（TC1〜TC4）</text>
+                    <text class="fig-bold" x="80" y="40" text-anchor="middle">A 駅</text>
+                    <text class="fig-bold" x="560" y="40" text-anchor="middle">B 駅</text>
+                    <text class="fig-small" x="60" y="72" text-anchor="middle">1番線</text>
+                    <text class="fig-small" x="60" y="158" text-anchor="middle">2番線</text>
+                    <text class="fig-small" x="598" y="72" text-anchor="middle">1番線</text>
+                    <text class="fig-small" x="598" y="158" text-anchor="middle">2番線</text>
+                    <polygon points="132,72 146,80 132,88" fill="#e3b341" stroke="#7a5c12" stroke-width="1"/>
+                    <circle class="fig-circle" cx="215" cy="110" r="6"/>
+                    <polygon points="418,102 432,110 418,118" fill="#e3b341" stroke="#7a5c12" stroke-width="1"/>
+                    <circle class="fig-circle" cx="560" cy="80" r="6"/>
+                    <text class="fig-text" x="139" y="64" text-anchor="middle">①</text>
+                    <text class="fig-text" x="215" y="84" text-anchor="middle">②</text>
+                    <text class="fig-text" x="425" y="84" text-anchor="middle">③</text>
+                    <text class="fig-text" x="560" y="64" text-anchor="middle">④</text>
+                    <path class="fig-arrow" d="M300 172 h40 v-5 l10 9 l-10 9 v-5 h-40 z"/>
+                    <text class="fig-small" x="320" y="205" text-anchor="middle">A 駅 → B 駅の向き</text>
+                </svg>
+                <figcaption>三角＝発点てこ、丸＝着点てこ。① A 駅 1番線の出口側の発点てこ　② 単線の入口（TC1）の着点てこ　③ B 駅の場内の手前（TC4）の発点てこ　④ B 駅 1番線の着点てこ。青い帯＝出発進路（①→②。経路は単線の終わりの TC4 まで）、緑の点線＝場内進路（③→④）、橙の線＝単線指定。2番線も同じ形で作ります。</figcaption>
+            </figure>
+            <ol class="step-list">
+                <li><strong>てこを置く</strong>（<a href="#lever">てこ</a>）— 図の ①〜④ の 4 本です。
+                    ①（A 駅の番線の発点てこ）と ④（B 駅の番線の着点てこ）は、駅モジュールで置いた駅なら既にあります。
+                    ② は単線区間の入口の線路（A 駅を出てすぐの TC1）に、③ は単線区間の最後の線路（B 駅の場内信号機の手前の TC4）に置きます。</li>
+                <li><strong>出発進路を作る</strong>（<a href="#route">進路</a>）— ① → ②。通る軌道回路は、A 駅の出口の分岐器から<strong>単線区間の終わりの TC4 まで</strong>入れます。
+                    着点てこ ② は TC1 にありますが、経路は先まで延ばします（番線でない所の着点てこなので、警告は出ません）。
+                    単線の途中までしか入れないと、反対から来る列車を見張れません。</li>
+                <li><strong>場内進路を作る</strong> — ③ → ④。通る軌道回路は、B 駅の入口の分岐器から番線までです。
+                    てこが乗っている TC4 そのものは入れません（<a href="#route">進路</a>の決まり）。</li>
+                <li><strong>信号機を置く</strong> — 《信号機一括》の<a href="#route-signal-place">「信号機の無い進路に置く」</a>で、2 本の進路の信号機をまとめて置けます
+                    （手で置くときは<a href="#signal">信号機</a>）。</li>
+                <li><strong>反対の向きも作る</strong> — B 駅の番線の発点てこ → TC4 の着点てこ（経路は TC1 まで）の出発進路と、
+                    TC1 の発点てこ → A 駅の番線の着点てこの場内進路を、同じように作ります。2 番線からの進路・2 番線への進路も忘れずに。</li>
+                <li><strong>単線指定を付ける</strong>（<a href="#bulk">軌道一括</a>）— TC1〜TC4 を選び、「単線区間に指定」を押します。
+                    <kbd>Alt</kbd>+クリックで TC1 と TC4 を押すと、間の線路がまとめて選べます（<a href="#path-select">経路で選ぶ</a>）。駅の番線は選びません。</li>
+                <li><strong>駅てこ割当</strong>（<a href="#station-lever">駅てこ割当</a>）— 単線指定を付けたあとに行います（<a href="#single-line-order">駅てこ割当より先に</a>）。</li>
+                <li><strong>保存して残作業を確かめる</strong> — 「単線指定」の行が無ければ完成です。最後に<a href="map-editor.html#flow-check">走らせて確かめます</a>。</li>
+            </ol>
+            <div class="callout tip">
+                <strong>途中で「単線指定の確認」が出るのは正常です。</strong>
+                単線指定を付けた時点で反対の向きの進路がまだ無いと、残作業に「単線指定の確認」が出ます。
+                片方の向きしか作っていない途中の状態なので、反対の向きの進路を作り終えれば消えます。
+                両方の向きを作り終えても残っているときだけ、複線の片側に付けていないか確かめてください。
+            </div>
             <h3 id="single-line-order">駅てこ割当より先に</h3>
             <div class="callout warn">
                 <strong>単線区間をつないだあとに割り当ててください。</strong>

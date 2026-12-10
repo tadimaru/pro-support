@@ -143,10 +143,20 @@
                     <strong>ダイヤを作るには車両が必要</strong>で、ホームの長さもここの編成長から決まります。</li>
                 <li><strong>駅を作る</strong> — 配線を選んでマップに置いていきます。</li>
                 <li><strong>駅と駅をつなぐ</strong> — 駅間の線路・閉塞・信号を一括で敷きます。</li>
+                <li><strong>（必要なら）くわしいモードで手を入れる</strong> — 駅の形に無い配線（引上線・車庫・分岐など）や、手で引いた駅間は、
+                    くわしいモードで <strong>線路 → てこ → 進路 → 信号機 → 単線指定 → 駅てこ割当</strong> の順に仕上げます
+                    （<a href="map-editor-advanced.html#order">くわしい編①「手で作るときの順番」</a>。
+                    単線の通し例は<a href="map-editor-interlocking.html#single-line-manual">くわしい編②「お手本: 単線区間を手で作る」</a>）。
+                    かんたんモードだけで作るなら飛ばしてかまいません。</li>
                 <li><strong>起点駅を決める</strong> — ダイヤグラムの並びを決める手がかりになる駅です（ふつうは路線の左端の駅）。
                     <strong>最初の駅を置いたときにその場で聞かれる</strong>ので、たいていここは済んでいます
                     （くわしくは<a href="#origin">路線設定の「起点駅」</a>）。</li>
-                <li><strong>保存</strong> — <kbd>F5</kbd>。残作業が残っていれば一覧で教えてくれます。</li>
+                <li><strong>保存</strong> — <kbd>F5</kbd>。残作業が残っていれば一覧で教えてくれます。
+                    <strong>一覧が空になるまで直します</strong>（行ごとの原因と直し方は<a href="map-lint.html">残作業の一覧と直し方</a>）。</li>
+                <li id="flow-check"><strong>走らせて確かめる</strong> — タイトルの<strong>ダイヤ作成</strong>で自作の路線を開き（<a href="#play">作った路線で遊ぶ</a>）、
+                    列車を 1 本引いて <kbd>F5</kbd> の<a href="diagram-edit.html#preview">プレビュー（試走）</a>で走らせます。
+                    途中で止まったまま動かない所があれば、そこのてこ・進路・信号機を見直します
+                    （<a href="map-editor-interlocking.html#faq">くわしい編②「よくあるつまずき」</a>）。単線なら、両方の向きの列車を走らせて行き違いも確かめます。</li>
             </ol>
         </section>
 
@@ -364,6 +374,8 @@
                 「駅と駅をつなぐ」で単線として敷けば自動で付きます。くわしいモードで手作業で引いた場合は、
                 <a href="map-editor-interlocking.html#single-line">くわしい編②「単線区間を作る」</a>の手順で付けてください。
                 この指定はデッドロック防止と駅てこの割り当てに使われます。
+                自動で敷いた単線に、あとから信号や進路を手で足したいときは、
+                <a href="map-editor-interlocking.html#single-line-manual">くわしい編②「お手本: 単線区間を手で作る」</a>で、てこ・進路の形を確かめられます（自動で作られるものも同じ形です）。
             </div>
             <h3 id="single-line-example">お手本: 単線の 3 駅を作る</h3>
             <p>
