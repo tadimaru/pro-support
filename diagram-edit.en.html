@@ -624,6 +624,9 @@
                 <strong>Timetables made with "Create a New Timetable" in v1.2.4 or later</strong> calculate running times between stations closer to how trains actually run
                 (running times are less likely to come out too long, or to differ by about 10 seconds depending on the track, where short tracks follow right after departure).
                 The expected arrival of trains that enter a track occupied by the train they will couple with (with a guide signal) uses the same calculation.
+                Signals that always drop because of how the line is equipped are also included: for a train that <strong>stops at a <a href="map-editor-advanced.en.html#stop-hold">Route After Stop</a> station</strong>, the starting signal stays at stop, so the home signal shows caution and the one before it may show reduced speed,
+                and a <strong>two-aspect signal</strong> shows caution at best. Waiting at signals because a train ahead is close, and the delay of entering a track occupied by another train with a guide signal, are not included
+                (leave more room between trains, or add margin with dwell times or running times).
                 Timetables made before that and bundled timetables <strong>keep the previous calculation</strong>, so the turnarounds and connections you built don't fall apart (times do not change even if you redraw trains).
                 Timetables made with "Save As" or by duplicating keep the calculation of the original timetable.
             </p>
