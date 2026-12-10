@@ -388,6 +388,14 @@
             <ul>
                 <li><strong>Left-click</strong> = single / <kbd>Shift</kbd>+click = add / <kbd>Ctrl</kbd>+click = toggle</li>
                 <li><strong>Left-drag</strong> = rectangle select / <kbd>Ctrl</kbd>+<kbd>A</kbd> = select all / <kbd>Esc</kbd> = clear</li>
+                <li id="path-select"><kbd>Alt</kbd>+click (or click with "Select along a route" turned on) = <strong>select along a route</strong>.
+                    Click a start track, then an end track, and all tracks on the shortest route between them (shortest total track length) are selected.
+                    Keep clicking to extend the route. Useful for selecting only a diagonal or bending section.
+                    <ul>
+                        <li>Switches are followed only in directions a train can pass (no turning back at a switch). Where no switch is registered, the route follows how the tracks connect. One-way restrictions are ignored</li>
+                        <li>If it takes the wrong way, go back one point with <kbd>Backspace</kbd> (or "Back one point"), click a track along the way you want first, then click the end track again</li>
+                        <li>Holding <kbd>Shift</kbd> on the first click adds to the current selection</li>
+                    </ul></li>
             </ul>
             <p>The total length and lowest speed of the selection are shown, which helps you match the real length of a section.</p>
             <h3>What You Can Do</h3>
