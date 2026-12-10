@@ -541,6 +541,19 @@
                 <strong>"Remove YG (3-aspect)"</strong> removes YG from signals in the same range.
                 This one removes it <strong>including YG you built by hand</strong> (if you make a mistake, undo it with <kbd>Ctrl</kbd>+<kbd>Z</kbd>).
             </p>
+            <h3 id="route-signal-place">Placing Signals from Routes</h3>
+            <p>
+                Press <strong>"Place signals for routes without one"</strong> to place one home/starting or shunting signal for each route that has no signal yet.
+                Use it when you have finished your routes and want to put up all the signals at once.
+            </p>
+            <ul>
+                <li>Each signal goes <strong>1 cell to the left of the travel direction, at the entrance of the route's first track</strong> (the same side as bulk block signal placement).
+                    When several routes start from the same start lever, they are lined up 1 cell further out each</li>
+                <li>Routes from a shunting lever get a <strong>shunting signal</strong>; others get a <strong>home/starting signal</strong>. Names and the default caution (Y) / reduced speed (YG) are the same as when you place one by hand</li>
+                <li><strong>Existing signals are not moved</strong>. Routes that already have a signal are skipped</li>
+                <li>If you want 2-aspect signals, switch them one by one after placing. Block signals are placed with bulk block signal placement in Track Bulk</li>
+                <li>Routes that could not be given a signal (empty route, no free spot, etc.) are listed with the reason. One <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes all of them</li>
+            </ul>
         </section>
 
         <section id="behavior">
