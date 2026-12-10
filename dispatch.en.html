@@ -55,6 +55,7 @@
             <li><a href="#incidents">⚡ Incidents (Obstructions)</a></li>
             <li><a href="#info-windows">👀 Windows for Checking Information</a></li>
             <li><a href="#line-guide">📖 The Line Guide Window</a></li>
+            <li><a href="#delay-status">⏱ Delay List</a></li>
             <li><a href="#train-info">ℹ️ The Train Info Window</a></li>
             <li><a href="#diagram-view">📈 Reading the Diagram</a></li>
         </ul>
@@ -670,6 +671,7 @@
             <ul>
                 <li><a href="#line-guide">The Line Guide window</a>: station schedules, running times between stations, and calling points by train type.</li>
                 <li><a href="#train-info">The Train Info window and the labels on the map</a>: the selected train's delay, orders and turnback.</li>
+                <li><a href="#delay-status">Delay list</a>: the delays of all running trains, listed by train number at a glance.</li>
                 <li><a href="#diagram-view">The diagram</a>: the flow of the whole line, shown as planned, actual and predicted lines.</li>
                 <li><a href="help.en.html#find-station">Find Station</a> (<kbd>Ctrl</kbd>+<kbd>F</kbd>): find a station on the map by its name.</li>
             </ul>
@@ -700,6 +702,21 @@
                 <li><strong>Calling points</strong>: the stops for each train type (● stop ／ ｜ pass). ● is shown in the train type's color.
                     At first, <strong>only passenger stations</strong> are listed. To see depots, headshunts and stabling sidings as well,
                     switch with the button at the top right. This view is read-only.</li>
+            </ul>
+        </section>
+
+        <section id="delay-status">
+            <h2>⏱ Delay List</h2>
+            <p>
+                A narrow window opened from <strong>"Window → Delay list"</strong>. It lists <strong>every train now running</strong>, one per row, with its train number, train type and delay.
+                Rows of late trains turn <strong>orange</strong>, and the top of the window shows <strong>"N late / max +M min"</strong> (or "No delays").
+                Use it to see at a glance whether any train is late when trains are packed together, such as in the rush hour.
+            </p>
+            <ul>
+                <li>The delays are the same values as on the map labels and in the Train Info window (compared at the station where the train is stopped, or the last station it left while running)</li>
+                <li>Switch between <strong>train number order</strong> and <strong>largest delay first</strong> with the button at the top of the window</li>
+                <li>Click a row to select that train (coupled trains appear as one row each)</li>
+                <li>Trains that have not yet started and trains that have finished are not listed</li>
             </ul>
         </section>
 

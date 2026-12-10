@@ -55,6 +55,7 @@
             <li><a href="#incidents">⚡ インシデント（支障）</a></li>
             <li><a href="#info-windows">👀 情報を見る窓</a></li>
             <li><a href="#line-guide">📖 路線の案内ウィンドウ</a></li>
+            <li><a href="#delay-status">⏱ 遅延の一覧</a></li>
             <li><a href="#train-info">ℹ️ 列車情報ウィンドウ</a></li>
             <li><a href="#diagram-view">📈 ダイヤグラムの見かた</a></li>
         </ul>
@@ -666,6 +667,7 @@
             <ul>
                 <li><a href="#line-guide">路線の案内ウィンドウ</a> — 駅の時刻表・駅間の所要時間・種別ごとの停車駅</li>
                 <li><a href="#train-info">列車情報ウィンドウ</a>と<a href="#train-info">マップ上のラベル</a> — 選んだ列車の遅れ・指令・折り返し</li>
+                <li><a href="#delay-status">遅延の一覧</a> — 走っている全列車の遅れを、列番と並べて一目で</li>
                 <li><a href="#diagram-view">ダイヤグラム</a> — 計画・実績・予測の線で、路線全体の流れを見る</li>
                 <li><a href="help.html#find-station">駅を探す</a>（<kbd>Ctrl</kbd>+<kbd>F</kbd>）— 駅名から、その駅をマップで探す</li>
             </ul>
@@ -696,6 +698,21 @@
                 <li><strong>停車駅</strong> — 種別ごとの停車駅（● 停車 ／ ｜ 通過）。● は種別の色です。
                     はじめは<strong>旅客駅だけ</strong>が並びます。車庫・引上線・留置線も見たいときは
                     右上のボタンで切り替えてください。読み取り専用です</li>
+            </ul>
+        </section>
+
+        <section id="delay-status">
+            <h2>⏱ 遅延の一覧</h2>
+            <p>
+                <strong>「ウィンドウ → 遅延の一覧」</strong>で開く細い窓です。<strong>いま走っている全列車</strong>を、列番・種別と遅れで 1 行ずつ並べます。
+                遅れている列車の行は<strong>橙色</strong>になり、窓の上に<strong>「遅延 N 本／最大 +M 分」</strong>（遅れが無ければ「遅延なし」）が出ます。
+                ラッシュのように列車が詰まっているときに、遅れている列車があるかを一目で確かめるのに使います。
+            </p>
+            <ul>
+                <li>遅れはマップのラベル・列車情報ウィンドウと同じ値です（停車中はその駅、走っている間は直前に出た駅で比べます）</li>
+                <li>並びは<strong>列番の順</strong>と<strong>遅れの大きい順</strong>を、窓の上のボタンで切り替えられます</li>
+                <li>行を押すと、その列車を選びます（併結している列車は 2 本とも 1 行ずつ出ます）</li>
+                <li>出る前の列車と、終着した列車は出ません</li>
             </ul>
         </section>
 
