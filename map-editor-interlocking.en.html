@@ -398,11 +398,15 @@
                     </ul></li>
             </ul>
             <p>The total length and lowest speed of the selection are shown, which helps you match the real length of a section.</p>
+            <figure class="shot">
+                <img src="assets/img/manual/en/03_bulk_path_select.png" alt="Using &quot;Select along a route&quot; in Track Bulk" loading="lazy">
+                <figcaption>Click two tracks and the tracks on the route between them (orange) are selected. The left panel shows the number of points and the length</figcaption>
+            </figure>
             <h3>What You Can Do</h3>
             <ul>
                 <li><strong>Length [m] / speed limit [km/h]</strong> — Only checked items are applied.
                     When only one is selected, individual edit fields for that track circuit also appear.</li>
-                <li id="tc-name"><strong>Name (optional)</strong> — In the individual edit fields shown when only one is selected, you can give the track circuit a name (confirm with "Save Individual").
+                <li id="tc-name"><strong>Name (optional)</strong> — In the individual edit fields shown when only one is selected, you can give the track circuit a name (confirm with "Save This One").
                     Once named, the name is shown instead of IDs such as <code>TC_0001</code> in hover info, incident locations and train locations.
                     Clear it to show the ID again. The ID itself does not change, so routes and diagrams are not affected.</li>
                 <li><strong>Direction of travel</strong> — both ways / right only / left only. Routes in any direction other than the allowed one can no longer be set.</li>
@@ -413,6 +417,10 @@
                     On track that can be run in both directions (single track), run it again with the other direction to add a second signal facing the other way (its name ends in "_2").</li>
                 <li>The number of <strong>track circuits with a length of 0</strong> is shown, and you can select them all at once.</li>
             </ul>
+            <figure class="shot">
+                <img src="assets/img/manual/en/02_bulk_track_name.png" alt="The individual edit fields when only one track is selected" loading="lazy">
+                <figcaption>The name entered in "Name (optional)" is shown instead of the ID in hover info and elsewhere</figcaption>
+            </figure>
         </section>
 
         <section id="single-line">
@@ -621,6 +629,14 @@
                 <li>If you want 2-aspect signals, switch them one by one after placing. Block signals are placed with bulk block signal placement in Track Bulk</li>
                 <li>Routes that could not be given a signal (empty route, no free spot, etc.) are listed with the reason. One <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes all of them</li>
             </ul>
+            <figure class="shot">
+                <img src="assets/img/manual/en/04_signal_bulk_route_place.png" alt="&quot;Place Signals from Routes&quot; in Signal Bulk" loading="lazy">
+                <figcaption>The button shows how many routes have no signal yet</figcaption>
+            </figure>
+            <figure class="shot">
+                <img src="assets/img/manual/en/05_signal_bulk_route_placed.png" alt="After pressing it" loading="lazy">
+                <figcaption>Signals (14F, 14G, etc.) are placed on the routes that had none, and the button drops to 0</figcaption>
+            </figure>
         </section>
 
         <section id="behavior">
