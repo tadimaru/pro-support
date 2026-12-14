@@ -139,7 +139,7 @@
                     Route and signal names you set by hand stay as they are.</li>
                 <li><strong>Levers in different stations can have the same number</strong> (for example, shunting levers numbered 301, 302… in every station).
                     Within one station, two levers can't have the same name. A lever's station is set with <a href="#station-lever">Station Levers</a>,
-                    so levers not assigned yet may share a name; if names clash within a station, a band at the top tells you <strong>when you assign them</strong>.</li>
+                    so levers not assigned yet may share a name; if names clash within a station, an orange band at the top of the left panel tells you <strong>when you assign them</strong>.</li>
                 <li>You can't use an empty name, or a name that starts or ends with a space.
                     Names can be up to 10 characters. Commas (,), quotation marks ("), semicolons (;), &amp;, |, = and # can't be used either (the reason is shown below the field). The same rules apply when you register a new lever.</li>
                 <li>When automatically assigned route names would change, a confirmation window appears. <strong>Saved play-in-progress data for that map can no longer be used</strong>. Timetables can still be used as they are.</li>
@@ -231,7 +231,7 @@
                 Select a route by <strong>clicking it in the list below</strong> or by <strong>right-clicking</strong> the track it runs over
                 (where routes overlap, each click switches to the next one; moving the map by right-dragging keeps the selected route).
                 Press <strong>"Station: All stations ▾"</strong> above the list and choose a station to show only the routes that start from that station's levers
-                (it appears when, for example, two or more stations have <a href="#station-lever">levers assigned</a>; routes from unassigned levers are under "No station set").
+                (it appears when, for example, two or more stations have <a href="#station-lever">levers assigned</a>; routes from unassigned levers are under "No station assigned").
                 Select it and press <strong>"Redraw path"</strong> to load its current path.
                 Remove track circuits from the end with "Undo Last", add more by clicking track, then press <strong>"Replace with this path"</strong>.
                 Unlike deleting and recreating it, settings such as its covering signal and conflicts are kept, and switch positions are recalculated.
@@ -567,7 +567,8 @@
             <ol class="step-list">
                 <li><strong>Left-click a lever</strong> on the map — the <strong>whole interlocking group</strong> containing that lever (the range traced through routes that share levers and conflicting routes) lights up in white</li>
                 <li>Choose the station to assign it to</li>
-                <li><strong>"Assign to this station"</strong></li>
+                <li><strong>"Assign to this station"</strong> — If levers in the same station share a name, an orange band appears at the top of the left panel.
+                    It goes away once you rename them on the <strong>Lever</strong> screen (you can also click the band to dismiss it)</li>
             </ol>
             <p>
                 The top of the left panel shows <strong>the number of unassigned levers</strong>.
