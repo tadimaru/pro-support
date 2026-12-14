@@ -631,11 +631,23 @@
                 <li>Each signal goes <strong>1 cell to the left of the travel direction, at the entrance of the route's first track</strong> (the same side as bulk block signal placement).
                     When several routes start from the same start lever, home/starting signals are lined up 1 cell further out each,
                     and shunting signals are stacked on the same spot (in the game, the lit one is shown in front)</li>
-                <li>Routes from a shunting lever get a <strong>shunting signal</strong>; others get a <strong>home/starting signal</strong>. Names and the default caution (Y) / reduced speed (YG) are the same as when you place one by hand</li>
+                <li>Routes that start from or lead into a <strong>depot, headshunt or stabling siding</strong> (a station with "Passenger station" unticked) get a <strong>shunting signal</strong>;
+                    others get a <strong>home/starting signal</strong>. The number placed is shown below the button, split into home/starting and shunting</li>
+                <li>Names and the default caution (Y) / reduced speed (YG) are the same as when you place one by hand</li>
                 <li><strong>Existing signals are not moved</strong>. Routes that already have a signal are skipped</li>
                 <li>If you want 2-aspect signals, switch them one by one after placing. Block signals are placed with bulk block signal placement in Track Bulk</li>
                 <li>Routes that could not be given a signal (empty route, no free spot, etc.) are listed with the reason. One <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes all of them</li>
             </ul>
+            <div class="callout warn">
+                <strong>The choice between shunting and home/starting signals is not perfect.</strong>
+                It is only a guess based on whether a track is a depot, headshunt or stabling siding, so check the signal types after placing and manually change any that are wrong.
+                In particular, the result will not be what you want in these cases:
+                <ul>
+                    <li>Shunting that uses only passenger stations and main line tracks → you get home/starting signals</li>
+                    <li>A depot or headshunt that is not registered as a station, or still has "Passenger station" ticked → you get home/starting signals</li>
+                    <li>You want a home/starting signal on a route into or out of a depot or headshunt → you get a shunting signal</li>
+                </ul>
+            </div>
             <figure class="shot">
                 <img src="assets/img/manual/en/04_signal_bulk_route_place.png" alt="&quot;Place Signals from Routes&quot; in Signal Bulk" loading="lazy">
                 <figcaption>The button shows how many routes have no signal yet</figcaption>
