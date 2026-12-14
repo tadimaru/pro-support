@@ -137,7 +137,10 @@
             <ul>
                 <li><strong>Route names and signal names (including those inside aspect conditions) change with it</strong>. The routes' paths and locking stay the same.
                     Route and signal names you set by hand stay as they are.</li>
-                <li>You can't use a name that another lever already has, an empty name, or a name that starts or ends with a space.
+                <li><strong>Levers in different stations can have the same number</strong> (for example, shunting levers numbered 301, 302… in every station).
+                    Within one station, two levers can't have the same name. A lever's station is set with <a href="#station-lever">Station Levers</a>,
+                    so levers not assigned yet may share a name; if names clash within a station, a band at the top tells you <strong>when you assign them</strong>.</li>
+                <li>You can't use an empty name, or a name that starts or ends with a space.
                     Names can be up to 10 characters. Commas (,), quotation marks ("), semicolons (;), &amp;, |, = and # can't be used either (the reason is shown below the field). The same rules apply when you register a new lever.</li>
                 <li>When automatically assigned route names would change, a confirmation window appears. <strong>Saved play-in-progress data for that map can no longer be used</strong>. Timetables can still be used as they are.</li>
             </ul>
@@ -218,7 +221,7 @@
             <p>
                 On screen, routes are shown as <strong>start lever name + end lever name</strong> (e.g. "1R").
                 Routes can be registered even when the names clash because another station has levers with the same names; internally they are distinguished with a number, such as "1R_2"
-                (the display stays "1R", and the selected route's panel shows its destination and internal name).
+                (the display stays "1R", and the selected route's panel shows its destination, internal name and the start lever's station; in the lists, only routes with clashing names get [station name] added).
                 You cannot create two routes with the same combination of start and end levers.
                 Even with different levers, you cannot create <strong>routes that pass over exactly the same track circuits</strong>
                 (to make them separate, use separate end levers; see the note in <a href="map-editor-advanced.en.html#station-turnback-note">Turning back on the main line</a>).
@@ -226,7 +229,9 @@
             <h3 id="route-fix">Fixing a Registered Route</h3>
             <p>
                 Select a route by <strong>clicking it in the list below</strong> or by <strong>right-clicking</strong> the track it runs over
-                (where routes overlap, each click switches to the next one).
+                (where routes overlap, each click switches to the next one; moving the map by right-dragging keeps the selected route).
+                Press <strong>"Station: All stations ▾"</strong> above the list and choose a station to show only the routes that start from that station's levers
+                (it appears when, for example, two or more stations have <a href="#station-lever">levers assigned</a>; routes from unassigned levers are under "No station set").
                 Select it and press <strong>"Redraw path"</strong> to load its current path.
                 Remove track circuits from the end with "Undo Last", add more by clicking track, then press <strong>"Replace with this path"</strong>.
                 Unlike deleting and recreating it, settings such as its covering signal and conflicts are kept, and switch positions are recalculated.
@@ -250,6 +255,7 @@
                 <li><strong>Conflicting routes</strong> — Routes that must not be set at the same time.
                     They are calculated automatically every time you add or delete a route, so you normally don't touch them.
                     To change them by hand, check or uncheck them in the list (the other route is updated at the same time).
+                    "Station: All stations ▾" above the list narrows it down by station.
                     The automatic calculation <strong>only adds pairs that share track; it never removes any</strong>.
                     So pairs you have <strong>added</strong> that don't share track but should not be set together are kept.
                     Conversely, if you <strong>uncheck</strong> a pair that shares track, it comes back when you add or delete a route
