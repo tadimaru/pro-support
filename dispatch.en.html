@@ -623,12 +623,23 @@
                 For a blocked track circuit, press "Click a track circuit on the map to trigger" and then click the track circuit on the map (<kbd>Esc</kbd> cancels).
                 For a section speed restriction or a section service suspension, choose Station A and Station B (and the speed limit for a restriction) and press "Trigger".
             </p>
+            <h3 id="incident-pins">Seeing where it is happening on the map</h3>
+            <p>A <strong>pin with the name of the incident</strong> appears on the map at the place where it is happening. It disappears when the incident is released or clears.</p>
+            <ul>
+                <li><strong>Yellow</strong> … clears in a short time (emergency stop button, attending to a sick passenger, level crossing safety check, etc.)</li>
+                <li><strong>Red</strong> … takes a long time to clear, or lasts until you release it (train failure, signal failure, etc.)</li>
+                <li><strong>Orange</strong> … speed restriction. The speed limit is shown too, and the tracks in the section also get an <strong>orange outline</strong> (trains can pass at or below the limit)</li>
+            </ul>
+            <p>
+                When it is happening off screen, <strong>an arrow and the name of the incident appear at the edge of the screen</strong>. Click it to move the map view there.
+                Players who joined a co-op room see these too.
+            </p>
             <h3>Active incidents and clearing them</h3>
             <p>
                 Active incidents are always shown under <strong>"─── Active ───"</strong> at the bottom of the window and
                 <strong>at the top of the Log window</strong>, and you can clear them with <strong>"Release"</strong>.
                 <strong>Incidents you raise yourself never clear on their own</strong> (the expected recovery shows as "unknown"). They last until you press "Release", so you can use them to practise handling a disruption with no recovery time in sight.
-                When the window can be opened, press <strong>"Location"</strong> on a row to move the map view to the scene (the failed train or the impassable section). In co-op play only the host can open this window; other players can look for the flashing outlines, which mark where trains cannot pass.
+                When the window can be opened, press <strong>"Location"</strong> on a row to move the map view to the scene (the failed train or the impassable section). In co-op play only the host can open this window; other players can find the place from the pins on the map and the arrows at the edge of the screen.
             </p>
             <h3 id="random-incidents">Random incidents</h3>
             <p>
@@ -708,12 +719,14 @@
         <section id="delay-status">
             <h2>⏱ Delay List</h2>
             <p>
-                A narrow window opened from <strong>"Window → Delay list"</strong>. It lists <strong>every train now running</strong>, one per row, with its train number, train type and delay.
+                A window opened from <strong>"Window → Delay list"</strong>. It lists <strong>every train now running</strong>, one per row, with its train number, train type, destination, current section and delay.
                 Rows of late trains turn <strong>orange</strong>, and the top of the window shows <strong>"N late / max +M min"</strong> (or "No delays").
                 Use it to see at a glance whether any train is late when trains are packed together, such as in the rush hour.
             </p>
             <ul>
                 <li>The delays are the same values as on the map labels and in the Train Info window (compared at the station where the train is stopped, or the last station it left while running)</li>
+                <li>The section shows <strong>which two stations the train is between</strong> (stations it passes count too). While it is stopped at a station, it shows "Stopped at ○○"</li>
+                <li>If you make the window narrower, <strong>the section is hidden first, then the destination</strong>. You can still use it as a narrow window with only the train number, train type and delay</li>
                 <li>Switch between <strong>train number order</strong> and <strong>largest delay first</strong> with the button at the top of the window</li>
                 <li>Click a row to select that train (coupled trains appear as one row each)</li>
                 <li>Trains that have not yet started and trains that have finished are not listed</li>

@@ -213,9 +213,15 @@
             </p>
             <ul>
                 <li><strong>Station position / Tracks / Interlocking / Platform layout</strong> — Once you set the upper ones, options below that can't be chosen are grayed out.
-                    1 track and 3 or more tracks are <strong>interlocked stations only</strong>, and the platform layout (side or island) can be chosen only with 2 tracks.</li>
+                    You can choose <strong>1 to 8 tracks</strong>. 1 track, 3 tracks and 5 or more tracks are <strong>interlocked stations only</strong>,
+                    and a 4-track non-interlocked station (halt) is a quadruple-track station (see "Quadruple track arrangement" below). The platform layout (side or island) can be chosen only with 2 tracks.</li>
                 <li><strong>Layout type</strong> — Only 3-track interlocked intermediate stations can choose "JNR style (middle track in center)".
-                    Tracks 1 and 3 are the main tracks that trains pass on, and Track 2 is the middle track. The model is Aki-Nakano on the JR Sanyo Main Line.</li>
+                    Tracks 1 and 3 are the main tracks that trains pass on, and Track 2 is the middle track. The model is Aki-Nakano on the JR Sanyo Main Line.<br>
+                    4-track interlocked intermediate stations can choose <strong>"Middle tracks → headshunts"</strong>. Tracks 1 and 4 are the main lines, Tracks 2 and 3 are the middle tracks,
+                    and the middle tracks continue straight into <strong>2 headshunts</strong> beyond the station. A depot (up to 5 tracks) can be added beyond the headshunts;
+                    the headshunts and depot lie between the main lines of the two directions. Trains enter the depot over two separate routes: platform track to headshunt, then headshunt to stabling track.</li>
+                <li><strong>Quadruple track arrangement</strong> — Chosen for 4-track non-interlocked stations (halts). There is <strong>By direction</strong> (Tracks 1 and 2 run the same way and Tracks 3 and 4 the opposite way; 2 platforms, 4 tracks) and
+                    <strong>By use</strong> (Tracks 1 and 2, and Tracks 3 and 4, are each a pair of one inbound and one outbound track; 3 platforms, 4 tracks).</li>
                 <li><strong>Connection</strong> — Double track / Single track / Single track on one side (a station where double track meets single track). Single track is only for 2-track interlocked stations.</li>
                 <li><strong>Depot</strong> — Number of tracks, rows side by side, and which side it goes on (left/right). Shunting routes and shunting signals for entering and leaving the depot are generated too, and
                     each depot row is registered as a station without passenger service.
@@ -230,7 +236,12 @@
                 <li><strong>Stopping section length / Approach / Speed</strong> — Stopping section = platform tracks; Approach = the stubs the levers sit on.
                     All other small track circuits are 25 m, and the reverse side of switches is 45 km/h.</li>
             </ul>
-            <p>Press <kbd>R</kbd> or "Rotate 180°" to change the orientation. Right after placing, <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes the whole station.</p>
+            <p>
+                Change the orientation with three buttons: <strong>"Rotate 180°"</strong> (<kbd>R</kbd>), <strong>"Flip ↕"</strong> and <strong>"Flip ↔"</strong>.
+                Whatever the orientation, trains keep running on the left and the topmost track is Track 1.
+                "Left" and "Right" for depots, headshunts and crossovers are as you see them on screen (flipping left-right or rotating 180° also swaps the side they are on).
+                Right after placing, <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes the whole station.
+            </p>
             <p>
                 Choose <strong>"Depot only"</strong> under "Station position" to place just a depot without a station
                 (<a href="#depot-only">Wiring Recipes: Placing Only a Depot</a>).
@@ -261,6 +272,12 @@
                 In both modes, double or single track <strong>gets an initial value guessed from the station you clicked in step ①</strong>,
                 and you can press to change it. Once you choose it yourself, it doesn't go back to the guess the next time you start drawing.
             </p>
+            <h3 id="stop-halfway">Laying part of the way and continuing later</h3>
+            <p>
+                If the other station doesn't exist yet, click the point where you want to stop and then press <strong>"Lay to here"</strong> to finish there.
+                To continue, start by clicking <strong>the end of the track you laid</strong>. However many parts you lay it in, the signal settings and routes come out the same as when you lay it all at once.
+                If you enter the length as "Whole section length", enter <strong>only the length you are laying this time</strong>.
+            </p>
             <p>The result is as follows.</p>
             <ul>
                 <li><strong>Double track</strong> — On horizontal stretches, 1 cell = 1 block; on diagonal stretches, point to point is 1 block.
@@ -275,7 +292,7 @@
             <table>
                 <tr><th style="width:18%;"></th><th style="width:38%;">Track Circuit</th><th>Lay Track</th></tr>
                 <tr><td><strong>Operation</strong></td><td>Two clicks make one. Can be drawn anywhere</td>
-                    <td>End point → bend points (optional) → end point. Both ends are <strong>ends of existing track</strong></td></tr>
+                    <td>End point → bend points (optional) → end point. Both ends are <strong>ends of existing track</strong> (with "Lay to here", the finishing end doesn't need any track)</td></tr>
                 <tr><td><strong>Track circuits created</strong></td><td>One. Length 100 m, limit 80 km/h, both ways, no single-track flag</td>
                     <td>Double track: 1 block per cell, one-way<br>Single track: one per bend point, both ways, <strong>with single-track flag</strong></td></tr>
                 <tr><td><strong>Length and speed</strong></td><td>Entered later with <a href="map-editor-interlocking.en.html#bulk">Track Bulk</a></td>
@@ -308,6 +325,18 @@
                 so set the real values in bulk afterward with <strong><a href="map-editor-interlocking.en.html#bulk">Track Bulk</a></strong>
                 (if you forget, distances and running times between stations are calculated at 100 m per track circuit).
             </p>
+            <h3 id="split-track">Splitting a track in two</h3>
+            <p>
+                Press <strong>"Split a track in two"</strong> and then click on a track; that one track circuit is divided into two at the marked position.
+                Use it when you want to add a signal or a switch partway along track you have already laid.
+            </p>
+            <ul>
+                <li><strong>Routes, signals and switches on that track keep working without being rebuilt.</strong> The length is divided according to where you split it.</li>
+                <li>If you draw a branch from the split point and register it as a <a href="#switch">switch</a>, <strong>the normal position is set automatically</strong> for routes that go straight through it.</li>
+                <li><strong>Track registered to a station can't be split</strong>: platform tracks, depots, headshunts, portals and so on (because timetables refer to those tracks directly).</li>
+                <li>Saved timetables keep working as they are.</li>
+                <li>Press the button again or <kbd>Esc</kbd> to go back to drawing track normally.</li>
+            </ul>
         </section>
 
         <section id="switch">
@@ -324,6 +353,7 @@
                 <tr><td><strong><a href="#one-to-n">1-to-N</a></strong></td><td>Straight (normal), Branch 1, Branch 2 … Branch N (2–9 branches besides the straight; 2 for a three-way switch)</td><td>Draw Straight → Branch 1 → Branch 2 … from a single root point. Normal is the straight</td></tr>
                 <tr><td><strong><a href="#diamond">Diamond crossing</a></strong></td><td>4: Line A-1, Line A-2 (the two sides of Line A), Line B-1, Line B-2 (the two sides of Line B)</td><td>Draw the 4 tracks leaving the crossing point. It is never thrown</td></tr>
                 <tr><td><strong><a href="#slip">Single slip / Double slip</a></strong></td><td>You don't draw branches. The whole shape is placed centered on the point you click on the map</td><td>Made of one diamond crossing and two single turnouts (four for a double slip)</td></tr>
+                <tr><td><strong><a href="#y-stub">Y headshunt</a></strong></td><td>You don't draw branches. Click between two tracks, one above the other, to place the whole shape</td><td>Made of 3 single turnouts, a headshunt, the headshunt's station and levers</td></tr>
             </table>
             <ul>
                 <li><strong>Snap to coordinates and click 2 points</strong> — draws a new track circuit on the spot and makes it a branch.</li>
@@ -427,6 +457,21 @@
                     When you try to delete any one of them, you are asked <strong>whether to delete the whole slip</strong> (the outer track is deleted too).
                     If you use "Delete this only" to delete just the crossing, the tracks of the crossing's arms that are not part of a single turnout are deleted with it (the confirmation shows how many).</li>
                 <li>To stop placing, press <kbd>Esc</kbd> (choosing another type also exits).</li>
+            </ul>
+            <h3 id="y-stub">Y Headshunt</h3>
+            <p>
+                A dead-end track for turning back that lies between the tracks of the two directions. Choose the "Y headshunt" type and
+                <strong>click between two horizontal tracks, one above the other</strong>. The whole shape is placed with the clicked position as the point where the tracks join
+                (a faint preview is shown before placing; where no preview appears it can't be placed, and clicking shows the reason).
+                You can choose whether the headshunt extends to the left or to the right.
+            </p>
+            <ul>
+                <li>It places 3 single turnouts, the headshunt, the headshunt's station (no passenger service), and start and end levers all at once. The levers belong to the nearest passenger station.</li>
+                <li><strong>It can also be placed partway along a track.</strong> The upper and lower tracks are split where needed and routes through them get the normal position, so your existing routes keep working.</li>
+                <li><strong>Routes in and out of the headshunt are not created</strong> (they differ from station to station). After placing it, choose the start lever of a platform track or of the headshunt and
+                    add the ones you need from the candidates in <a href="map-editor-interlocking.en.html#route">"Route"</a>.</li>
+                <li>It can't be placed on track registered to a station (platform tracks, etc.) or right next to another switch; shift it left or right. Keep 2 to 12 cells between the upper and lower tracks.</li>
+                <li>You can keep placing one with each click. To stop, press <kbd>Esc</kbd> (choosing another type also exits).</li>
             </ul>
         </section>
 
