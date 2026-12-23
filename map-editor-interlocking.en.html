@@ -292,7 +292,7 @@
             </p>
             <table>
                 <tr><th style="width:24%;"></th><th>Home / Starting</th><th>Shunting</th></tr>
-                <tr><td><strong>Look on the panel</strong></td><td>A colored circle: red, restricted, caution, reduced speed or proceed</td><td>A white ring. The inside lights green only on proceed and is otherwise off (gray)</td></tr>
+                <tr><td><strong>Look on the panel</strong></td><td>A colored circle: red, restricted, caution, reduced speed or proceed (and <a href="#extra-aspect">restrained speed / high-speed proceed</a> on maps that use them)</td><td>A white ring. The inside lights green only on proceed and is otherwise off (gray)</td></tr>
                 <tr><td><strong>Aspect conditions (Y, etc.)</strong></td><td>Step down to caution, reduced speed and so on according to the signal ahead</td><td>Not used (anything but proceed just looks off, and reduced speed is not added automatically)</td></tr>
                 <tr><td><strong>Checks on save</strong></td><td>A to-do appears if the next signal is just ahead and the Y condition is empty</td><td>Not checked, and not counted as the "next signal" when checking the signal before it</td></tr>
                 <tr><td><strong>ATC lines</strong></td><td>Two aspects: proceed whenever the route is set</td><td>No change</td></tr>
@@ -337,12 +337,12 @@
             <p>
                 Right-click a signal to select it, and you can edit its <strong>Y (caution), YG (reduced speed) and YY (restricted)</strong> aspect conditions.
                 You write "the conditions for this signal to show that aspect" as combinations of <strong>a signal's name + its aspect</strong>.
-                Press an aspect button (such as "is red ▾") to open the choices stop, restricted, caution, reduced speed and proceed, and pick one.
+                Press an aspect button (such as "is red ▾") to open the choices stop, restricted, caution, reduced speed, restrained speed, proceed and high-speed proceed, and pick one.
                 An aspect that cannot be read (a typo in the CSV, etc.) is shown as "shows ?" and stays that way until you choose again.
             </p>
             <ul>
                 <li>Adding a row means <strong>OR</strong> (any one holds); adding a condition within a row means <strong>AND</strong>.</li>
-                <li>They are checked in the order <strong>restricted → reduced speed → caution</strong>; if none applies, the signal shows proceed.</li>
+                <li>They are checked in the order <strong>restricted → reduced speed → caution → restrained speed → high-speed proceed</strong>; if none applies, the signal shows proceed (only signals with a condition show <a href="#extra-aspect">restrained speed or high-speed proceed</a>).</li>
                 <li>With the cursor in an input box, <strong>click a signal on the map</strong> to enter its name.</li>
                 <li>Check <strong>2-aspect signal</strong> to limit the highest aspect to Y (no reduced speed or restricted). Shunting signals have no 2-aspect checkbox and no aspect conditions, because they light only when showing proceed.</li>
             </ul>
@@ -379,6 +379,31 @@
                 (in play it just becomes "a signal that for some reason never shows yellow," with no message).
                 This is flagged on save as a "Signal references" to-do, so press <kbd>F5</kbd> once after renaming.
             </div>
+            <h3 id="extra-aspect">Restrained Speed, High-Speed Proceed, and Signal Speeds</h3>
+            <p>
+                On lines with a high maximum speed, the gap between proceed and reduced speed (75 km/h) can be too large. You can add two more aspects.
+                <strong>Only signals with a condition</strong> show them, so nothing changes unless you add them.
+            </p>
+            <table>
+                <tr><th>Aspect</th><th>Look on the map</th><th>Speed (initial value)</th><th>Standard condition</th></tr>
+                <tr><td><strong>Restrained speed (YGF)</strong></td><td>Flashing yellow-green</td><td>105 km/h</td><td>When the next signal shows reduced speed</td></tr>
+                <tr><td><strong>High-speed proceed (GG)</strong></td><td>A dark blue circle</td><td>No limit</td><td>When the next signal shows proceed or high-speed proceed</td></tr>
+            </table>
+            <ul>
+                <li>Open <strong>"Restrained speed / High-speed proceed"</strong> in the signal's panel and press <strong>"Add restrained speed"</strong> or <strong>"Add high-speed proceed"</strong>. You can also edit the conditions by hand</li>
+                <li>To add or remove them in bulk, use <strong>"Restrained speed / High-speed proceed" in "Signal Bulk"</strong> (for the selected signals or all of them)</li>
+                <li>The buttons skip signals whose Y condition is not "the next signal is red", and 2-aspect signals</li>
+            </ul>
+            <p>
+                In Advanced mode, <strong>File → Line Settings...</strong> sets the <strong>signal speeds</strong> for restricted, caution, reduced speed, restrained speed, proceed and high-speed proceed.
+                There is one set for the whole map (to vary the speed by section, use the speed limit of the track circuits).
+            </p>
+            <ul>
+                <li>Leave proceed or high-speed proceed empty for no limit (up to the maximum speed of the track and train)</li>
+                <li>For example, with proceed at 130 and high-speed proceed empty, trains exceed 130 km/h <strong>only in sections where the next signal shows high-speed proceed</strong></li>
+                <li>ATC lines don't use these speeds</li>
+                <li>Changing the speeds changes how trains run and the running times of timetables you create from then on. Times in existing timetables don't change, so run them once afterwards to check</li>
+            </ul>
             <div class="callout tip">
                 Y conditions <strong>between block signals</strong> on the line between stations <strong>can be generated automatically with "Signal Bulk"</strong>.
                 <strong>Home and starting signals</strong>, and block signals with a switch or a home signal right ahead (such as the one before the home signal),
@@ -454,17 +479,34 @@
                 <strong>Stations with 1 platform and 1 track are different</strong>—trains can't meet there anyway, so
                 with or without the flag, they are treated as one exclusive section together with the single track on both sides.
                 Even if you split the platform track into 2 or more track circuits for signaling reasons, as long as they connect without a switch between them,
-                they <strong>count as one track</strong> (you can leave the flag on).
+                they <strong>count as one track</strong> (you can leave the flag on).<br>
+                <strong>At a station where a dead-end platform track branches off partway along the single track</strong> (the main line keeps the single-track flag and the branching track has no flag),
+                a train heading for the branching track can enter the single track and meet a train in the other direction that is standing on the main-line track
+                (the standing train waits to depart until the arriving train is fully on its track).
+                Trains that stop on the main-line track at such a station have their starting route set only after they have stopped.
             </div>
             <h3 id="bulk-single-line">Making Hand-Drawn Track Single-Track</h3>
             <ol class="step-list">
                 <li>Select the track circuits of the main line between the stations (add more with <kbd>Shift</kbd>+click).
                     <strong>Do not select the platform tracks of stations with 2 or more tracks.</strong></li>
-                <li>Press <strong>"Mark as Single-Track"</strong> under "Single-track section". Track that was one-way goes back to both ways.</li>
+                <li>Press <strong>"Mark as Single-Track"</strong> under "Single-Track Section". Track that was one-way goes back to both ways.</li>
                 <li>Include those single-track track circuits in the <strong>starting routes</strong> of both stations (<a href="#route">Route</a>).
                     If a starting route ends before the single track, it cannot watch for trains coming the other way.</li>
                 <li>Save, and check the "Single-track flag" rows of the to-do list.</li>
             </ol>
+            <h3 id="shorten-departure">Running Trains One After Another in the Same Direction</h3>
+            <p>
+                Placing a <a href="#block-signal">block signal</a> partway along the single track is not enough: the starting route still runs to the end of the single track,
+                so the next train cannot depart until the train ahead has cleared it. Under "Single-Track Section" in <strong>Track Bulk</strong>, press
+                <strong>"Shorten single-track starting routes (whole map)"</strong>. The starting routes then end just before the first block signal, and trains can follow block by block.
+                While track is selected, the button changes to <strong>"Shorten starting routes over the selected track"</strong> and only the routes over that track are changed.
+                Place the block signal at least one single-track track circuit past the entrance (routes are not shortened if it stands right at the entrance).
+            </p>
+            <div class="callout warn">
+                <strong>After shortening, the starting routes of both stations can be set by lever at the same time.</strong>
+                Routes set automatically still wait for trains in the other direction, but when you pull levers by hand,
+                take care that trains do not end up facing each other partway along the single track.
+            </div>
             <table>
                 <tr><th style="width:30%;">To-do text</th><th>Meaning and how to fix it</th></tr>
                 <tr><td><strong>Possibly missing single-track flag</strong></td>

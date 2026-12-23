@@ -380,7 +380,7 @@
             <ol class="step-list coupling">
                 <li><div class="step-content"><strong>"Set a coupling…"</strong> — Select the train and press it; the section changes into a series of steps to choose from.</div></li>
                 <li><div class="step-content"><strong>Coupling station</strong> — Of the stations where this train will stop, those with a track a later train can be guided into are listed (plus the station where it is stopped now). The others are left out, with a note "Stations with no track for coupling (…) are not listed". For a train that hasn't appeared yet, its origin is shown with its departure time, as in "Niigata (dep. 08:12:00)". The final stop is also listed, as in "Niigata (final stop, arr. 08:01:30)" (the train reverses there and follows a train leaving from there). When a next service is linked, the final stop is listed as, for example, "Sanjo (final stop, arr. 08:12:30; as the turnback 1630A)". Choosing it sets the coupling from step 2 onward on the next service (1630A) from its first stop at Sanjo. You can set it before arrival (for a coupling with a train from the opposite side, the arriving train waits at the near end of the track), and the link to the next service is kept. To couple at a station it passes, give it an extra stop first.</div></li>
-                <li><div class="step-content"><strong>Partner</strong> — Trains that arrive at or are at that station within 30 minutes before or after are listed with their type, destination, track and arrival time. A train that ends at that station and turns back is listed as <strong>the train it turns back into</strong> (e.g. "838A Holiday Rapid for Ojiya (turnback of 738A, arr. track 1 at 08:04:50)"). A train that continues as its next path in the same direction is shown as "(continuation of …)". Trains that can't couple because of their direction or final stop are left out and only counted.</div></li>
+                <li><div class="step-content"><strong>Partner</strong> — Trains that arrive at or are at that station within 30 minutes before or after are listed with their type, destination, track and arrival time. A train that ends at that station and turns back is listed as <strong>the train it turns back into</strong> (e.g. "838A Holiday Rapid for Ojiya (turnback of 738A, arr. track 1 at 08:04:50)"). A train that continues as its next path in the same direction is shown as "(continuation of …)". Trains that can't couple because of their direction or final stop are left out and only counted. Trainsets stabled at the station appear last as "Stabled ○○" (<a href="#case-pickup">pick one up</a>).</div></li>
                 <li><div class="step-content"><strong>Which train follows</strong> (one train takes the other's track and route; see "follow" below) — Shown only when the two trains differ in track, path or stops, asking whose route to use, as in "Use (partner)'s route, stops and times ((run) follows)" (<a href="#yoseru">follow</a>). When one of them ends at that station, only the choice where that train follows is shown.</div></li>
                 <li><div class="step-content"><strong>Uncoupling station</strong> — Choose a station where both trains stop, "Stay coupled to the final stop (station)", or "Stay together beyond the final stop (station)".</div></li>
                 <li><div class="step-content"><strong>Confirmation band</strong> — Read it, then press <strong>"Set"</strong> to apply.</div></li>
@@ -470,9 +470,27 @@
                 If you specify the coupling again in the current order with "Couple with (train number)...", the confirmation bar warns you that a train will be blocked (a shape where the front train turns back cannot be specified).
             </p>
 
+            <h3 id="case-pickup">Pick up a stabled trainset</h3>
+            <p>
+                You can couple <strong>a train arriving at a station</strong> to a trainset stabled on one of its tracks (a spare, a trainset you left there, or a train that has terminated and has no next service) and run them on together. You don't need to create a service for the stabled trainset first.
+            </p>
+            <ol>
+                <li>Select the arriving train, press <strong>Set a coupling…</strong> and choose the station where the trainset is stabled. Do this <strong>before the train arrives</strong>; a train already stopped at that station can't pick it up</li>
+                <li>Choose <strong>Stabled ○○ (track △, □ cars)</strong> at the end of the partner list. If it says "(not the arrival track)", first change the train's arrival track to that track</li>
+                <li>Read the confirmation bar and press <strong>Set</strong>. The two stay coupled to the arriving train's final stop</li>
+            </ol>
+            <ul>
+                <li>If the stabled trainset blocks the side the train enters from, it <strong>moves slowly to the other end</strong> of the track to make room. The train waits short of the track until it has finished moving</li>
+                <li>If the train never comes, the stabled trainset stays put (it never departs alone). If you <strong>cancel</strong> the coupling, the trainset stays where it has moved to</li>
+                <li>To split them on the way, press <strong>Uncouple</strong> at a station where they are stopped (<a href="#case-leave">detach one and leave it there</a>)</li>
+                <li>If the arriving train <strong>terminates at that station</strong>, first create its next service in Timetable Change; you can then choose the station as that service's origin</li>
+                <li>A train that <strong>starts at that station with no previous service</strong> never arrives there, so it can't pick up a trainset</li>
+                <li>You can't pick up a trainset when another one is stabled on the same track, when the combined length doesn't fit the track, or when it is a spare placed as two coupled trainsets in Duty Assignment</li>
+            </ul>
+
             <h3 id="case-spare">Add a spare to make 6 cars</h3>
             <p>
-                A spare kept at a depot <strong>can't be chosen as a coupling partner as it is</strong> (because it has no service). Add it as follows.
+                This is how to add a spare kept at a depot to a train <strong>at another station</strong> (if the trainset is stabled on the track where the train arrives, you can simply <a href="#case-pickup">pick it up</a>).
             </p>
             <ol>
                 <li>In Timetable Change, give the spare <strong>a new service</strong> (<strong>Create New Service</strong>). In the example, create an out-of-service run that takes the 2-car spare from the Benten depot to the track at Niigata where the departing train stands, arriving after that train</li>
@@ -519,7 +537,7 @@
                 <tr><td>You want to move just one trainset</td>
                     <td>With <strong>Set a coupling…</strong>, make the train to be moved follow the other, then <strong>to the final stop</strong> or <strong>together beyond the final stop</strong></td></tr>
                 <tr><td>You want to add a stabled spare to an arriving train</td>
-                    <td>First, in Timetable Change, <strong>Create New Service</strong> from the spare, then use <strong>Set a coupling…</strong> on the arriving train (<a href="#case-spare">add a spare to make 6 cars</a>)</td></tr>
+                    <td>If it is stabled on the arrival track, use <strong>Set a coupling…</strong> → <strong>Stabled ○○</strong> on the arriving train (<a href="#case-pickup">pick up a stabled trainset</a>). If it is at another station or depot, first <strong>Create New Service</strong> from the spare (<a href="#case-spare">add a spare to make 6 cars</a>)</td></tr>
                 <tr><td>A train failure occurred while coupled</td>
                     <td>Wait for the failure to be cleared (coupled trains can't be separated meanwhile)</td></tr>
             </table>
@@ -636,6 +654,9 @@
                 Two trains that stay coupled after being terminated short become one train (one trainset carried by the other),
                 and the train info panel shows that trainset as <strong>"Carrying trainset"</strong>. If you separate it with "Uncouple (trainset <em>number</em> (originally train <em>number</em>) stays here)",
                 it shows as "Spare" on the map, and you can later give it a service with "Link" in Timetable Change, the same as a spare.
+                <br>A pair that <strong>arrives coupled at the terminal with no next service for either train</strong> also stays coupled in the same way.
+                If you later use "Link to Service" or "Create New Service", both leave together. The same happens if you do it before they arrive, while they are still coupled: the rear train is carried along
+                (doing it from the rear train adds the service to the front train. If either train already had a next service, they are uncoupled at the terminal as before: a train with a next service leaves on it, and a train without one stays at the platform).
             </div>
             </details>
 

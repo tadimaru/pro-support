@@ -286,7 +286,7 @@
                 <li><strong>Single track</strong> — One bidirectional track circuit per bend point (with the single-track flag).
                     No block signals are placed, and the starting routes of both stations are extended to the end of the single-track section.
                     So even trains in the same direction enter this section only one at a time
-                    (to run them one after another, place <a href="map-editor-interlocking.en.html#block-signal">block signals</a> and end the starting route just before them).</li>
+                    (to run them one after another, place <a href="map-editor-interlocking.en.html#block-signal">block signals</a> and <a href="map-editor-interlocking.en.html#shorten-departure">shorten the starting routes to just before them</a>).</li>
             </ul>
             <h3 id="track-vs-interstation">Difference Between "Track Circuit" and "Lay Track"</h3>
             <table>
@@ -724,9 +724,10 @@
                     <li>For this reason, <strong>do not put headshunts or depots in the same station as the platforms; register them as separate stations</strong>
                         (headshunts and depots made with Station Module are separate stations from the start).
                         If they are in the same station, terminating trains run on into the headshunt or depot.</li>
-                    <li>Conversely, <strong>another platform beyond a switch</strong> is a different track, even in the same station. With "Terminate Here" in the timetable editor,
-                        the train stops on <strong>the first track it enters at that station</strong> and does not continue to the platform beyond the switch.
-                        To stop at each platform separately, <strong>register them as separate stations</strong>.</li>
+                    <li>Conversely, <strong>another platform beyond a switch</strong> is a different track, even in the same station.
+                        If you set nothing, the train terminates on <strong>the first track it enters at that station</strong>.
+                        To stop or terminate at the platform beyond, <a href="diagram-edit.en.html#inner-tracks">set it track by track</a> in the timetable editor.
+                        Tracks placed end to end (track 1 and track 2 with no switch between them) can also be used separately if you give them different track numbers.</li>
                 </ul>
             </div>
             <h3 id="turnback">Turning Back on the Main Line (Registering the Main Line Next to a Station as a Station)</h3>

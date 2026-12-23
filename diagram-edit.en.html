@@ -288,6 +288,7 @@
                 <li><strong>Change car type</strong> — The car type is aligned <strong>for each whole service (linked chain)</strong> of the selected train paths
                     (changing only part of a chain that runs with the same vehicle would cause a car type mismatch). If train paths you didn't select also change, their number is shown in the notification</li>
                 <li><strong>Change dwell time</strong> — Choose a station and enter seconds. Only train paths that <strong>stop at that station en route</strong> change (those starting, ending, or passing there are skipped)</li>
+                <li><strong>Change running time</strong> — Choose a section and enter "2:30" or seconds. Only train paths that run over that section change. Applying with the field blank returns them to the standard time</li>
             </ul>
             <p>If "Shift departure times" would put even one train path before 0:00, <strong>nothing is changed</strong>, including the other items (adjust the shift amount or uncheck the shift).
                 A single <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes the applied changes all at once. Applying clears the checks, and reopening the window also resets the checks and fields (so the previous values don't shift things twice). The window also closes with <kbd>Esc</kbd>.</p>
@@ -318,6 +319,12 @@
                     If you enter times at several stations first, <strong>they are all applied from the top station down</strong>. If one is rejected, its station is named in the notification (stations above it stay applied; times entered for it and the stations below are discarded).
                     Changing one station shifts the times of every station after it, so <strong>work from the top station down</strong>.
                     <kbd>Tab</kbd> moves hour → minute → second → the next station's "└Departure" (<kbd>Shift</kbd>+<kbd>Tab</kbd> goes back)</li>
+                <li><strong>Running time to the next station</strong> — On the "└Run" row between two stations, you can change the time for that section <strong>for this train path only</strong>.
+                    Enter <strong>either</strong> the time ("2:30" or seconds) or the arrival time (the passing time at a passed station), then press "Apply" or <kbd>Enter</kbd>. Times further along shift by the difference.
+                    A changed section shows its original time, such as "★Standard 2:30"; press "Standard", or apply with the field blank, to go back.
+                    You can fill in several sections and apply them together. Values typed but not yet applied in the stop-time or "└Departure" fields are cleared when you do, so apply those first.
+                    A time too short for the train to achieve is corrected to the shortest possible, with a notification. Where the train runs coupled, its partner's train path gets the same time.
+                    This value takes priority over the <a href="#run-time">running times per train type</a>. It can't be changed with commands during play</li>
                 <li><strong>Switch (└Switch)</strong> — Click a switch's position to toggle it, and
                     <strong>the route and times are recalculated on the spot</strong>. The arrival track changes too.
                     You can't choose a position for which no route can be laid out; a warning appears and it reverts.
@@ -328,8 +335,12 @@
                 <li><strong>Terminate Here</strong> — Ends the train at that station. Explicitly set stations are marked <strong>★</strong>, and
                     "Unset Final Stop" sets them back.
                     On the row of the current final stop (one decided automatically), this button reads <strong>"Pin Here"</strong>. Pressing it sets that station explicitly as the final stop (marked ★).
-                    The train stops on <strong>the first track it enters at that station</strong> (it doesn't continue to another platform of the same station beyond a switch).
-                    To stop at such platforms separately, <a href="map-editor-advanced.en.html#split-platform">register them as separate stations</a> in the map editor</li>
+                    If the train passes over several tracks of the same station in a row, it terminates on the track of the row you pressed (see "Tracks within the same station" below)</li>
+                <li id="inner-tracks"><strong>Tracks within the same station</strong> — When another track of the same station lies beyond a track (moves inside a depot, tracks placed end to end, etc.),
+                    tracks the train only runs through appear under the station row, like <strong>"└Track 2 (pass)"</strong>.
+                    Press "Extra Stop" to stop on that track too; the stop time can also be set for each track. "Default" sets it back to running through.
+                    Press "Terminate Here", or choose the track under "Destination", to end the train on that track (it runs through the tracks before it).
+                    Only <strong>tracks with a track number</strong> get a row (crossovers and the like do not)</li>
                 <li><strong>Changing the destination</strong> — The <strong>"Destination"</strong> field just below "Origin" shows the current final stop (station and track).
                     Press <strong>"Change…"</strong>, pick a <strong>station</strong> and then a <strong>track</strong> at that station, and
                     <strong>the switch directions are found automatically and the path is extended to it</strong> (no need to flip switches one by one, even for stations reached via reverse).
@@ -345,7 +356,8 @@
                     Depots, headshunts and other locations without passenger service are grouped after the passenger stations.
                     Stations that can't be reached (they need a change of direction, or no route is registered) are dimmed at the end of the list; click one to see why.
                     Tracks that can only be entered by passing through another track of the same station are not listed. <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes it</li>
-                <li><strong>Destination of coupled train paths</strong> — For train paths that stay <a href="#coupling">coupled</a> to the terminal (both end at the same station), changing the destination, "Terminate Here" or "Unset Final Stop" on either one <strong>changes the partner to the same destination (same track) too</strong>, and the coupling continues to the new terminal. If the partner can't be changed, you are told so</li>
+                <li><strong>Destination of coupled train paths</strong> — For train paths that stay <a href="#coupling">coupled</a> to the terminal (both end at the same station), changing the destination, "Terminate Here" or "Unset Final Stop" on either one <strong>changes the partner to the same destination (same track) too</strong>, and the coupling continues to the new terminal. If the partner can't be changed, you are told so.
+                    The same applies <strong>when changing a switch position moves the terminal</strong>: the partner follows the same route to the new terminal. If the partner can't be matched, the switch is not changed and you are told why</li>
             </ul>
             <div class="callout">
                 When <strong>"⚠Other direction"</strong> appears on a switch row, no route can be set with the switch in that position.
