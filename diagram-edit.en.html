@@ -321,7 +321,9 @@
                     <kbd>Tab</kbd> moves hour → minute → second → the next station's "└Departure" (<kbd>Shift</kbd>+<kbd>Tab</kbd> goes back)</li>
                 <li><strong>Running time to the next station</strong> — On the "└Run" row between two stations, you can change the time for that section <strong>for this train path only</strong>.
                     Enter <strong>either</strong> the time ("2:30" or seconds) or the arrival time (the passing time at a passed station), then press "Apply" or <kbd>Enter</kbd>. Times further along shift by the difference.
-                    A changed section shows its original time, such as "★Standard 2:30"; press "Standard", or apply with the field blank, to go back.
+                    To the right of the row, "Min 1:50" shows <strong>the fastest this train's vehicles can run the section</strong> (you can't enter anything shorter; for a section run coupled, it is the slower train's minimum).
+                    If the current time is shorter than the minimum, this text turns red.
+                    A changed section also shows its original time, such as "Min 1:50 · ★Standard 2:30"; press "Standard", or apply with the field blank, to go back.
                     You can fill in several sections and apply them together. Values typed but not yet applied in the stop-time or "└Departure" fields are cleared when you do, so apply those first.
                     A time too short for the train to achieve is corrected to the shortest possible, with a notification. Where the train runs coupled, its partner's train path gets the same time.
                     This value takes priority over the <a href="#run-time">running times per train type</a>. It can't be changed with commands during play</li>

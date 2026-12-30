@@ -170,6 +170,9 @@
             <div class="callout">
                 <strong>The order is decided by the planned timetable, not by actual times.</strong>
                 So even if the rapid is running late, it won't be overtaken by the local.
+                However, for a train you have given a <strong>Delay departure</strong> order, the order is compared using <strong>its departure time after the delay</strong>.
+                If you delay the rapid, the waiting local may leave first.
+                To send the rapid first, either delay the local too until after the rapid's new time, or <strong>Hold</strong> the local and release it once the rapid has left.
             </div>
             <div class="callout">
                 <strong>Routes from the same signal open for whichever train arrives first.</strong>
@@ -693,7 +696,7 @@
             <p>
                 Open it with <kbd>F7</kbd> or <strong>"Window → Line Guide"</strong>.
                 <strong>Clicking a station name</strong> on the map also opens that station's schedule
-                (when you click on a train, selecting the train takes priority and this window doesn't open).
+                (when you click on a train, selecting the train takes priority and this window doesn't open; during play, it also doesn't open from the station name <strong>when a train is on a track right next to where you clicked</strong>; click the name a little away from the train, or open the window with <kbd>F7</kbd> and choose the station).
                 It shows the <strong>planned timetable</strong>; rescheduling and delays are not reflected (it is reference material).
                 Train types are shown in the <strong>same colors</strong> as on the diagram and the map.
             </p>
